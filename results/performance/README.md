@@ -94,3 +94,39 @@ Detailed audits:
 - [Range-retry reduced trace and recipe](range-retry-example.json)
 - [Six-Run reuse observations](../../docs/performance-reuse-results.md)
 - [Wasm/JIT/SIMD/snapshot behavior](../../docs/performance-startup-notes.md)
+
+
+## Deeper follow-up
+
+Read [the continuation report](../PERFORMANCE-DEEPER.md) for selective preloading,
+the13.65% smaller scoped image and transport diagnosis. These results remain
+separate from the54-attempt summary above.
+
+- [Confirmation template](deeper-config.template.json): explicit settings and
+  asset/preparation limits. A template contains placeholders, not binaries.
+- [Default-task response-derived preload plan](preload-task-plan.json),
+  [boot plan](preload-boot-plan.json), and
+  [demand-derived follow-up plan](preload-demand-plan.json). Each pins the
+  exact image and source receipt; they are workload-specific hints.
+- [Image audit](image-deeper-static.json),
+  [preload screen audit](preload-deeper-audit.json), and
+  [raw-demand audit](demand-deeper-audit.json).
+- [Browser-only range reproduction](deeper-range-cache-repro.json) and
+  [synthetic/actual Pages probes](deeper-network-probes.json). The optional
+  internal trace capture failed; content/closure outcomes remain separate.
+
+To prepare the preload-only variant from the pinned SDK and public plan:
+
+```sh
+node scripts/performance/preload-extension.mjs \
+  --sdk /absolute/path/unkernel-pinned-dist \
+  --plan results/performance/preload-task-plan.json \
+  --out /absolute/path/NEW-task-preload --mode background --parallel 4
+```
+
+Configure its `sdk` subdirectory under the exact registry id
+`preload-task-256k-background`. Follow the template note to remove unused
+cache descriptors if reproducing only the base/preload arms. The combined
+variant on this host reuses the retained qualified cache overlay; clones do
+not inherit those ignored artifacts. Fresh generation must produce and
+qualify a new descriptor, then have its explicit composition pins reviewed.

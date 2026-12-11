@@ -4,6 +4,10 @@ December 11, 2026. This report measures the browser-local Chromium playground.
 It separates new measurements from the earlier `cdp-lab` research.
 The public Pages demo remains on its previously qualified runtime.
 
+A [subsequent investigation](PERFORMANCE-DEEPER.md) tests selective preloading,
+a meaningfully smaller image and the supported cache-turn policy. The
+measurements below retain their original controlled `cacheTurns:false` policy.
+
 ## Result
 
 The clearest confirmed improvement is **prebuilt, runtime-matched V8 cached

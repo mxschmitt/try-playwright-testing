@@ -1,0 +1,2169 @@
+{
+  "kind": "independent-frozen-three-arm-performance-confirmation",
+  "version": 1,
+  "scope": "Nine independent fresh outer-browser/Linux rows; three each B/P/K; two Runs per Linux. Fixed offline Chromium fixture and host/network model only. Screens and two diagnostics excluded.",
+  "order": [
+    "B",
+    "P",
+    "K",
+    "K",
+    "P",
+    "B",
+    "P",
+    "B",
+    "K"
+  ],
+  "configSha256": "d8d3958ea3a78a8f13b1b13f991bc1ed0601f231af52ebba9baa49a637c9429d",
+  "common": {
+    "controllerSha256": "715d6a368535e7df30effcbf71753c091ca2ec668595c269217f9607e5175fdc",
+    "serverSha256": "82864ad12faaedbd2b7ed4d95aab7fc62242a0f1dedc386fdba1e7a80e4c519f",
+    "image": {
+      "sha256": "cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651",
+      "bytes": 213225472,
+      "fingerprint": "66305-7385102322-213225472-1797014192781.586"
+    },
+    "taskSha256": "26d75a80faf4049c1e0f9f2ad356084f3f544c3de4cc4654d06e42d112b73e67",
+    "pngSha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5",
+    "frontendBuildCommit": "0ad068abddb5ecf31e3c1c8a82b3c68eacec607b",
+    "frontendVerification": "Same configured baseline dist; every frontend/document ledger tuple matches across9. Current served source files hashed after completion; not per-request cryptographic body hashes. Server immutable-source/fingerprint checks apply.",
+    "frontendFiles": [
+      {
+        "url": "/try-playwright-testing/",
+        "bytes": 1209,
+        "sha256": "0afe721cf5c935a880c80878cf1d0dc190d968a8023f292bb3ea261c6dcb7fa7",
+        "encodedBytes": 1209,
+        "encoding": "identity"
+      },
+      {
+        "url": "/try-playwright-testing/assets/codicon-DF1abBS2.ttf",
+        "bytes": 153228,
+        "sha256": "77f902557231f95c4c71ae517d09a1a842753656f5f665086b3e5ad8095538da",
+        "encodedBytes": 153228,
+        "encoding": "identity"
+      },
+      {
+        "url": "/try-playwright-testing/assets/editor.worker-CRz__AKW.js",
+        "bytes": 303774,
+        "sha256": "a8d36cd1157642e5729b76731d3c20eb4f773c7706594643e5baa7791861629d",
+        "encodedBytes": 92816,
+        "encoding": "gzip"
+      },
+      {
+        "url": "/try-playwright-testing/assets/index-BzmMblvE.css",
+        "bytes": 664290,
+        "sha256": "11e73f28f4522cf74acf775e7a8292662b210e6897842ced88ad2dc742423409",
+        "encodedBytes": 89208,
+        "encoding": "gzip"
+      },
+      {
+        "url": "/try-playwright-testing/assets/index-CHHhyEi-.js",
+        "bytes": 6930733,
+        "sha256": "abb906743c715486734ef144fa42a9d2876e80fc541dac28f41ae6123a0f4dae",
+        "encodedBytes": 1571933,
+        "encoding": "gzip"
+      },
+      {
+        "url": "/try-playwright-testing/assets/javascript-vSMNgBsc.js",
+        "bytes": 688,
+        "sha256": "1dd60137b9e94f618cda2b07d55691ed9d24f764c22a81d983112050d68740e9",
+        "encodedBytes": 410,
+        "encoding": "gzip"
+      },
+      {
+        "url": "/try-playwright-testing/assets/ts.worker-DvEKW8Yk.js",
+        "bytes": 6927783,
+        "sha256": "77098e005c63fbcee16c92129545839b402900fb8fd8926b426e1d2b8db2762c",
+        "encodedBytes": 1491348,
+        "encoding": "gzip"
+      },
+      {
+        "url": "/try-playwright-testing/assets/tsMode-rNlRZ61S.js",
+        "bytes": 21825,
+        "sha256": "e5b4f26046e9e8c1bef67edc140a5c15a188099fc92a2e8c093d325a1b4148e1",
+        "encodedBytes": 6142,
+        "encoding": "gzip"
+      },
+      {
+        "url": "/try-playwright-testing/assets/typescript-DVeDEQnQ.js",
+        "bytes": 4670,
+        "sha256": "d3bf851a706cef54b459ece5bd79e24396c81077d8db3ff9768dd6fe59b07060",
+        "encodedBytes": 1926,
+        "encoding": "gzip"
+      },
+      {
+        "url": "/try-playwright-testing/assets/unkernelExecution-CXE6o4-r.js",
+        "bytes": 13683,
+        "sha256": "987d648b912928be9de762886f180b7a29c5ef4bea7c22cef27098c504d84a44",
+        "encodedBytes": 5415,
+        "encoding": "gzip"
+      },
+      {
+        "url": "/try-playwright-testing/assets/workers-BUMM1Gjr.js",
+        "bytes": 1215,
+        "sha256": "2e26b56525e6a5786ed2aca16a409f30b7b50bb0bcea95e44efbd0d953e03693",
+        "encodedBytes": 567,
+        "encoding": "gzip"
+      },
+      {
+        "url": "/try-playwright-testing/coi-serviceworker.js?v=0ad068abddb5ecf31e3c1c8a82b3c68eacec607b",
+        "bytes": 7005,
+        "sha256": "6daf756b7c116cd89b6454d76e99bedc83737e79e0114bfda12ece9632118993",
+        "encodedBytes": 2115,
+        "encoding": "gzip"
+      },
+      {
+        "url": "/try-playwright-testing/favicon.ico",
+        "bytes": 113314,
+        "sha256": "d81c748cc8bd064ea31772063fa2a8373df0a6f621495428755be015f6c239cf",
+        "encodedBytes": 113314,
+        "encoding": "identity"
+      }
+    ],
+    "cacheTurns": true,
+    "chunkSize": 262144,
+    "cpus": 4,
+    "memoryMiB": 2048,
+    "staticEncoding": "gzip",
+    "nativeIsolation": true,
+    "shaping": {
+      "responseDelayMs": 40,
+      "aggregateBodyBytesPerSecond": 20971520,
+      "burstBytes": 65536
+    },
+    "preloadPlan": {
+      "derivedWebSha256": "00bedb609d5fa205e45524287d4b33ddaa031acf81fa93353d2a4637980d7d4b",
+      "manifestSha256": "66bed2132bf5b354d2721a818fcee27fdc339235e6061b74baf145fd2cea2acf",
+      "sourceReceiptSha256": "c211806208f09842bba85a95d44ee0d20e068947c35425f4efdebc3dddd3f4da",
+      "coveredBytes": 141819904,
+      "ranges": 223,
+      "parallel": 4,
+      "mode": "background",
+      "imageUnchanged": true
+    },
+    "cacheDescriptorSha256": "9904931fffc1f34ef6c78aed16733977961faa84e273de9c85efae71ed8c9210"
+  },
+  "groups": {
+    "B": "Current SDK, ordinary lazy demand, no guest V8 cache",
+    "P": "Same plus frozen response-derived task background warming",
+    "K": "Same task warming plus runtime-matched existing V8 cached data"
+  },
+  "rows": [
+    {
+      "group": "B",
+      "attempt": "deeper-confirm-base-1",
+      "receiptSha256": "416f43ebc3fb3aa9518fffbae1e97c0bef9c0646676d5c3ae2fc059a981e273f",
+      "startedAt": "2026-12-11T22:06:10.141Z",
+      "finishedAt": "2026-12-11T22:07:06.122Z",
+      "success": true,
+      "sourcePins": {
+        "controllerSha256": "715d6a368535e7df30effcbf71753c091ca2ec668595c269217f9607e5175fdc",
+        "serverSha256": "82864ad12faaedbd2b7ed4d95aab7fc62242a0f1dedc386fdba1e7a80e4c519f"
+      },
+      "sdk": {
+        "version": "0.3.0-261211-8c60aa6",
+        "sourceRevision": "8c60aa603a3e57e385b2abc7217702faf9a6cf81"
+      },
+      "outerBrowser": "159.0.8154.58",
+      "outerPid": 354495,
+      "outerAffinity": "24-31",
+      "environment": {
+        "isolated": true,
+        "hardwareConcurrency": 8,
+        "version": "0ad068abddb5ecf31e3c1c8a82b3c68eacec607b"
+      },
+      "metrics": {
+        "navigationToLinuxReadyMs": 2672.3454739999993,
+        "navigationToEditorReadyMs": 593.0123399999998,
+        "navigationToInteractiveMs": 2672.350904999999,
+        "navigationToFirstResultMs": 33891.082863,
+        "peakSumRssBytes": 2531155968,
+        "sampledCpuSeconds": 70.85
+      },
+      "http": {
+        "imageRequests": 250,
+        "totalRequests": 268,
+        "imageBodyBytes": 141033472,
+        "otherBodyBytes": 9045904,
+        "allBodyBytes": 150079376,
+        "cacheAssetBodyBytes": 0,
+        "incompleteImageResponses": 0,
+        "ambiguousBodyBytes": 0
+      },
+      "preloadEvents": [],
+      "runs": [
+        {
+          "index": 0,
+          "pid": 128,
+          "sessionId": "2ea36cff-9be7-4b4f-8095-9423af2f7bf4",
+          "runMs": 31137,
+          "nodeUptimeAtEntryMs": 3285,
+          "guestTimings": [
+            {
+              "label": "Load Playwright",
+              "durationMs": 11705,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Launch Chromium",
+              "durationMs": 8788,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Create page",
+              "durationMs": 2270,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Page content and click",
+              "durationMs": 1732,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Take screenshot",
+              "durationMs": 447.235,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Close Chromium",
+              "durationMs": 420.82,
+              "source": "guest console.time"
+            }
+          ],
+          "png": {
+            "width": 1280,
+            "height": 720,
+            "bytes": 7427,
+            "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+          },
+          "cacheStats": null
+        },
+        {
+          "index": 1,
+          "pid": 214,
+          "sessionId": "2ea36cff-9be7-4b4f-8095-9423af2f7bf4",
+          "runMs": 18576,
+          "nodeUptimeAtEntryMs": 2041.9999999999998,
+          "guestTimings": [
+            {
+              "label": "Load Playwright",
+              "durationMs": 11434,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Launch Chromium",
+              "durationMs": 920.405,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Create page",
+              "durationMs": 874.675,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Page content and click",
+              "durationMs": 1706,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Take screenshot",
+              "durationMs": 377.81,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Close Chromium",
+              "durationMs": 403.365,
+              "source": "guest console.time"
+            }
+          ],
+          "png": {
+            "width": 1280,
+            "height": 720,
+            "bytes": 7427,
+            "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+          },
+          "cacheStats": null
+        }
+      ],
+      "closure": {
+        "browserClosed": true,
+        "serverClosed": true,
+        "outerPidAbsent": true
+      }
+    },
+    {
+      "group": "P",
+      "attempt": "deeper-confirm-preload-1",
+      "receiptSha256": "c184498b9e5dc6424e48aa6cb8ea7ed4f98c9f635ff2e7c98623a32a0c165de0",
+      "startedAt": "2026-12-11T22:07:06.444Z",
+      "finishedAt": "2026-12-11T22:07:50.088Z",
+      "success": true,
+      "sourcePins": {
+        "controllerSha256": "715d6a368535e7df30effcbf71753c091ca2ec668595c269217f9607e5175fdc",
+        "serverSha256": "82864ad12faaedbd2b7ed4d95aab7fc62242a0f1dedc386fdba1e7a80e4c519f"
+      },
+      "sdk": {
+        "version": "0.3.0-261211-8c60aa6+task-256k-background",
+        "sourceRevision": "8c60aa603a3e57e385b2abc7217702faf9a6cf81"
+      },
+      "outerBrowser": "159.0.8154.58",
+      "outerPid": 364630,
+      "outerAffinity": "24-31",
+      "environment": {
+        "isolated": true,
+        "hardwareConcurrency": 8,
+        "version": "0ad068abddb5ecf31e3c1c8a82b3c68eacec607b"
+      },
+      "metrics": {
+        "navigationToLinuxReadyMs": 1989.8525620000005,
+        "navigationToEditorReadyMs": 580.2804780000001,
+        "navigationToInteractiveMs": 1989.8594640000006,
+        "navigationToFirstResultMs": 22084.541837999997,
+        "peakSumRssBytes": 2552127488,
+        "sampledCpuSeconds": 68.02
+      },
+      "http": {
+        "imageRequests": 222,
+        "totalRequests": 240,
+        "imageBodyBytes": 147587072,
+        "otherBodyBytes": 9049737,
+        "allBodyBytes": 156636809,
+        "cacheAssetBodyBytes": 0,
+        "incompleteImageResponses": 0,
+        "ambiguousBodyBytes": 0
+      },
+      "preloadEvents": [
+        {
+          "outerMs": 4579.7483680000005,
+          "version": 1,
+          "planPhase": "task",
+          "mode": "background",
+          "phase": "start",
+          "ranges": 223,
+          "coveredBytes": 141819904,
+          "parallel": 4,
+          "imageSha256": "cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651"
+        },
+        {
+          "outerMs": 12610.49259,
+          "version": 1,
+          "planPhase": "task",
+          "mode": "background",
+          "phase": "end",
+          "success": true,
+          "completed": 223,
+          "errors": 0,
+          "elapsedMs": 8030.715000000084,
+          "bytesDelta": 146276352,
+          "requestsDelta": 221
+        }
+      ],
+      "runs": [
+        {
+          "index": 0,
+          "pid": 130,
+          "sessionId": "cabad309-a821-4057-9021-47b153dcf55f",
+          "runMs": 19998,
+          "nodeUptimeAtEntryMs": 2324,
+          "guestTimings": [
+            {
+              "label": "Load Playwright",
+              "durationMs": 10830,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Launch Chromium",
+              "durationMs": 1581,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Create page",
+              "durationMs": 979.305,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Page content and click",
+              "durationMs": 1659,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Take screenshot",
+              "durationMs": 450.455,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Close Chromium",
+              "durationMs": 397.72,
+              "source": "guest console.time"
+            }
+          ],
+          "png": {
+            "width": 1280,
+            "height": 720,
+            "bytes": 7427,
+            "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+          },
+          "cacheStats": null
+        },
+        {
+          "index": 1,
+          "pid": 213,
+          "sessionId": "cabad309-a821-4057-9021-47b153dcf55f",
+          "runMs": 18033,
+          "nodeUptimeAtEntryMs": 1979,
+          "guestTimings": [
+            {
+              "label": "Load Playwright",
+              "durationMs": 10995,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Launch Chromium",
+              "durationMs": 910.905,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Create page",
+              "durationMs": 822.54,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Page content and click",
+              "durationMs": 1601,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Take screenshot",
+              "durationMs": 430.695,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Close Chromium",
+              "durationMs": 428.565,
+              "source": "guest console.time"
+            }
+          ],
+          "png": {
+            "width": 1280,
+            "height": 720,
+            "bytes": 7427,
+            "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+          },
+          "cacheStats": null
+        }
+      ],
+      "closure": {
+        "browserClosed": true,
+        "serverClosed": true,
+        "outerPidAbsent": true
+      }
+    },
+    {
+      "group": "K",
+      "attempt": "deeper-confirm-combined-1",
+      "receiptSha256": "4d37f7e7844e49f5875193c0d2eee58f2337d6ab6efa292aa0da6fb0d327bf9e",
+      "startedAt": "2026-12-11T22:07:50.420Z",
+      "finishedAt": "2026-12-11T22:08:25.259Z",
+      "success": true,
+      "sourcePins": {
+        "controllerSha256": "715d6a368535e7df30effcbf71753c091ca2ec668595c269217f9607e5175fdc",
+        "serverSha256": "82864ad12faaedbd2b7ed4d95aab7fc62242a0f1dedc386fdba1e7a80e4c519f"
+      },
+      "sdk": {
+        "version": "0.3.0-261211-8c60aa6+task-preload+matched-cache",
+        "sourceRevision": "8c60aa603a3e57e385b2abc7217702faf9a6cf81"
+      },
+      "outerBrowser": "159.0.8154.58",
+      "outerPid": 372481,
+      "outerAffinity": "24-31",
+      "environment": {
+        "isolated": true,
+        "hardwareConcurrency": 8,
+        "version": "0ad068abddb5ecf31e3c1c8a82b3c68eacec607b"
+      },
+      "metrics": {
+        "navigationToLinuxReadyMs": 2040.434807,
+        "navigationToEditorReadyMs": 587.57303,
+        "navigationToInteractiveMs": 2040.4430079999997,
+        "navigationToFirstResultMs": 18045.910197,
+        "peakSumRssBytes": 2582786048,
+        "sampledCpuSeconds": 55.66
+      },
+      "http": {
+        "imageRequests": 222,
+        "totalRequests": 248,
+        "imageBodyBytes": 147587072,
+        "otherBodyBytes": 12656440,
+        "allBodyBytes": 160243512,
+        "cacheAssetBodyBytes": 3601676,
+        "incompleteImageResponses": 0,
+        "ambiguousBodyBytes": 0
+      },
+      "preloadEvents": [
+        {
+          "outerMs": 4631.448947,
+          "version": 1,
+          "planPhase": "task",
+          "mode": "background",
+          "phase": "start",
+          "ranges": 223,
+          "coveredBytes": 141819904,
+          "parallel": 4,
+          "imageSha256": "cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651"
+        },
+        {
+          "outerMs": 12875.930823,
+          "version": 1,
+          "planPhase": "task",
+          "mode": "background",
+          "phase": "end",
+          "success": true,
+          "completed": 223,
+          "errors": 0,
+          "elapsedMs": 8244.14000000013,
+          "bytesDelta": 146276352,
+          "requestsDelta": 221
+        }
+      ],
+      "runs": [
+        {
+          "index": 0,
+          "pid": 133,
+          "sessionId": "6ab39d98-8c97-40ce-9407-ccdfddf3133a",
+          "runMs": 15904,
+          "nodeUptimeAtEntryMs": 2908,
+          "guestTimings": [
+            {
+              "label": "Load Playwright",
+              "durationMs": 6857,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Launch Chromium",
+              "durationMs": 1450,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Create page",
+              "durationMs": 713.385,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Page content and click",
+              "durationMs": 1275,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Take screenshot",
+              "durationMs": 419.87,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Close Chromium",
+              "durationMs": 282.46,
+              "source": "guest console.time"
+            }
+          ],
+          "png": {
+            "width": 1280,
+            "height": 720,
+            "bytes": 7427,
+            "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+          },
+          "cacheStats": {
+            "kind": "pw-cached-data-stats",
+            "identity": {
+              "node": "20.19.2",
+              "v8": "11.3.244.8-node.38",
+              "arch": "arm64",
+              "platform": "linux",
+              "cachedDataVersionTag": 2960025426,
+              "wrapperSha256": "c7ef4cb391930735912f25b4471d4e183028d51d00c3f8e23ac4f409e46e86b3",
+              "execArgv": [
+                "--require",
+                "/work/cache/preload.cjs"
+              ],
+              "nodeOptions": "--unhandled-rejections=strict"
+            },
+            "available": true,
+            "loads": [
+              {
+                "file": "/opt/node_modules/playwright-core/lib/coreBundle.js",
+                "status": "accepted",
+                "dataBytes": 2291984,
+                "readAndGuardMs": 183.66992200000004,
+                "compileMs": 269.89501999999993,
+                "evaluateMs": 6102.390088
+              },
+              {
+                "file": "/opt/node_modules/playwright-core/lib/utilsBundle.js",
+                "status": "accepted",
+                "dataBytes": 1303552,
+                "readAndGuardMs": 103.15502900000001,
+                "compileMs": 142.36499100000037,
+                "evaluateMs": 3887.5600590000004
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "pid": 221,
+          "sessionId": "6ab39d98-8c97-40ce-9407-ccdfddf3133a",
+          "runMs": 13252,
+          "nodeUptimeAtEntryMs": 2588,
+          "guestTimings": [
+            {
+              "label": "Load Playwright",
+              "durationMs": 6317,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Launch Chromium",
+              "durationMs": 996.55,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Create page",
+              "durationMs": 591.845,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Page content and click",
+              "durationMs": 1210,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Take screenshot",
+              "durationMs": 404.055,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Close Chromium",
+              "durationMs": 284.685,
+              "source": "guest console.time"
+            }
+          ],
+          "png": {
+            "width": 1280,
+            "height": 720,
+            "bytes": 7427,
+            "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+          },
+          "cacheStats": {
+            "kind": "pw-cached-data-stats",
+            "identity": {
+              "node": "20.19.2",
+              "v8": "11.3.244.8-node.38",
+              "arch": "arm64",
+              "platform": "linux",
+              "cachedDataVersionTag": 2960025426,
+              "wrapperSha256": "c7ef4cb391930735912f25b4471d4e183028d51d00c3f8e23ac4f409e46e86b3",
+              "execArgv": [
+                "--require",
+                "/work/cache/preload.cjs"
+              ],
+              "nodeOptions": "--unhandled-rejections=strict"
+            },
+            "available": true,
+            "loads": [
+              {
+                "file": "/opt/node_modules/playwright-core/lib/coreBundle.js",
+                "status": "accepted",
+                "dataBytes": 2291984,
+                "readAndGuardMs": 166.475097,
+                "compileMs": 242.20507799999996,
+                "evaluateMs": 5622.445069000001
+              },
+              {
+                "file": "/opt/node_modules/playwright-core/lib/utilsBundle.js",
+                "status": "accepted",
+                "dataBytes": 1303552,
+                "readAndGuardMs": 101.13989300000003,
+                "compileMs": 121.23510699999997,
+                "evaluateMs": 3485.0749520000004
+              }
+            ]
+          }
+        }
+      ],
+      "closure": {
+        "browserClosed": true,
+        "serverClosed": true,
+        "outerPidAbsent": true
+      }
+    },
+    {
+      "group": "K",
+      "attempt": "deeper-confirm-combined-2",
+      "receiptSha256": "a0003d34b6c305a864210a2beec7441addf69c4d1d66a2c4edc7c1a3f6c6e568",
+      "startedAt": "2026-12-11T22:08:25.595Z",
+      "finishedAt": "2026-12-11T22:08:59.713Z",
+      "success": true,
+      "sourcePins": {
+        "controllerSha256": "715d6a368535e7df30effcbf71753c091ca2ec668595c269217f9607e5175fdc",
+        "serverSha256": "82864ad12faaedbd2b7ed4d95aab7fc62242a0f1dedc386fdba1e7a80e4c519f"
+      },
+      "sdk": {
+        "version": "0.3.0-261211-8c60aa6+task-preload+matched-cache",
+        "sourceRevision": "8c60aa603a3e57e385b2abc7217702faf9a6cf81"
+      },
+      "outerBrowser": "159.0.8154.58",
+      "outerPid": 379051,
+      "outerAffinity": "24-31",
+      "environment": {
+        "isolated": true,
+        "hardwareConcurrency": 8,
+        "version": "0ad068abddb5ecf31e3c1c8a82b3c68eacec607b"
+      },
+      "metrics": {
+        "navigationToLinuxReadyMs": 2058.086151,
+        "navigationToEditorReadyMs": 580.1920840000002,
+        "navigationToInteractiveMs": 2058.094727,
+        "navigationToFirstResultMs": 17770.247959,
+        "peakSumRssBytes": 2603864064,
+        "sampledCpuSeconds": 53.42
+      },
+      "http": {
+        "imageRequests": 222,
+        "totalRequests": 248,
+        "imageBodyBytes": 147587072,
+        "otherBodyBytes": 12656440,
+        "allBodyBytes": 160243512,
+        "cacheAssetBodyBytes": 3601676,
+        "incompleteImageResponses": 0,
+        "ambiguousBodyBytes": 0
+      },
+      "preloadEvents": [
+        {
+          "outerMs": 4629.070315999999,
+          "version": 1,
+          "planPhase": "task",
+          "mode": "background",
+          "phase": "start",
+          "ranges": 223,
+          "coveredBytes": 141819904,
+          "parallel": 4,
+          "imageSha256": "cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651"
+        },
+        {
+          "outerMs": 12898.592908999999,
+          "version": 1,
+          "planPhase": "task",
+          "mode": "background",
+          "phase": "end",
+          "success": true,
+          "completed": 223,
+          "errors": 0,
+          "elapsedMs": 8269.304999999935,
+          "bytesDelta": 146341888,
+          "requestsDelta": 221
+        }
+      ],
+      "runs": [
+        {
+          "index": 0,
+          "pid": 132,
+          "sessionId": "78362850-e454-4b12-b653-1354abcc19a5",
+          "runMs": 15631,
+          "nodeUptimeAtEntryMs": 2831,
+          "guestTimings": [
+            {
+              "label": "Load Playwright",
+              "durationMs": 6644,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Launch Chromium",
+              "durationMs": 1488,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Create page",
+              "durationMs": 676.69,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Page content and click",
+              "durationMs": 1267,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Take screenshot",
+              "durationMs": 419.95,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Close Chromium",
+              "durationMs": 312.33,
+              "source": "guest console.time"
+            }
+          ],
+          "png": {
+            "width": 1280,
+            "height": 720,
+            "bytes": 7427,
+            "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+          },
+          "cacheStats": {
+            "kind": "pw-cached-data-stats",
+            "identity": {
+              "node": "20.19.2",
+              "v8": "11.3.244.8-node.38",
+              "arch": "arm64",
+              "platform": "linux",
+              "cachedDataVersionTag": 2960025426,
+              "wrapperSha256": "c7ef4cb391930735912f25b4471d4e183028d51d00c3f8e23ac4f409e46e86b3",
+              "execArgv": [
+                "--require",
+                "/work/cache/preload.cjs"
+              ],
+              "nodeOptions": "--unhandled-rejections=strict"
+            },
+            "available": true,
+            "loads": [
+              {
+                "file": "/opt/node_modules/playwright-core/lib/coreBundle.js",
+                "status": "accepted",
+                "dataBytes": 2291984,
+                "readAndGuardMs": 164.40991200000008,
+                "compileMs": 283.61010699999997,
+                "evaluateMs": 5904.97998
+              },
+              {
+                "file": "/opt/node_modules/playwright-core/lib/utilsBundle.js",
+                "status": "accepted",
+                "dataBytes": 1303552,
+                "readAndGuardMs": 104.9699700000001,
+                "compileMs": 130.35986400000002,
+                "evaluateMs": 3693.670166
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "pid": 223,
+          "sessionId": "78362850-e454-4b12-b653-1354abcc19a5",
+          "runMs": 12805,
+          "nodeUptimeAtEntryMs": 2443,
+          "guestTimings": [
+            {
+              "label": "Load Playwright",
+              "durationMs": 6297,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Launch Chromium",
+              "durationMs": 776.115,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Create page",
+              "durationMs": 571.015,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Page content and click",
+              "durationMs": 1184,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Take screenshot",
+              "durationMs": 402.725,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Close Chromium",
+              "durationMs": 286.755,
+              "source": "guest console.time"
+            }
+          ],
+          "png": {
+            "width": 1280,
+            "height": 720,
+            "bytes": 7427,
+            "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+          },
+          "cacheStats": {
+            "kind": "pw-cached-data-stats",
+            "identity": {
+              "node": "20.19.2",
+              "v8": "11.3.244.8-node.38",
+              "arch": "arm64",
+              "platform": "linux",
+              "cachedDataVersionTag": 2960025426,
+              "wrapperSha256": "c7ef4cb391930735912f25b4471d4e183028d51d00c3f8e23ac4f409e46e86b3",
+              "execArgv": [
+                "--require",
+                "/work/cache/preload.cjs"
+              ],
+              "nodeOptions": "--unhandled-rejections=strict"
+            },
+            "available": true,
+            "loads": [
+              {
+                "file": "/opt/node_modules/playwright-core/lib/coreBundle.js",
+                "status": "accepted",
+                "dataBytes": 2291984,
+                "readAndGuardMs": 177.09008799999992,
+                "compileMs": 243.844971,
+                "evaluateMs": 5600.774902000001
+              },
+              {
+                "file": "/opt/node_modules/playwright-core/lib/utilsBundle.js",
+                "status": "accepted",
+                "dataBytes": 1303552,
+                "readAndGuardMs": 130.41992200000004,
+                "compileMs": 111.98999000000003,
+                "evaluateMs": 3495.485108
+              }
+            ]
+          }
+        }
+      ],
+      "closure": {
+        "browserClosed": true,
+        "serverClosed": true,
+        "outerPidAbsent": true
+      }
+    },
+    {
+      "group": "P",
+      "attempt": "deeper-confirm-preload-2",
+      "receiptSha256": "e26972428f3d0a11b529be35ab07e9db29b86efff5dbc3f0a243ddd26eb45e11",
+      "startedAt": "2026-12-11T22:09:00.069Z",
+      "finishedAt": "2026-12-11T22:09:42.667Z",
+      "success": true,
+      "sourcePins": {
+        "controllerSha256": "715d6a368535e7df30effcbf71753c091ca2ec668595c269217f9607e5175fdc",
+        "serverSha256": "82864ad12faaedbd2b7ed4d95aab7fc62242a0f1dedc386fdba1e7a80e4c519f"
+      },
+      "sdk": {
+        "version": "0.3.0-261211-8c60aa6+task-256k-background",
+        "sourceRevision": "8c60aa603a3e57e385b2abc7217702faf9a6cf81"
+      },
+      "outerBrowser": "159.0.8154.58",
+      "outerPid": 385456,
+      "outerAffinity": "24-31",
+      "environment": {
+        "isolated": true,
+        "hardwareConcurrency": 8,
+        "version": "0ad068abddb5ecf31e3c1c8a82b3c68eacec607b"
+      },
+      "metrics": {
+        "navigationToLinuxReadyMs": 1986.041503,
+        "navigationToEditorReadyMs": 580.1090429999999,
+        "navigationToInteractiveMs": 1986.0489190000003,
+        "navigationToFirstResultMs": 22014.739988,
+        "peakSumRssBytes": 2528800768,
+        "sampledCpuSeconds": 65.02
+      },
+      "http": {
+        "imageRequests": 222,
+        "totalRequests": 240,
+        "imageBodyBytes": 147587072,
+        "otherBodyBytes": 9049737,
+        "allBodyBytes": 156636809,
+        "cacheAssetBodyBytes": 0,
+        "incompleteImageResponses": 0,
+        "ambiguousBodyBytes": 0
+      },
+      "preloadEvents": [
+        {
+          "outerMs": 4592.38705,
+          "version": 1,
+          "planPhase": "task",
+          "mode": "background",
+          "phase": "start",
+          "ranges": 223,
+          "coveredBytes": 141819904,
+          "parallel": 4,
+          "imageSha256": "cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651"
+        },
+        {
+          "outerMs": 12648.756082,
+          "version": 1,
+          "planPhase": "task",
+          "mode": "background",
+          "phase": "end",
+          "success": true,
+          "completed": 223,
+          "errors": 0,
+          "elapsedMs": 8056.239999999991,
+          "bytesDelta": 146276352,
+          "requestsDelta": 221
+        }
+      ],
+      "runs": [
+        {
+          "index": 0,
+          "pid": 129,
+          "sessionId": "91da3165-80e9-4a9c-9648-84722bc61147",
+          "runMs": 19932,
+          "nodeUptimeAtEntryMs": 2316,
+          "guestTimings": [
+            {
+              "label": "Load Playwright",
+              "durationMs": 10879,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Launch Chromium",
+              "durationMs": 1548,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Create page",
+              "durationMs": 957.105,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Page content and click",
+              "durationMs": 1619,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Take screenshot",
+              "durationMs": 447.41,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Close Chromium",
+              "durationMs": 394.445,
+              "source": "guest console.time"
+            }
+          ],
+          "png": {
+            "width": 1280,
+            "height": 720,
+            "bytes": 7427,
+            "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+          },
+          "cacheStats": null
+        },
+        {
+          "index": 1,
+          "pid": 214,
+          "sessionId": "91da3165-80e9-4a9c-9648-84722bc61147",
+          "runMs": 17048,
+          "nodeUptimeAtEntryMs": 1755,
+          "guestTimings": [
+            {
+              "label": "Load Playwright",
+              "durationMs": 10348,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Launch Chromium",
+              "durationMs": 884.185,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Create page",
+              "durationMs": 901.885,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Page content and click",
+              "durationMs": 1537,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Take screenshot",
+              "durationMs": 439.95,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Close Chromium",
+              "durationMs": 389.58,
+              "source": "guest console.time"
+            }
+          ],
+          "png": {
+            "width": 1280,
+            "height": 720,
+            "bytes": 7427,
+            "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+          },
+          "cacheStats": null
+        }
+      ],
+      "closure": {
+        "browserClosed": true,
+        "serverClosed": true,
+        "outerPidAbsent": true
+      }
+    },
+    {
+      "group": "B",
+      "attempt": "deeper-confirm-base-2",
+      "receiptSha256": "f483b481eb3d19ebcc458adee7e26d83da5b24df2d74b103a27092dccf0d2444",
+      "startedAt": "2026-12-11T22:09:43.003Z",
+      "finishedAt": "2026-12-11T22:10:38.031Z",
+      "success": true,
+      "sourcePins": {
+        "controllerSha256": "715d6a368535e7df30effcbf71753c091ca2ec668595c269217f9607e5175fdc",
+        "serverSha256": "82864ad12faaedbd2b7ed4d95aab7fc62242a0f1dedc386fdba1e7a80e4c519f"
+      },
+      "sdk": {
+        "version": "0.3.0-261211-8c60aa6",
+        "sourceRevision": "8c60aa603a3e57e385b2abc7217702faf9a6cf81"
+      },
+      "outerBrowser": "159.0.8154.58",
+      "outerPid": 393197,
+      "outerAffinity": "24-31",
+      "environment": {
+        "isolated": true,
+        "hardwareConcurrency": 8,
+        "version": "0ad068abddb5ecf31e3c1c8a82b3c68eacec607b"
+      },
+      "metrics": {
+        "navigationToLinuxReadyMs": 2676.446853,
+        "navigationToEditorReadyMs": 580.8511170000002,
+        "navigationToInteractiveMs": 2676.4534559999997,
+        "navigationToFirstResultMs": 33388.625208,
+        "peakSumRssBytes": 2474430464,
+        "sampledCpuSeconds": 69.48
+      },
+      "http": {
+        "imageRequests": 250,
+        "totalRequests": 268,
+        "imageBodyBytes": 141033472,
+        "otherBodyBytes": 9045904,
+        "allBodyBytes": 150079376,
+        "cacheAssetBodyBytes": 0,
+        "incompleteImageResponses": 0,
+        "ambiguousBodyBytes": 0
+      },
+      "preloadEvents": [],
+      "runs": [
+        {
+          "index": 0,
+          "pid": 128,
+          "sessionId": "09e8fc57-191d-4b51-852c-a3b4ff9ab305",
+          "runMs": 30624,
+          "nodeUptimeAtEntryMs": 3271,
+          "guestTimings": [
+            {
+              "label": "Load Playwright",
+              "durationMs": 11168,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Launch Chromium",
+              "durationMs": 8765,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Create page",
+              "durationMs": 2249,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Page content and click",
+              "durationMs": 1755,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Take screenshot",
+              "durationMs": 491.045,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Close Chromium",
+              "durationMs": 432.605,
+              "source": "guest console.time"
+            }
+          ],
+          "png": {
+            "width": 1280,
+            "height": 720,
+            "bytes": 7427,
+            "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+          },
+          "cacheStats": null
+        },
+        {
+          "index": 1,
+          "pid": 212,
+          "sessionId": "09e8fc57-191d-4b51-852c-a3b4ff9ab305",
+          "runMs": 18116,
+          "nodeUptimeAtEntryMs": 2032,
+          "guestTimings": [
+            {
+              "label": "Load Playwright",
+              "durationMs": 10988,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Launch Chromium",
+              "durationMs": 945.46,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Create page",
+              "durationMs": 895.66,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Page content and click",
+              "durationMs": 1609,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Take screenshot",
+              "durationMs": 377.83,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Close Chromium",
+              "durationMs": 419.795,
+              "source": "guest console.time"
+            }
+          ],
+          "png": {
+            "width": 1280,
+            "height": 720,
+            "bytes": 7427,
+            "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+          },
+          "cacheStats": null
+        }
+      ],
+      "closure": {
+        "browserClosed": true,
+        "serverClosed": true,
+        "outerPidAbsent": true
+      }
+    },
+    {
+      "group": "P",
+      "attempt": "deeper-confirm-preload-3",
+      "receiptSha256": "8f1bd09deb87f984fad04515ed484fcb36481d925cc0329a8d158961b44f441a",
+      "startedAt": "2026-12-11T22:10:38.354Z",
+      "finishedAt": "2026-12-11T22:11:21.346Z",
+      "success": true,
+      "sourcePins": {
+        "controllerSha256": "715d6a368535e7df30effcbf71753c091ca2ec668595c269217f9607e5175fdc",
+        "serverSha256": "82864ad12faaedbd2b7ed4d95aab7fc62242a0f1dedc386fdba1e7a80e4c519f"
+      },
+      "sdk": {
+        "version": "0.3.0-261211-8c60aa6+task-256k-background",
+        "sourceRevision": "8c60aa603a3e57e385b2abc7217702faf9a6cf81"
+      },
+      "outerBrowser": "159.0.8154.58",
+      "outerPid": 403564,
+      "outerAffinity": "24-31",
+      "environment": {
+        "isolated": true,
+        "hardwareConcurrency": 8,
+        "version": "0ad068abddb5ecf31e3c1c8a82b3c68eacec607b"
+      },
+      "metrics": {
+        "navigationToLinuxReadyMs": 1994.114551999999,
+        "navigationToEditorReadyMs": 582.2973549999997,
+        "navigationToInteractiveMs": 1994.1240549999993,
+        "navigationToFirstResultMs": 21910.786817,
+        "peakSumRssBytes": 2532909056,
+        "sampledCpuSeconds": 66.44
+      },
+      "http": {
+        "imageRequests": 222,
+        "totalRequests": 240,
+        "imageBodyBytes": 147587072,
+        "otherBodyBytes": 9049737,
+        "allBodyBytes": 156636809,
+        "cacheAssetBodyBytes": 0,
+        "incompleteImageResponses": 0,
+        "ambiguousBodyBytes": 0
+      },
+      "preloadEvents": [
+        {
+          "outerMs": 4612.951220999999,
+          "version": 1,
+          "planPhase": "task",
+          "mode": "background",
+          "phase": "start",
+          "ranges": 223,
+          "coveredBytes": 141819904,
+          "parallel": 4,
+          "imageSha256": "cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651"
+        },
+        {
+          "outerMs": 12677.794412000001,
+          "version": 1,
+          "planPhase": "task",
+          "mode": "background",
+          "phase": "end",
+          "success": true,
+          "completed": 223,
+          "errors": 0,
+          "elapsedMs": 8064.720000000205,
+          "bytesDelta": 146276352,
+          "requestsDelta": 221
+        }
+      ],
+      "runs": [
+        {
+          "index": 0,
+          "pid": 129,
+          "sessionId": "0e0c9768-e133-4ba1-8a0a-097e125a67a2",
+          "runMs": 19836,
+          "nodeUptimeAtEntryMs": 2304,
+          "guestTimings": [
+            {
+              "label": "Load Playwright",
+              "durationMs": 10809,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Launch Chromium",
+              "durationMs": 1524,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Create page",
+              "durationMs": 938.395,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Page content and click",
+              "durationMs": 1618,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Take screenshot",
+              "durationMs": 457.84,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Close Chromium",
+              "durationMs": 395.495,
+              "source": "guest console.time"
+            }
+          ],
+          "png": {
+            "width": 1280,
+            "height": 720,
+            "bytes": 7427,
+            "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+          },
+          "cacheStats": null
+        },
+        {
+          "index": 1,
+          "pid": 216,
+          "sessionId": "0e0c9768-e133-4ba1-8a0a-097e125a67a2",
+          "runMs": 17511,
+          "nodeUptimeAtEntryMs": 1961,
+          "guestTimings": [
+            {
+              "label": "Load Playwright",
+              "durationMs": 10524,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Launch Chromium",
+              "durationMs": 931.4,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Create page",
+              "durationMs": 815.52,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Page content and click",
+              "durationMs": 1619,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Take screenshot",
+              "durationMs": 445.265,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Close Chromium",
+              "durationMs": 397.6,
+              "source": "guest console.time"
+            }
+          ],
+          "png": {
+            "width": 1280,
+            "height": 720,
+            "bytes": 7427,
+            "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+          },
+          "cacheStats": null
+        }
+      ],
+      "closure": {
+        "browserClosed": true,
+        "serverClosed": true,
+        "outerPidAbsent": true
+      }
+    },
+    {
+      "group": "B",
+      "attempt": "deeper-confirm-base-3",
+      "receiptSha256": "f5221f91af334bf9b89816ead94afa30201b07f79f32b8ff1a4aeb046ccff70e",
+      "startedAt": "2026-12-11T22:11:21.691Z",
+      "finishedAt": "2026-12-11T22:12:16.711Z",
+      "success": true,
+      "sourcePins": {
+        "controllerSha256": "715d6a368535e7df30effcbf71753c091ca2ec668595c269217f9607e5175fdc",
+        "serverSha256": "82864ad12faaedbd2b7ed4d95aab7fc62242a0f1dedc386fdba1e7a80e4c519f"
+      },
+      "sdk": {
+        "version": "0.3.0-261211-8c60aa6",
+        "sourceRevision": "8c60aa603a3e57e385b2abc7217702faf9a6cf81"
+      },
+      "outerBrowser": "159.0.8154.58",
+      "outerPid": 412559,
+      "outerAffinity": "24-31",
+      "environment": {
+        "isolated": true,
+        "hardwareConcurrency": 8,
+        "version": "0ad068abddb5ecf31e3c1c8a82b3c68eacec607b"
+      },
+      "metrics": {
+        "navigationToLinuxReadyMs": 2646.265212,
+        "navigationToEditorReadyMs": 582.6782510000003,
+        "navigationToInteractiveMs": 2646.272614,
+        "navigationToFirstResultMs": 33425.12394699999,
+        "peakSumRssBytes": 2476687360,
+        "sampledCpuSeconds": 69.2
+      },
+      "http": {
+        "imageRequests": 250,
+        "totalRequests": 268,
+        "imageBodyBytes": 141033472,
+        "otherBodyBytes": 9045904,
+        "allBodyBytes": 150079376,
+        "cacheAssetBodyBytes": 0,
+        "incompleteImageResponses": 0,
+        "ambiguousBodyBytes": 0
+      },
+      "preloadEvents": [],
+      "runs": [
+        {
+          "index": 0,
+          "pid": 128,
+          "sessionId": "e096318e-0fa5-471c-b7d4-3ef26559010a",
+          "runMs": 30697,
+          "nodeUptimeAtEntryMs": 3275,
+          "guestTimings": [
+            {
+              "label": "Load Playwright",
+              "durationMs": 11231,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Launch Chromium",
+              "durationMs": 8760,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Create page",
+              "durationMs": 2270,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Page content and click",
+              "durationMs": 1806,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Take screenshot",
+              "durationMs": 468.42,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Close Chromium",
+              "durationMs": 413.125,
+              "source": "guest console.time"
+            }
+          ],
+          "png": {
+            "width": 1280,
+            "height": 720,
+            "bytes": 7427,
+            "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+          },
+          "cacheStats": null
+        },
+        {
+          "index": 1,
+          "pid": 213,
+          "sessionId": "e096318e-0fa5-471c-b7d4-3ef26559010a",
+          "runMs": 18072,
+          "nodeUptimeAtEntryMs": 2005,
+          "guestTimings": [
+            {
+              "label": "Load Playwright",
+              "durationMs": 10864,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Launch Chromium",
+              "durationMs": 977.81,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Create page",
+              "durationMs": 869.745,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Page content and click",
+              "durationMs": 1676,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Take screenshot",
+              "durationMs": 443.035,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Close Chromium",
+              "durationMs": 425.67,
+              "source": "guest console.time"
+            }
+          ],
+          "png": {
+            "width": 1280,
+            "height": 720,
+            "bytes": 7427,
+            "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+          },
+          "cacheStats": null
+        }
+      ],
+      "closure": {
+        "browserClosed": true,
+        "serverClosed": true,
+        "outerPidAbsent": true
+      }
+    },
+    {
+      "group": "K",
+      "attempt": "deeper-confirm-combined-3",
+      "receiptSha256": "61aa42aad298c023415559b4b058da128e52d9e724ffb9306add9d15b6f2d8d9",
+      "startedAt": "2026-12-11T22:12:17.037Z",
+      "finishedAt": "2026-12-11T22:12:52.203Z",
+      "success": true,
+      "sourcePins": {
+        "controllerSha256": "715d6a368535e7df30effcbf71753c091ca2ec668595c269217f9607e5175fdc",
+        "serverSha256": "82864ad12faaedbd2b7ed4d95aab7fc62242a0f1dedc386fdba1e7a80e4c519f"
+      },
+      "sdk": {
+        "version": "0.3.0-261211-8c60aa6+task-preload+matched-cache",
+        "sourceRevision": "8c60aa603a3e57e385b2abc7217702faf9a6cf81"
+      },
+      "outerBrowser": "159.0.8154.58",
+      "outerPid": 423606,
+      "outerAffinity": "24-31",
+      "environment": {
+        "isolated": true,
+        "hardwareConcurrency": 8,
+        "version": "0ad068abddb5ecf31e3c1c8a82b3c68eacec607b"
+      },
+      "metrics": {
+        "navigationToLinuxReadyMs": 2064.8614230000003,
+        "navigationToEditorReadyMs": 581.8900370000001,
+        "navigationToInteractiveMs": 2064.870984,
+        "navigationToFirstResultMs": 18082.327386999998,
+        "peakSumRssBytes": 2608197632,
+        "sampledCpuSeconds": 55.06
+      },
+      "http": {
+        "imageRequests": 222,
+        "totalRequests": 248,
+        "imageBodyBytes": 147587072,
+        "otherBodyBytes": 12656440,
+        "allBodyBytes": 160243512,
+        "cacheAssetBodyBytes": 3601676,
+        "incompleteImageResponses": 0,
+        "ambiguousBodyBytes": 0
+      },
+      "preloadEvents": [
+        {
+          "outerMs": 4648.349711,
+          "version": 1,
+          "planPhase": "task",
+          "mode": "background",
+          "phase": "start",
+          "ranges": 223,
+          "coveredBytes": 141819904,
+          "parallel": 4,
+          "imageSha256": "cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651"
+        },
+        {
+          "outerMs": 12881.192653,
+          "version": 1,
+          "planPhase": "task",
+          "mode": "background",
+          "phase": "end",
+          "success": true,
+          "completed": 223,
+          "errors": 0,
+          "elapsedMs": 8232.295000000158,
+          "bytesDelta": 146341888,
+          "requestsDelta": 221
+        }
+      ],
+      "runs": [
+        {
+          "index": 0,
+          "pid": 132,
+          "sessionId": "f516d48b-8250-4471-b806-b054bb884ed9",
+          "runMs": 15939,
+          "nodeUptimeAtEntryMs": 2941,
+          "guestTimings": [
+            {
+              "label": "Load Playwright",
+              "durationMs": 6708,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Launch Chromium",
+              "durationMs": 1512,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Create page",
+              "durationMs": 720.325,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Page content and click",
+              "durationMs": 1315,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Take screenshot",
+              "durationMs": 430.425,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Close Chromium",
+              "durationMs": 301.58,
+              "source": "guest console.time"
+            }
+          ],
+          "png": {
+            "width": 1280,
+            "height": 720,
+            "bytes": 7427,
+            "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+          },
+          "cacheStats": {
+            "kind": "pw-cached-data-stats",
+            "identity": {
+              "node": "20.19.2",
+              "v8": "11.3.244.8-node.38",
+              "arch": "arm64",
+              "platform": "linux",
+              "cachedDataVersionTag": 2960025426,
+              "wrapperSha256": "c7ef4cb391930735912f25b4471d4e183028d51d00c3f8e23ac4f409e46e86b3",
+              "execArgv": [
+                "--require",
+                "/work/cache/preload.cjs"
+              ],
+              "nodeOptions": "--unhandled-rejections=strict"
+            },
+            "available": true,
+            "loads": [
+              {
+                "file": "/opt/node_modules/playwright-core/lib/coreBundle.js",
+                "status": "accepted",
+                "dataBytes": 2291984,
+                "readAndGuardMs": 173.59008799999992,
+                "compileMs": 288.600097,
+                "evaluateMs": 5946.71997
+              },
+              {
+                "file": "/opt/node_modules/playwright-core/lib/utilsBundle.js",
+                "status": "accepted",
+                "dataBytes": 1303552,
+                "readAndGuardMs": 111.22998100000041,
+                "compileMs": 133.929932,
+                "evaluateMs": 3749.2448729999996
+              }
+            ]
+          }
+        },
+        {
+          "index": 1,
+          "pid": 223,
+          "sessionId": "f516d48b-8250-4471-b806-b054bb884ed9",
+          "runMs": 13513,
+          "nodeUptimeAtEntryMs": 2602,
+          "guestTimings": [
+            {
+              "label": "Load Playwright",
+              "durationMs": 6629,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Launch Chromium",
+              "durationMs": 847.82,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Create page",
+              "durationMs": 579.2,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Page content and click",
+              "durationMs": 1285,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Take screenshot",
+              "durationMs": 428.525,
+              "source": "guest console.time"
+            },
+            {
+              "label": "Close Chromium",
+              "durationMs": 306.365,
+              "source": "guest console.time"
+            }
+          ],
+          "png": {
+            "width": 1280,
+            "height": 720,
+            "bytes": 7427,
+            "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+          },
+          "cacheStats": {
+            "kind": "pw-cached-data-stats",
+            "identity": {
+              "node": "20.19.2",
+              "v8": "11.3.244.8-node.38",
+              "arch": "arm64",
+              "platform": "linux",
+              "cachedDataVersionTag": 2960025426,
+              "wrapperSha256": "c7ef4cb391930735912f25b4471d4e183028d51d00c3f8e23ac4f409e46e86b3",
+              "execArgv": [
+                "--require",
+                "/work/cache/preload.cjs"
+              ],
+              "nodeOptions": "--unhandled-rejections=strict"
+            },
+            "available": true,
+            "loads": [
+              {
+                "file": "/opt/node_modules/playwright-core/lib/coreBundle.js",
+                "status": "accepted",
+                "dataBytes": 2291984,
+                "readAndGuardMs": 167.679932,
+                "compileMs": 251.80004899999994,
+                "evaluateMs": 5928.2099610000005
+              },
+              {
+                "file": "/opt/node_modules/playwright-core/lib/utilsBundle.js",
+                "status": "accepted",
+                "dataBytes": 1303552,
+                "readAndGuardMs": 101.81518599999981,
+                "compileMs": 116.33984400000008,
+                "evaluateMs": 3761.454834
+              }
+            ]
+          }
+        }
+      ],
+      "closure": {
+        "browserClosed": true,
+        "serverClosed": true,
+        "outerPidAbsent": true
+      }
+    }
+  ],
+  "summaries": {
+    "B": {
+      "navigationToLinuxReadyMs": {
+        "n": 3,
+        "median": 2672.3454739999993,
+        "min": 2646.265212,
+        "max": 2676.446853,
+        "individual": [
+          2672.3454739999993,
+          2676.446853,
+          2646.265212
+        ]
+      },
+      "navigationToFirstResultMs": {
+        "n": 3,
+        "median": 33425.12394699999,
+        "min": 33388.625208,
+        "max": 33891.082863,
+        "individual": [
+          33891.082863,
+          33388.625208,
+          33425.12394699999
+        ]
+      },
+      "firstRunMs": {
+        "n": 3,
+        "median": 30697,
+        "min": 30624,
+        "max": 31137,
+        "individual": [
+          31137,
+          30624,
+          30697
+        ]
+      },
+      "repeatRunMs": {
+        "n": 3,
+        "median": 18116,
+        "min": 18072,
+        "max": 18576,
+        "individual": [
+          18576,
+          18116,
+          18072
+        ]
+      },
+      "imageBodyBytes": {
+        "n": 3,
+        "median": 141033472,
+        "min": 141033472,
+        "max": 141033472,
+        "individual": [
+          141033472,
+          141033472,
+          141033472
+        ]
+      },
+      "allBodyBytes": {
+        "n": 3,
+        "median": 150079376,
+        "min": 150079376,
+        "max": 150079376,
+        "individual": [
+          150079376,
+          150079376,
+          150079376
+        ]
+      },
+      "imageRequests": {
+        "n": 3,
+        "median": 250,
+        "min": 250,
+        "max": 250,
+        "individual": [
+          250,
+          250,
+          250
+        ]
+      },
+      "totalRequests": {
+        "n": 3,
+        "median": 268,
+        "min": 268,
+        "max": 268,
+        "individual": [
+          268,
+          268,
+          268
+        ]
+      },
+      "peakSumRssBytes": {
+        "n": 3,
+        "median": 2476687360,
+        "min": 2474430464,
+        "max": 2531155968,
+        "individual": [
+          2531155968,
+          2474430464,
+          2476687360
+        ]
+      },
+      "sampledCpuSeconds": {
+        "n": 3,
+        "median": 69.48,
+        "min": 69.2,
+        "max": 70.85,
+        "individual": [
+          70.85,
+          69.48,
+          69.2
+        ]
+      }
+    },
+    "P": {
+      "navigationToLinuxReadyMs": {
+        "n": 3,
+        "median": 1989.8525620000005,
+        "min": 1986.041503,
+        "max": 1994.114551999999,
+        "individual": [
+          1989.8525620000005,
+          1986.041503,
+          1994.114551999999
+        ]
+      },
+      "navigationToFirstResultMs": {
+        "n": 3,
+        "median": 22014.739988,
+        "min": 21910.786817,
+        "max": 22084.541837999997,
+        "individual": [
+          22084.541837999997,
+          22014.739988,
+          21910.786817
+        ]
+      },
+      "firstRunMs": {
+        "n": 3,
+        "median": 19932,
+        "min": 19836,
+        "max": 19998,
+        "individual": [
+          19998,
+          19932,
+          19836
+        ]
+      },
+      "repeatRunMs": {
+        "n": 3,
+        "median": 17511,
+        "min": 17048,
+        "max": 18033,
+        "individual": [
+          18033,
+          17048,
+          17511
+        ]
+      },
+      "imageBodyBytes": {
+        "n": 3,
+        "median": 147587072,
+        "min": 147587072,
+        "max": 147587072,
+        "individual": [
+          147587072,
+          147587072,
+          147587072
+        ]
+      },
+      "allBodyBytes": {
+        "n": 3,
+        "median": 156636809,
+        "min": 156636809,
+        "max": 156636809,
+        "individual": [
+          156636809,
+          156636809,
+          156636809
+        ]
+      },
+      "imageRequests": {
+        "n": 3,
+        "median": 222,
+        "min": 222,
+        "max": 222,
+        "individual": [
+          222,
+          222,
+          222
+        ]
+      },
+      "totalRequests": {
+        "n": 3,
+        "median": 240,
+        "min": 240,
+        "max": 240,
+        "individual": [
+          240,
+          240,
+          240
+        ]
+      },
+      "peakSumRssBytes": {
+        "n": 3,
+        "median": 2532909056,
+        "min": 2528800768,
+        "max": 2552127488,
+        "individual": [
+          2552127488,
+          2528800768,
+          2532909056
+        ]
+      },
+      "sampledCpuSeconds": {
+        "n": 3,
+        "median": 66.44,
+        "min": 65.02,
+        "max": 68.02,
+        "individual": [
+          68.02,
+          65.02,
+          66.44
+        ]
+      }
+    },
+    "K": {
+      "navigationToLinuxReadyMs": {
+        "n": 3,
+        "median": 2058.086151,
+        "min": 2040.434807,
+        "max": 2064.8614230000003,
+        "individual": [
+          2040.434807,
+          2058.086151,
+          2064.8614230000003
+        ]
+      },
+      "navigationToFirstResultMs": {
+        "n": 3,
+        "median": 18045.910197,
+        "min": 17770.247959,
+        "max": 18082.327386999998,
+        "individual": [
+          18045.910197,
+          17770.247959,
+          18082.327386999998
+        ]
+      },
+      "firstRunMs": {
+        "n": 3,
+        "median": 15904,
+        "min": 15631,
+        "max": 15939,
+        "individual": [
+          15904,
+          15631,
+          15939
+        ]
+      },
+      "repeatRunMs": {
+        "n": 3,
+        "median": 13252,
+        "min": 12805,
+        "max": 13513,
+        "individual": [
+          13252,
+          12805,
+          13513
+        ]
+      },
+      "imageBodyBytes": {
+        "n": 3,
+        "median": 147587072,
+        "min": 147587072,
+        "max": 147587072,
+        "individual": [
+          147587072,
+          147587072,
+          147587072
+        ]
+      },
+      "allBodyBytes": {
+        "n": 3,
+        "median": 160243512,
+        "min": 160243512,
+        "max": 160243512,
+        "individual": [
+          160243512,
+          160243512,
+          160243512
+        ]
+      },
+      "imageRequests": {
+        "n": 3,
+        "median": 222,
+        "min": 222,
+        "max": 222,
+        "individual": [
+          222,
+          222,
+          222
+        ]
+      },
+      "totalRequests": {
+        "n": 3,
+        "median": 248,
+        "min": 248,
+        "max": 248,
+        "individual": [
+          248,
+          248,
+          248
+        ]
+      },
+      "peakSumRssBytes": {
+        "n": 3,
+        "median": 2603864064,
+        "min": 2582786048,
+        "max": 2608197632,
+        "individual": [
+          2582786048,
+          2603864064,
+          2608197632
+        ]
+      },
+      "sampledCpuSeconds": {
+        "n": 3,
+        "median": 55.06,
+        "min": 53.42,
+        "max": 55.66,
+        "individual": [
+          55.66,
+          53.42,
+          55.06
+        ]
+      }
+    }
+  },
+  "medianChangeVersusBPercent": {
+    "P": {
+      "navigationToLinuxReadyMs": -25.53909734501636,
+      "navigationToFirstResultMs": -34.13714778468042,
+      "firstRunMs": -35.068573476235464,
+      "repeatRunMs": -3.339589313314195,
+      "imageBodyBytes": 4.646840148698894,
+      "allBodyBytes": 4.369309877727634,
+      "imageRequests": -11.2,
+      "totalRequests": -10.447761194029848,
+      "peakSumRssBytes": 2.270036053319213,
+      "sampledCpuSeconds": -4.375359815774327
+    },
+    "K": {
+      "navigationToLinuxReadyMs": -22.98577519172955,
+      "navigationToFirstResultMs": -46.01094007724787,
+      "firstRunMs": -48.19037690979574,
+      "repeatRunMs": -26.849194082578933,
+      "imageBodyBytes": 4.646840148698894,
+      "allBodyBytes": 6.772506836648895,
+      "imageRequests": -11.2,
+      "totalRequests": -7.462686567164178,
+      "peakSumRssBytes": 5.134951873780302,
+      "sampledCpuSeconds": -20.75417386298215
+    }
+  },
+  "accounting": "Actual successful writable-callback body bytes across both Runs, excluding headers/TCP and not proving browser receipt. Guest/page timers are nested; no summation of overlapping clocks.",
+  "resourceSemantics": "250ms sampled process-tree CPU lower bound and incomplete RSS sum, shared pages can be double-counted; not guest RAM, USS/PSS or a leak test. Whole row includes both Runs.",
+  "checks": {
+    "independentRows": 9,
+    "runs": 18,
+    "allPngFileHashesVerified": true,
+    "preloadRowsQualified": 6,
+    "preloadReadCompletionsEach": 223,
+    "cacheRunsQualified": 6,
+    "acceptedBundleCaches": 12,
+    "allImageResponsesComplete": true,
+    "allAmbiguousWriteBytesZero": true,
+    "allRecordedClosureFlagsTrue": true
+  },
+  "limits": [
+    "n=3 per arm on one host/model; no universal Internet or mobile/browser claim.",
+    "Task hot set is derived from one fixed default program and image; not a generic arbitrary-script prediction.",
+    "Ordinary reused Linux semantics retained; Node/Chromium are fresh each Run.",
+    "Same-policy comparison does not measure cacheTurns effect separately.",
+    "No memory-leak-freedom claim; resource counters retain documented sampling/shared-page limits."
+  ]
+}
