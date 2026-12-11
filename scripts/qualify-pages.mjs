@@ -9,13 +9,13 @@ if(!values.url||!values.out)throw Error('Supply --url HTTPS_PAGES_URL --out NEW_
 const target=new URL(values.url);
 if(target.protocol!=='https:')throw Error('Use the actual HTTPS deployment');
 const out=values.out;
-fs.mkdirSync(out,{recursive:true});
+fs.mkdirSync(out);
 const result={kind:'github-pages-real-guest-qualification',url:target.href,startedAt:new Date().toISOString(),success:false,runs:[],requests:[],pageErrors:[],browserClosed:false};
 const save=()=>fs.writeFileSync(out+'/result.json',JSON.stringify(result,null,2)+'\n');
 const must=(v,m)=>{if(!v)throw Error(m)};
-let browser;
-const timeout=setTimeout(()=>{result.error='Fixed 900-second observer deadline exceeded';save();process.exit(124)},900000);
+let browser, timeout;
 try {
+ await Promise.race([(async()=>{
  browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE||undefined,headless:true,chromiumSandbox:true,args:['--disable-dev-shm-usage'],timeout:30000});
  result.outerBrowser=browser.version();
  const cdp=await browser.newBrowserCDPSession();
@@ -23,7 +23,7 @@ try {
  await cdp.detach();
  const context=await browser.newContext({viewport:{width:1500,height:1100},serviceWorkers:'allow',acceptDownloads:true});
  const page=await context.newPage();
- page.on('request',r=>{if(result.requests.length<4096){const u=new URL(r.url());result.requests.push({url:u.origin+u.pathname,method:r.method(),range:r.headers().range});}else result.overflow=true});
+ page.on('request',r=>{if(result.requests.length<4096){const u=new URL(r.url());result.requests.push({url:u.origin+u.pathname,method:r.method(),range:r.headers().range});}else result.requestOverflow=true});
  result.mainNavigations=[];
  page.on('framenavigated',frame=>{if(frame===page.mainFrame())result.mainNavigations.push({url:frame.url(),at:new Date().toISOString()})});
  result.imageResponses=[];
@@ -87,6 +87,7 @@ try {
  const first=await run('default-first',undefined,true);await png(first,'default-first');
  const second=await run('default-repeat',undefined,true);await png(second,'default-repeat');
  must(first.sessionId===second.sessionId&&first.runId!==second.runId,'OS reuse / fresh Run identities');
+ must(first.png.sha256===second.png.sha256,'Repeated screenshot bytes differ');
  for(const row of [first,second])for(const marker of ['Program entered; Node uptime:','Load Playwright:','Launch Chromium:','Create page:','Page content and click:','Take screenshot:','Close Chromium:','It works!'])must(row.output.includes(marker),row.label+' missing '+marker);
  await page.getByText('Show timing timeline',{exact:true}).click();
  const downloadPromise=page.waitForEvent('download',{timeout:10000});
@@ -126,11 +127,12 @@ try {
  const recovery=await run('recovery-after-cancel',"console.log('recovery-passed');",true);
  must(recovery.output.includes('recovery-passed')&&recovery.sessionId!==cancelled.detail.sessionId,'Recovery did not use fresh Linux');
  result.finalEvents=await events();
- result.overflow=await page.evaluate(()=>window.__qualification.overflow);
- must(!result.overflow,'Event overflow');must(result.pageErrors.length===0,'Frontend page error');
- must(!result.requests.some(r=>['/api/','/service/','/file-uploads/'].some(prefix=>new URL(r.url).pathname.startsWith(prefix))),'Local mode made execution API request');
+ result.eventOverflow=await page.evaluate(()=>window.__qualification.overflow);
+ must(!result.eventOverflow&&!result.requestOverflow,'Observer overflow');must(result.pageErrors.length===0,'Frontend page error');
+ must(!result.requests.some(r=>['/api/','/service/','/file-uploads/'].some(prefix=>new URL(r.url).pathname.includes(prefix))),'Local mode made execution API request');
  await Promise.all(responseObservers);
  result.success=true;
+ })(),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('Fixed 900-second observer deadline exceeded')),900000)})]);
 } catch(e){result.error=String(e);}
 finally {
  if(browser){
