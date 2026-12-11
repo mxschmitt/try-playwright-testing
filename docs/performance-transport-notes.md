@@ -190,3 +190,29 @@ negotiation/range exclusions, shared shaping, cancellation, immutable-source
 guards, ledger bounds, both isolation modes and exact listener closure.
 Receipts are private under `.local/performance/transport/`; these controls
 are not browser benchmarks or application performance evidence.
+
+## Receipt summaries
+
+The read-only summarizer runs without SDK imports or browsers:
+
+```sh
+node scripts/performance/summarize.mjs \
+  --json .local/performance/new-summary.json \
+  --csv .local/performance/new-summary.csv \
+  .local/performance/runs/ATTEMPT/result.json
+```
+
+Outputs must be new. JSON preserves incomplete/failed attempts, unknowns,
+source/helper hashes, phase evidence, separate outer/page/guest clocks,
+server-byte classes, sampled resources and recorded cleanup checks.
+Compile and streaming-download intervals can overlap. Guest timers and
+page-observed program stages are different observations; they are not added
+to an enclosing Run total. A download's reported total0 stays unknown, with
+the raw reported value retained. Cumulative sampled CPU uses its maximum,
+not a sum of successive snapshots. Intermediate HTTP snapshots remain partial.
+
+CSV has one row per Run, or one row for a failure before any Run. Its
+`attempt_*` fields repeat and must not be summed across those rows.
+Seven pure accounting controls pass. SDK version/source fields remain null
+when the controller did not capture them; staging receipts supply separate
+package evidence rather than silently filling missing as-run provenance.

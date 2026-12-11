@@ -224,3 +224,46 @@ logical/physical extent maps for twelve large or startup-relevant files.
 The private helpers are `prepare.py`, `build-lz4-tools.py` and
 `audit-metadata.py`. They prepare data and native tools only, and never execute
 guest programs.
+
+## Portable packing interface
+
+The committed `scripts/performance/prepare-images.py` exposes the six exact
+recipes without private paths or bundled images. The companion
+`scripts/performance/image-trim-manifest.json` freezes the original normalized
+tar identity, package-state prefixes, all sixty administrative entries and
+their source mapping/hash, expected removal totals and declared capability
+losses. Its SHA-256 is
+`b43ffc84273040677bf02ccc1b6ca8fb0b2856bdd42760b58e91781b96ca4101`.
+
+For example, with the original normalized tar and native tools supplied
+separately:
+
+```sh
+python3 scripts/performance/prepare-images.py \
+  --variant zstd3-128k \
+  --tar /owned-inputs/chromium.tar \
+  --mkfs /owned-tools/erofs-utils-1.8.6/mkfs/mkfs.erofs \
+  --mkfs-sha256 95d7fe9f35ffb7184cb5878ab3389c37c7d0c5288b94deef06d3b16ff1e6cddd \
+  --fsck /owned-tools/erofs-utils-1.8.6/fsck/fsck.erofs \
+  --fsck-sha256 3fcbe7ee8e30aa1fa5d429d6575fb8920cc57ded9542b76be12035d09ef05fb5 \
+  --out /owned-output/zstd3-128k
+```
+
+Select another recipe with `--variant`; `--list` prints all six. LZ4 requires
+the separate LZ4-capable tool paths and their explicit hashes above. Do not
+reuse the same output directory. The helper fully hashes the source and tools,
+preserves retained tar bytes/metadata for the trim, runs native packing and a
+complete encoded-data filesystem check, and retains commands, terminal status,
+failures, hashes and elapsed preparation times. It executes no guest binary.
+It does not silently install or upgrade host packages.
+
+The measured candidate artifacts above were built by the earlier private
+preparer with additional extraction and direct inode reconciliation. This new
+portable wrapper has been source/syntax inspected but has not packed another
+image during the browser timing window. Its native checks are not a substitute
+for actual guest/runtime qualification. A clone also does not contain the
+required normalized tar or native tools.
+
+The separate [startup source audit](performance-startup-notes.md) explains
+existing Wasm/SIMD behavior, supported compiled-module sharing and snapshot
+options without claiming a new measured startup gain.

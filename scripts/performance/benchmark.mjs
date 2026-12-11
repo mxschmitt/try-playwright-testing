@@ -9,6 +9,7 @@ import {execFileSync} from 'node:child_process';
 import {parseArgs} from 'node:util';
 import {pathToFileURL} from 'node:url';
 import {startPerformanceServer} from './server.mjs';
+import {qualifyStockCacheReceipt} from './cache-receipt.mjs';
 
 const require = createRequire(new URL('../../frontend/package.json', import.meta.url));
 const {chromium} = require('playwright-core');
@@ -46,10 +47,15 @@ function sampleTree(rootPid, observations, history, started) {
 
 /** One independent browser/Linux row; optional second Run retains Linux. */
 export async function benchmark(config, arm, out) {
+  must(Number.isInteger(arm.runs ?? 2) && (arm.runs ?? 2) >= 1 && (arm.runs ?? 2) <= 10,
+    'Use one to ten bounded Runs.');
+  must(Number.isInteger(arm.idleAfterRunMs ?? 0) && (arm.idleAfterRunMs ?? 0) >= 0
+    && (arm.idleAfterRunMs ?? 0) <= 10000, 'Idle observation must be at most ten seconds per Run.');
   await fsp.mkdir(out);
   const started = performance.now();
   const result = {
-    kind: 'browser-local-performance-row', arm, startedAt: new Date().toISOString(),
+    kind: arm.generateCache ? 'guest-cache-preparation-not-timing' : 'browser-local-performance-row',
+    arm, startedAt: new Date().toISOString(),
     success: false, browserClosed: false, serverClosed: false, pageErrors: [],
     events: [], navigations: [], runs: [], processSamples: [],
     provenance: {
@@ -102,7 +108,8 @@ export async function benchmark(config, arm, out) {
       });
       await page.addInitScript(() => {
         window.__performanceObservation = {events: [], longTasks: [], overflow: false};
-        for (const type of ['try-playwright:diagnostic', 'try-playwright:warm-kernel', 'try-playwright:performance-variant']) {
+        for (const type of ['try-playwright:diagnostic', 'try-playwright:warm-kernel',
+          'try-playwright:performance-variant', 'try-playwright:performance-cache']) {
           window.addEventListener(type, event => {
             const value = {type, atPageMs: performance.now(), timeOrigin: performance.timeOrigin, detail: event.detail};
             const state = window.__performanceObservation;
@@ -169,6 +176,13 @@ export async function benchmark(config, arm, out) {
         row.timings = row.events.filter(e => e.detail.phase === 'program-timing').map(e => e.detail.data);
         const output = page.getByTestId('right-panel');
         row.output = await output.innerText();
+        if (arm.stockCache === true) {
+          const descriptor = arm.stockCacheDescriptor === undefined ? undefined
+            : config.cacheDescriptors?.[arm.stockCacheDescriptor];
+          must(arm.stockCacheDescriptor === undefined || descriptor,
+            'The selected cache requires an explicitly staged trusted descriptor.');
+          row.cache = qualifyStockCacheReceipt(row.output, descriptor);
+        }
         row.nodeUptimeAtEntryMs = Number(row.output.match(/Node uptime:\s*([\d.]+)\s*s/)?.[1]) * 1000;
         must(row.output.includes('It works!') && row.timings.length === 6, 'Default program output/timings missing.');
         const image = output.locator('img');
@@ -183,8 +197,44 @@ export async function benchmark(config, arm, out) {
         row.png = {width: png.width, height: png.height, bytes: bytes.length, sha256: sha256(bytes)};
         must(png.width === 1280 && png.height === 720 && row.png.sha256 === expectedPng, 'PNG differs.');
         await fsp.writeFile(path.join(out, `run-${index}.png`), bytes);
+        if (arm.generateCache) {
+          must(index === 0 && arm.runs === 1, 'Cache preparation requires one bounded Run.');
+          const generated = await page.evaluate(() => window.__cacheGeneration);
+          const names = ['coreBundle.bin', 'generation-receipt.json', 'metadata.json', 'utilsBundle.bin'];
+          must(generated?.kind === 'browser-guest-stock-cache-export-v1'
+            && Array.isArray(generated.files) && generated.files.length === 4
+            && generated.files.map(file => file.name).sort().join(',') === names.join(','),
+          'Expected exactly four fixed generated cache files.');
+          const directory = path.join(out, 'generated-cache');
+          await fsp.mkdir(directory);
+          let total = 0;
+          const files = [];
+          for (const file of generated.files) {
+            must(Number.isInteger(file.bytes) && file.bytes > 0 && file.bytes <= 16 * 1024 * 1024
+              && typeof file.base64 === 'string' && file.base64.length <= 24 * 1024 * 1024,
+            'Generated cache export exceeds its bound.');
+            const payload = Buffer.from(file.base64, 'base64');
+            total += payload.length;
+            must(total <= 17 * 1024 * 1024 && payload.length === file.bytes
+              && sha256(payload) === file.sha256, 'Generated cache export identity differs.');
+            await fsp.writeFile(path.join(directory, file.name), payload, {flag: 'wx'});
+            files.push({name: file.name, bytes: file.bytes, sha256: file.sha256});
+          }
+          row.cacheGeneration = {metadata: generated.metadata, receipt: generated.receipt, files, totalBytes: total};
+        }
         row.server = server.snapshot();
         row.resultCollectedAtMs = observe(); save();
+        if (arm.idleAfterRunMs) {
+          sampleTree(result.outerProcess.id, result.processSamples, history, started);
+          row.idle = {start: {...result.processSamples.at(-1)}};
+          // An intentional, bounded idle measurement; no readiness depends on this delay.
+          await page.waitForTimeout(arm.idleAfterRunMs);
+          sampleTree(result.outerProcess.id, result.processSamples, history, started);
+          row.idle.end = {...result.processSamples.at(-1)};
+          row.idle.sampledCpuSeconds = row.idle.end.sampledCpuSeconds - row.idle.start.sampledCpuSeconds;
+          row.idle.elapsedMs = row.idle.end.atMs - row.idle.start.atMs;
+          save();
+        }
       }
       if (result.runs.length > 1)
         must(result.runs[0].sessionId === result.runs[1].sessionId

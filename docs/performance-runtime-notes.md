@@ -105,8 +105,9 @@ elapsed time as the uninstrumented result.
 1. **Stock package with accepted V8 cached data.** Keep this image, SDK,
    package source, fresh Node process and Chromium lifecycle unchanged. Compare
    stock loading with an allowlisted preloader for the two exact bundles above.
-   Previously retained compatible ARM64 cache inputs total 3,231,823 bytes
-   including helpers and metadata. Require both cache entries to be accepted;
+   Previously retained compatible ARM64 cache delivery totaled 3,231,823 bytes,
+   including a 1,331-byte descriptor; its six payload/helper files total
+   3,230,492 bytes. Require both cache entries to be accepted;
    check Node/V8/architecture/version tag, wrapper, source and payload hashes.
    Guard failures must fall back before evaluation, and evaluation failures
    must propagate without evaluating twice. Measure click-to-artifact including
