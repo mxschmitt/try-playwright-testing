@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub hosting diagnostics</title>
+<style>
+body{max-width:64rem;margin:3rem auto;padding:0 1rem;font:16px/1.5 system-ui;background:#f6f7fa;color:#17202b}
+button{padding:.6rem 1rem;font:inherit}pre{padding:1rem;background:white;border:1px solid #ccd2da;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<h1>GitHub hosting diagnostics</h1>
+<p>These bounded requests test byte ranges, cross-origin access and isolation.
+No Linux or browser guest starts on this page.</p>
+<p><a href="./">Open the playground</a></p>
+<button id="run">Run fetch checks</button>
+<pre id="results">Waiting.</pre>
+<script type="module" src="./hosting-probe.js"></script>
+</html>
