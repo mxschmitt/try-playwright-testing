@@ -4,21 +4,34 @@ import InfoIcon from '@rsuite/icons/InfoRound';
 import GitHubIcon from '@rsuite/icons/legacy/Github';
 import { CodeLanguage } from '../constants';
 import { CodeContext } from './CodeContext';
+import { useThemePreference, type ThemePreference } from '../hooks/useDarkMode'
 
 import styles from './Header.module.css'
 
 const Header: React.FunctionComponent = () => {
   const { codeLanguage } = useContext(CodeContext)
+  const theme = useThemePreference()
   const documentationLink = determineDocumentationLink(codeLanguage)
   return (
-    <Navbar appearance="inverse">
+    <Navbar appearance="subtle" className={styles.header}>
       <Navbar.Brand {...{href: "https://playwright.tech"}}>
+        <span className={styles.mark} aria-hidden="true">&gt;_</span>
         <strong className={styles.hideSmallScreens}>Try</strong>{' '}
-        <strong>Playwright</strong>{' '}
-        <span role="img" aria-label="Playwright">🎭</span>
+        <strong>Playwright</strong>
       </Navbar.Brand>
       <Navbar.Content align="right">
         <Nav>
+          <Nav.Item as="div" className={styles.themeItem}>
+            <label className={styles.themeLabel}>
+              <span className={styles.hideSmallScreens}>Theme</span>
+              <select aria-label="Color theme" value={theme.preference}
+                onChange={event => theme.setPreference(event.target.value as ThemePreference)}>
+                <option value="system">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </label>
+          </Nav.Item>
           <Nav.Item href={documentationLink} target="_blank" rel="noopener noreferrer" icon={<InfoIcon />}>
             <span className={styles.hideSmallScreens}>
               Documentation

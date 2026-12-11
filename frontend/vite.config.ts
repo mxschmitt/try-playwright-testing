@@ -34,12 +34,14 @@ export default defineConfig({
           ? html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,
             script => script.includes('type="module"') ? script : '')
           : html
+        output = output.replace('<head>', `<head>
+<script>(()=>{let p='system';try{p=localStorage.getItem('try-playwright:theme')||p}catch{}const d=p==='dark'||(p!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=d?'dark':'light';document.documentElement.style.colorScheme=d?'dark':'light'})();</script>`)
         if (process.env.VITE_GITHUB_PAGES === '1') {
           // GitHub Pages has no configurable COOP/COEP response headers.
           // This pinned worker adds them and reloads the first visit.
           output = output.replace('</head>', [
             '<script>window.coi={coepCredentialless:()=>false,coepDegrade:()=>false};</script>',
-            `<script src="${base}coi-serviceworker.js"></script>`,
+            `<script src="${base}coi-serviceworker.js?v=${encodeURIComponent(process.env.VITE_GIT_SHA || 'local')}"></script>`,
             '</head>',
           ].join('\n'))
         }

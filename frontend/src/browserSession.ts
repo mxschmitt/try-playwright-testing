@@ -1,6 +1,7 @@
 import type { ExecutionResponse } from './execution/types'
 import { readConfig, type Config, type LocalEngine } from './unkernelExecution'
 import { collectLocalFiles, createWorkFs, releaseWorkFiles } from './localWork'
+import { imageTelemetrySource } from './execution/browser/imageTelemetry'
 
 type KernelLifecycle = 'reuse'
 type Session = {
@@ -160,20 +161,30 @@ async function boot(session: Session, previous?: Session): Promise<Session> {
     diagnostic(session, 'session-config-loading')
     const config = session.config = await readConfig(signal)
     diagnostic(session, 'session-boot-start', { cpus: config.cpus, memoryMiB: config.memoryMiB })
+    diagnostic(session, 'session-sdk-loading')
     const sdk = session.sdk = await withSignal(import(/* @vite-ignore */ new URL(config.sdk, location.href).href), signal)
+    diagnostic(session, 'session-sdk-loaded')
     const support = await withSignal<{ ok: boolean; problems: string[] }>(sdk.checkSupport(), signal)
     if (!support.ok) throw new Error(support.problems.join('\n'))
+    const image = await withSignal(imageTelemetrySource(
+      new URL(config.images[session.engine], location.href).href, session.id,
+    ), signal)
+    diagnostic(session, 'image-observer', { available: image.available })
     const wisp = config.wisp
+    let runtimeLogs = 0
     // No host filesystem is mounted during preparation. Each Run mounts its
     // own bounded MemoryFs after the operating system has become ready.
     session.vm = await sdk.createKernel({
       worker: true,
       distro: {
-        kind: 'http', url: new URL(config.images[session.engine], location.href).href, readOnly: true,
+        kind: 'http', url: image.url, readOnly: true,
       },
       cpus: config.cpus, memoryMiB: config.memoryMiB, signal,
       ...(wisp ? { net: { kind: 'net', backend: { kind: 'wisp', servers: [wisp] } } } : {}),
       onProgress: (progress: unknown) => diagnostic(session, 'session_kernel_progress', progress),
+      log: (message: string) => {
+        if (runtimeLogs++ < 60) diagnostic(session, 'runtime-log', { message: String(message).slice(0, 600) })
+      },
     })
     if (signal.aborted || current !== session) {
       await stopVm(session, 'Linux preparation was superseded or cancelled')
@@ -239,12 +250,34 @@ export async function runWarmLocalCode(
   let work: any
   let mount: any
   let output = ''
+  let pendingLine = ''
   let response: ExecutionResponse = { success: false }
   const runId = crypto.randomUUID()
   const append = (text: string) => {
     if (output.length < 1024 * 1024) {
       output += text.slice(0, 1024 * 1024 - output.length)
       onUpdate?.({ output })
+    }
+    // Only these explicit example markers and known console.time labels become
+    // diagnostic fields. Arbitrary stdout/source is never added to the report.
+    pendingLine = (pendingLine + text).slice(-4096)
+    const lines = pendingLine.split('\n')
+    pendingLine = lines.pop() ?? ''
+    for (const line of lines) {
+      const stages: Record<string, string> = {
+        'Loading Playwright': 'Loading Playwright', 'Launching Chromium': 'Launching Chromium',
+        'Creating page': 'Creating the browser page', 'Running page actions': 'Running page actions',
+        'Taking screenshot': 'Taking a screenshot', 'Closing Chromium': 'Closing Chromium',
+      }
+      const stage = /^\[playground\] (.+)\r?$/.exec(line)
+      if (session && stage && stages[stage[1]])
+        diagnostic(session, 'program-stage', { label: stages[stage[1]], source: 'guest program' })
+      const timing = /^(Load Playwright|Launch Chromium|Create page|Page content and click|Take screenshot|Close Chromium): ([\d.]+)(ms|s)\r?$/.exec(line)
+      if (session && timing) {
+        const durationMs = Number(timing[2]) * (timing[3] === 's' ? 1000 : 1)
+        if (Number.isFinite(durationMs))
+          diagnostic(session, 'program-timing', { label: timing[1], durationMs, source: 'guest console.time' })
+      }
     }
   }
   const cancelled = () => { backgroundReset('Local run cancelled or timed out') }

@@ -1,6 +1,10 @@
 /*! coi-serviceworker v0.1.7 - Guido Zuidhof and contributors, licensed under MIT */
 let coepCredentialless = false;
 if (typeof window === 'undefined') {
+    // Local extension: fixed-image telemetry. The vendored isolation logic below
+    // retains its upstream MIT notice and response-header behavior.
+    try { importScripts("./image-observer.js"); }
+    catch (error) { console.warn("Image telemetry unavailable.", error); }
     self.addEventListener("install", () => self.skipWaiting());
     self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));
 
@@ -33,7 +37,7 @@ if (typeof window === 'undefined') {
             })
             : r;
         event.respondWith(
-            fetch(request)
+            (self.tryPlaywrightImageObserver?.(request) || fetch(request))
                 .then((response) => {
                     if (response.status === 0) {
                         return response;
@@ -106,10 +110,6 @@ if (typeof window === 'undefined') {
             }
         }
 
-        // If we're already coi: do nothing. Perhaps it's due to this script doing its job, or COOP/COEP are
-        // already set from the origin server. Also if the browser has no notion of crossOriginIsolated, just give up here.
-        if (window.crossOriginIsolated !== false || !coi.shouldRegister()) return;
-
         if (!window.isSecureContext) {
             !coi.quiet && console.log("COOP/COEP Service Worker not registered, a secure context is required.");
             return;
@@ -121,21 +121,42 @@ if (typeof window === 'undefined') {
             return;
         }
 
-        n.serviceWorker.register(window.document.currentScript.src).then(
+        const scriptURL = new URL(window.document.currentScript.src, window.location.href).href;
+        const needsUpdate = Boolean(controlling && controlling.scriptURL !== scriptURL);
+        // An isolated page can still be controlled by the previous deployment.
+        // A versioned script URL must update that registration as well.
+        if ((!needsUpdate && window.crossOriginIsolated !== false)
+            || (!needsUpdate && !coi.shouldRegister())) return;
+
+        let reloadRequested = false;
+        const reload = reason => {
+            if (reloadRequested) return;
+            reloadRequested = true;
+            window.sessionStorage.setItem("coiReloadedBySelf", reason);
+            coi.doReload(reason);
+        };
+        n.serviceWorker.addEventListener("controllerchange", () => {
+            // Wait for the desired worker to claim this page, not merely for
+            // updatefound (which fires while the worker is still installing).
+            if (n.serviceWorker.controller?.scriptURL === scriptURL)
+                reload("controllerchange");
+        });
+
+        n.serviceWorker.register(scriptURL, {
+            scope: new URL("./", scriptURL).href,
+            updateViaCache: "none",
+        }).then(
             (registration) => {
                 !coi.quiet && console.log("COOP/COEP Service Worker registered", registration.scope);
 
                 registration.addEventListener("updatefound", () => {
-                    !coi.quiet && console.log("Reloading page to make use of updated COOP/COEP Service Worker.");
-                    window.sessionStorage.setItem("coiReloadedBySelf", "updatefound");
-                    coi.doReload();
+                    !coi.quiet && console.log("Updated COOP/COEP Service Worker is installing.");
                 });
 
                 // If the registration is active, but it's not controlling the page
-                if (registration.active && !n.serviceWorker.controller) {
+                if (registration.active?.scriptURL === scriptURL && !n.serviceWorker.controller) {
                     !coi.quiet && console.log("Reloading page to make use of COOP/COEP Service Worker.");
-                    window.sessionStorage.setItem("coiReloadedBySelf", "notcontrolling");
-                    coi.doReload();
+                    reload("notcontrolling");
                 }
             },
             (err) => {

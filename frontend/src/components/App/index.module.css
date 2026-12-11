@@ -5,10 +5,81 @@
     margin: 0;
 }
 
+.workspace {
+    background: var(--app-bg);
+    color: var(--app-text);
+}
+
+.content {
+    padding-top: 12px;
+}
+
+.pane,
+.outputColumn > :global(.rs-panel) {
+    border: 1px solid var(--app-border);
+    border-radius: 12px;
+    background: var(--app-surface);
+    box-shadow: var(--app-shadow);
+}
+
+.pane > :global(.rs-panel-header),
+.outputColumn > :global(.rs-panel) > :global(.rs-panel-header) {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--app-border);
+    color: var(--app-text);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.pane > :global(.rs-panel-header) > :global(.rs-stack) {
+    flex-wrap: wrap;
+}
+
+.pane > :global(.rs-panel-header) button,
+.outputColumn > :global(.rs-panel) > :global(.rs-panel-header) button {
+    font-size: 12px !important;
+}
+
+.pane :global(.rs-panel-title) > :global(.rs-stack) {
+    min-width: 0;
+    max-width: 100%;
+    flex-wrap: wrap;
+}
+
+:global(#app) .pane > :global(.rs-panel-header) :global(button.rs-btn-icon) {
+    background: var(--app-accent-soft);
+    border-color: var(--app-accent);
+    color: var(--app-accent);
+}
+
+:global(#app) .pane > :global(.rs-panel-header) :global(button.rs-btn-icon > .rs-icon) {
+    background: transparent;
+}
+
+.editorColumn,
+.outputColumn {
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
 @media (max-width: 767px) {
+    .content {
+        padding-top: 8px;
+    }
     .editorColumn {
-        min-height: 500px;
-        height: auto;
-        flex: none;
+        min-height: 650px !important;
+        height: 650px;
+        flex: none !important;
+    }
+    .outputColumn {
+        min-height: 420px;
+        margin-top: 12px;
+    }
+    .content :global(.rs-row) {
+        flex: none !important;
+    }
+    .pane > :global(.rs-panel-header) > :global(.rs-stack) {
+        align-items: flex-start;
+        gap: 8px;
     }
 }

@@ -12,6 +12,10 @@ interface RightOutputPanelProps {
 const RightOutputPanel: React.FunctionComponent<RightOutputPanelProps> = ({ resp }) => {
     return (
         <>
+            {!resp && <div style={{ padding: '28px 4px', color: 'var(--app-muted)', fontSize: 13, lineHeight: 1.8 }}>
+                <p style={{ fontWeight: 600, color: 'var(--app-text)', marginBottom: 6 }}>Your output appears here</p>
+                <p>Run the example to see live logs and screenshots.</p>
+            </div>}
             {resp && <>
                 {resp.error && <>
                     <h4>Error</h4>

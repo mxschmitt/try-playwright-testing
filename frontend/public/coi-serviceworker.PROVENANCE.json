@@ -4,5 +4,12 @@
   "files": {
     "coi-serviceworker.js": "coi-serviceworker.js",
     "coi-serviceworker.LICENSE": "LICENSE"
-  }
+  },
+  "localModifications": [
+    "Worker imports image-observer.js as an optional experiment extension.",
+    "Fetch handler permits the fixed-image observer route before the unchanged isolation response wrapping.",
+    "Image requests still fetch the original same-origin CDN URL with the original Request settings.",
+    "Already-isolated pages update their registration when the versioned script URL changes, with updateViaCache:none.",
+    "First visits and upgrades reload at most once, after controllerchange to the desired worker; updatefound alone does not reload."
+  ]
 }

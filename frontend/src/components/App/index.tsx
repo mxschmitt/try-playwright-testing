@@ -12,6 +12,7 @@ const filledPanelBody = {
   minHeight: 0,
   display: 'flex',
   flexDirection: 'column',
+  overflowY: 'auto',
 } as const
 
 const App: React.FunctionComponent = () => {
@@ -20,9 +21,9 @@ const App: React.FunctionComponent = () => {
 
   return (
     <CustomProvider theme={darkMode ? 'dark' : 'light'}>
-      <Container h="100%">
+      <Container h="100%" className={styles.workspace}>
         <Header />
-        <Content minh={0} overflow="auto" display="flex" direction="column">
+        <Content minh={0} overflow="auto" display="flex" direction="column" className={styles.content}>
           <Grid fluid data-testid="app-main" w="100%" flex={1} minh={0} display="flex" direction="column">
             <Row flex={1} minh={0} w="100%">
               <Col span={{ xs: 24, md: 12 }} minw={0} minh={0} pos="relative" display="flex" direction="column" className={styles.editorColumn} data-testid="app-editor-column">
@@ -35,6 +36,7 @@ const App: React.FunctionComponent = () => {
                   display="flex"
                   direction="column"
                   overflow="hidden"
+                  className={styles.pane}
                   bodyProps={{ style: filledPanelBody }}
                   header={
                     <HStack justify="space-between" align="center" w="100%" spacing={12}>
@@ -47,7 +49,7 @@ const App: React.FunctionComponent = () => {
                   <Editor onExecution={execution.executeRef} />
                 </Panel>
               </Col>
-              <Col span={{ xs: 24, md: 12 }} minw={0} display="flex" direction="column" data-testid="app-examples-column">
+              <Col span={{ xs: 24, md: 12 }} minw={0} display="flex" direction="column" className={styles.outputColumn} data-testid="app-examples-column">
                 <RightPanel resp={execution.response} allowSharing={execution.canShare} />
               </Col>
             </Row>

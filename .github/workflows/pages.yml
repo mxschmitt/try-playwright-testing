@@ -31,6 +31,7 @@ jobs:
         run: |
           npm ci --prefix tools/unkernel
           npm ci --prefix frontend
+          node --test scripts/image-observer.test.mjs tools/unkernel/prepare-preview.test.mjs
           node tools/unkernel/prepare-preview.mjs
           npm run build --prefix frontend
       - name: Add hosting diagnostics

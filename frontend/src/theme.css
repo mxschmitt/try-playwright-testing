@@ -1,0 +1,156 @@
+:root {
+  --app-bg: #edf1f5;
+  --app-surface: #ffffff;
+  --app-surface-raised: #f5f7fa;
+  --app-border: #d8e0e9;
+  --app-text: #202d3f;
+  --app-muted: #526379;
+  --app-accent: #087f81;
+  --app-accent-soft: #e1f3f2;
+  --app-success: #16805c;
+  --app-warning: #966312;
+  --app-danger: #c83c4b;
+  --app-code-bg: #f5f7fa;
+  --app-shadow: 0 8px 26px #20355208;
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root[data-theme="dark"] {
+  --app-bg: #0d141d;
+  --app-surface: #141e2b;
+  --app-surface-raised: #1b2939;
+  --app-border: #2a3b4e;
+  --app-text: #e5edf6;
+  --app-muted: #a5b6ca;
+  --app-accent: #69d7cf;
+  --app-accent-soft: #173b40;
+  --app-success: #6bdbad;
+  --app-warning: #e2ba71;
+  --app-danger: #ff8d9a;
+  --app-code-bg: #101925;
+  --app-shadow: 0 8px 26px #00000018;
+}
+
+html, body, #app {
+  min-width: 320px;
+  background: var(--app-bg);
+  color: var(--app-text);
+}
+
+body {
+  font-family: inherit;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  color: var(--app-text);
+  --rs-body: var(--app-bg);
+  --rs-text-primary: var(--app-text);
+  --rs-text-secondary: var(--app-muted);
+  --rs-text-tertiary: var(--app-muted);
+  --rs-border-primary: var(--app-border);
+  --rs-bg-card: var(--app-surface);
+  --rs-bg-overlay: var(--app-surface);
+  --rs-bg-well: var(--app-code-bg);
+  --rs-btn-default-bg: var(--app-surface-raised);
+  --rs-btn-default-text: var(--app-text);
+  --rs-btn-default-hover-bg: var(--app-border);
+  --rs-btn-default-hover-text: var(--app-text);
+  --rs-btn-primary-bg: var(--app-accent);
+}
+
+#app a {
+  color: var(--app-accent);
+  text-underline-offset: 3px;
+}
+
+#app button, #app input, #app select, #app textarea {
+  font: inherit;
+}
+
+#app button:not(.monaco-editor button), #app select:not(.monaco-editor select) {
+  min-height: 32px;
+  border: 1px solid var(--app-border);
+  border-radius: 7px;
+  background: var(--app-surface-raised);
+  color: var(--app-text);
+}
+
+#app button:not(.monaco-editor button):not(:disabled) {
+  cursor: pointer;
+}
+
+#app button:not(.monaco-editor button):not(:disabled):hover {
+  border-color: var(--app-accent);
+}
+
+#app button:disabled {
+  cursor: default;
+  opacity: .5;
+}
+
+#app :focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 3px;
+}
+
+#app h4 {
+  margin: 20px 0 10px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--app-muted);
+}
+
+#app [data-testid="right-panel"] {
+  padding: 0 18px 18px;
+}
+
+#app [data-testid="right-panel"] code,
+#app [data-testid="right-panel"] pre {
+  display: block;
+  padding: 15px 16px;
+  border: 1px solid var(--app-border);
+  border-radius: 9px;
+  background: var(--app-code-bg);
+  color: var(--app-text);
+  font: 12px/1.8 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+#app [data-testid="right-panel"] > p {
+  color: var(--app-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+#app [data-test-id="file"] {
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  border-radius: 9px;
+  background: var(--app-code-bg);
+}
+
+#app .file-name {
+  display: block;
+  padding: 9px 12px;
+  color: var(--app-muted);
+  font: 12px/1.5 "SFMono-Regular", Consolas, monospace;
+}
+
+#app [data-test-id="file"] img {
+  display: block;
+  border-top: 1px solid var(--app-border);
+  border-radius: 0;
+  background: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #app *, #app *::before, #app *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

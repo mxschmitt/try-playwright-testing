@@ -1,97 +1,93 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { diagnosticReport, useBrowserDiagnostics } from './diagnostics'
+import styles from './Progress.module.css'
 
-type Row = { label: string; elapsedMs: number }
-const labels: Record<string, string> = {
-  'session-config-loading': 'Loading browser settings',
-  'session-boot-start': 'Loading browser runtime',
-  'session_kernel_created': 'Waiting for Linux readiness',
-  'session-ready': 'Linux is ready',
-  'warm_run_start': 'Preparing this Run',
-  'work_mount_start': 'Preparing a fresh working folder',
-  'spawn_request': 'Starting program process',
-  'spawn_ready': 'Running your program',
-  'fixture_exit': 'Collecting screenshots and output',
-  'work_unmount_start': 'Releasing working folder',
-  'warm_run_end': 'Run finished',
-}
+const seconds = (ms: number) => `${(ms / 1000).toFixed(1)} s`
+const bytes = (n: number) => `${(n / 1024 / 1024).toFixed(1)} MiB`
 
-function kernelProgress(data: any): string {
-  if (data?.stage === 'download') {
-    const megabytes = (bytes: number) => (bytes / 1024 / 1024).toFixed(1)
-    const loaded = Number.isFinite(data.loaded) ? `${megabytes(data.loaded)} MiB` : ''
-    const total = Number.isFinite(data.total) && data.total > 0 ? ` of ${megabytes(data.total)} MiB` : ''
-    return `Downloading Linux ${data.what === 'initrd' ? 'boot files' : 'kernel'}: ${loaded}${total}`
-  }
-  return ({
-    worker: 'Starting Linux worker', compile: 'Compiling Linux',
-    compiled: 'Linux compiled', memory: 'Preparing Linux memory',
-    instantiate: 'Creating Linux instance', start: 'Starting Linux',
-  } as Record<string, string>)[data?.stage] ?? 'Preparing Linux'
-}
-
-export default function BrowserProgress() {
-  const [state, setState] = useState('Preparing Linux')
-  const [rows, setRows] = useState<Row[]>([])
-  const [sessionId, setSessionId] = useState<string>()
-  const [runId, setRunId] = useState<string>()
+export default function BrowserProgress({ actions, error }: { actions?: ReactNode; error?: string }) {
+  const data = useBrowserDiagnostics()
+  const [now, setNow] = useState(Date.now())
+  const busy = data.mode === 'preparing' || data.mode === 'running'
   useEffect(() => {
-    let currentSession: string | undefined
-    let currentRun: string | undefined
-    const observe = (event: Event) => {
-      const detail = (event as CustomEvent).detail
-      if (event.type === 'try-playwright:warm-kernel') {
-        if (detail.state === 'booting') {
-          currentSession = detail.sessionId
-          setSessionId(currentSession)
-          currentRun = undefined
-          setRunId(undefined)
-          setRows([])
-        } else if (detail.sessionId && detail.sessionId !== currentSession) return
-        setState(({ booting: 'Preparing Linux', ready: 'Linux is ready', running: 'Running your program',
-          stopping: 'Stopping Linux', stopped: 'Linux stopped', retired: 'Linux discarded',
-          error: 'Linux preparation failed' } as Record<string, string>)[detail.state] ?? detail.state)
-        return
-      }
-      if (detail.sessionId !== currentSession) return
-      if (detail.phase === 'warm_run_start') {
-        currentRun = detail.runId
-        setRunId(currentRun)
-        setRows([])
-      }
-      if (currentRun && detail.runId !== currentRun) return
-      const label = detail.phase === 'session_kernel_progress' ? kernelProgress(detail.data) : labels[detail.phase]
-      if (!label || !Number.isFinite(detail.elapsedMs)) return
-      setRows(previous => [...previous, { label, elapsedMs: detail.elapsedMs }].slice(-80))
-      setState(label)
-    }
-    window.addEventListener('try-playwright:warm-kernel', observe)
-    window.addEventListener('try-playwright:diagnostic', observe)
-    return () => {
-      window.removeEventListener('try-playwright:warm-kernel', observe)
-      window.removeEventListener('try-playwright:diagnostic', observe)
-    }
-  }, [])
+    if (!busy) return
+    const timer = setInterval(() => setNow(Date.now()), 500)
+    return () => clearInterval(timer)
+  }, [busy])
+  const elapsed = data.mode === 'running' ? Math.max(0, now - (data.runStartedAt ?? now))
+    : data.mode === 'preparing' ? Math.max(0, now - data.startedAt) : data.runMs ?? data.bootMs
+  const percent = data.image.total ? Math.min(100, 100 * data.image.covered / data.image.total) : undefined
   const download = () => {
-    const data = JSON.stringify({ version: 1, sessionId, runId,
-      clock: 'Outer-page observation clock, milliseconds since preparation or Run start.',
-      programStage: 'Running includes Node initialization, Playwright loading, browser startup and the script.',
-      rows }, null, 2)
-    const url = URL.createObjectURL(new Blob([data], { type: 'application/json' }))
+    const url = URL.createObjectURL(new Blob([JSON.stringify(diagnosticReport(), null, 2)], { type: 'application/json' }))
     const link = document.createElement('a')
-    link.href = url
-    link.download = 'local-playwright-timings.json'
-    link.click()
-    setTimeout(() => URL.revokeObjectURL(url), 0)
+    link.href = url; link.download = 'local-playwright-timings.json'; link.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
-  return <div style={{ margin: 8 }}>
-    <p role="status">{state}</p>
-    <details>
+  return <section className={styles.card} aria-label="Execution progress" data-testid="execution-progress" data-state={data.mode}>
+    <div className={styles.heading}>
+      <div>
+        <div className={styles.eyebrow}><span className={`${styles.dot} ${busy ? styles.pulse : ''}`} />Browser runtime</div>
+        <p role="status" aria-live="polite" className={styles.headline}>{data.label}</p>
+      </div>
+      <div className={styles.actions}>{elapsed !== undefined && <span className={styles.elapsed}>{seconds(elapsed)}</span>}{actions}</div>
+    </div>
+    <div className={styles.stageStrip} aria-label="Execution stages">
+      <span data-active={data.mode === 'preparing'} data-done={data.bootMs !== undefined}>01 <b>Load runtime</b></span>
+      <span data-active={data.mode === 'preparing' && ['start', 'instantiate', 'memory'].includes(data.kernel.stage ?? '')} data-done={data.bootMs !== undefined}>02 <b>Boot Linux</b></span>
+      <span data-active={data.mode === 'running'} data-done={data.mode === 'success'}>03 <b>Run Playwright</b></span>
+    </div>
+    {data.mode === 'preparing' && data.kernel.stage === 'download' && <div className={styles.runtimeDownload}>
+      <div className={styles.metricLine}><span>Linux runtime</span><span>{bytes(data.kernel.loaded)}{data.kernel.total ? ` / ${bytes(data.kernel.total)}` : ' received'}</span></div>
+      <progress aria-label="Linux runtime download" max={data.kernel.total ?? 1}
+        value={data.kernel.total ? Math.min(data.kernel.loaded, data.kernel.total) : undefined} />
+    </div>}
+    <div className={styles.imageProgress}>
+      <div className={styles.metricLine}>
+        <span>Image blocks loaded {data.image.active > 0 && <span className={styles.activeReads}>· {data.image.active} reading</span>}</span>
+        <strong data-testid="image-progress-bytes">{bytes(data.image.covered)}
+          {data.image.total ? <span className={styles.muted}> / {bytes(data.image.total)}</span> : ''}</strong>
+      </div>
+      <progress aria-label="Image blocks loaded" max={data.image.total ?? 1}
+        value={data.image.total ? data.image.covered : undefined} />
+      <div className={styles.imageHint}>
+        <span>{data.image.limited ? 'Observer limit reached; image counts are partial.'
+          : data.image.available === false ? 'Detailed image progress unavailable on this host.'
+          : 'Reads only the blocks it needs; boot can finish before 100%.'}</span>
+        {percent !== undefined && <span>{percent.toFixed(1)}% accessed</span>}
+      </div>
+    </div>
+    <div className={styles.metrics}>
+      <span>Linux <b>{data.bootMs !== undefined ? seconds(data.bootMs) : 'preparing'}</b></span>
+      <span>Runs <b>{data.runs}</b></span>
+      <span>Image reads <b>{data.image.requests}</b></span>
+      <span>Session <code>{data.sessionId?.slice(0, 8) ?? 'starting'}</code></span>
+    </div>
+    {(error || data.error) && <p role="alert" className={styles.error}>{error || data.error}</p>}
+    <details className={styles.details}>
       <summary>Show timing timeline</summary>
-      <p>Program time includes Node initialization, Playwright loading, browser startup and your script.</p>
-      <ol>{rows.map((row, index) => <li key={index}>
-        {row.label}: {(row.elapsedMs / 1000).toFixed(1)} s since {runId ? 'Run start' : 'preparation'}
-      </li>)}</ol>
-      <button onClick={download}>Download timings</button>
+      <p className={styles.explanation}>Live stages use the page clock. Program timings below are reported by the guest.
+        Image bytes include cache-served and repeated reads; they are not a network-traffic measurement.</p>
+      {data.programTimings.length > 0 && <dl className={styles.programTimings}>
+        {data.programTimings.map((timing, i) => <div key={i}><dt>{timing.label}</dt><dd>{seconds(timing.durationMs)}</dd></div>)}
+      </dl>}
+      <div className={styles.timeline} role="log" aria-label="Execution timeline">
+        {data.rows.map(row => <div key={row.id} className={styles.timelineRow}>
+          <span className={styles.clock}>{row.scope === 'boot' ? 'Boot' : 'Run'} +{seconds(row.elapsedMs)}</span>
+          <span>{row.label}</span>
+        </div>)}
+      </div>
+      <dl className={styles.debugGrid}>
+        <div><dt>Isolation</dt><dd>{crossOriginIsolated ? 'Enabled' : 'Unavailable'}</dd></div>
+        <div><dt>Image observer</dt><dd>{data.image.available ? 'Connected to this session' : 'Unavailable'}</dd></div>
+        <div><dt>Guest allocation</dt><dd>{data.cpus ?? '—'} CPUs · {data.memoryMiB ? `${data.memoryMiB} MiB` : '—'} configured</dd></div>
+        <div><dt>Response bytes served</dt><dd>{bytes(data.image.received)}</dd></div>
+        <div><dt>Image read errors</dt><dd>{data.image.errors}</dd></div>
+        <div><dt>Transport</dt><dd>{data.transport ?? 'Starting'}</dd></div>
+      </dl>
+      {data.logs.length > 0 && <details className={styles.runtimeLogs}><summary>Runtime messages (first 60)</summary>
+        <pre>{data.logs.map(log => log.text).join('\n')}</pre></details>}
+      <div className={styles.exportRow}><button onClick={download}>Download timings</button>
+        <span>Debug report · stages, image reads and environment. No code or program output.</span></div>
     </details>
-  </div>
+  </section>
 }

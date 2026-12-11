@@ -33,16 +33,34 @@ const MONACO_OPTIONS: monaco.editor.IEditorConstructionOptions = {
     hideCursorInOverviewRuler: true,
     overviewRulerLanes: 0,
     scrollbar: {
-        vertical: "hidden"
+        vertical: "auto",
+        verticalScrollbarSize: 7,
     },
     wordWrap: "on",
+    fontFamily: '"SFMono-Regular", Consolas, "Liberation Mono", monospace',
+    fontSize: 12,
+    lineHeight: 21,
+    padding: { top: 16, bottom: 16 },
+    renderLineHighlight: 'none',
+    smoothScrolling: false,
 }
 
 monaco.editor.defineTheme('custom-dark', {
     base: 'vs-dark',
     inherit: true,
     colors: {
-        'editor.background': '#0f131a',
+        'editor.background': '#141e2b',
+        'editor.foreground': '#dce8f5',
+        'editorLineNumber.foreground': '#71869e',
+        'editorLineNumber.activeForeground': '#a5b6ca',
+        'editor.selectionBackground': '#26445b',
+        'editorCursor.foreground': '#69d7cf',
+        'editorIndentGuide.background1': '#233247',
+        'editorWidget.background': '#1b2939',
+        'editorWidget.border': '#2a3b4e',
+        'editorSuggestWidget.background': '#1b2939',
+        'editorSuggestWidget.border': '#2a3b4e',
+        'editorSuggestWidget.selectedBackground': '#26445b',
     },
     rules: []
 });
@@ -126,7 +144,7 @@ const Editor: React.FunctionComponent<EditorProps> = ({ onExecution }) => {
     }, [darkMode])
 
     return (
-        <Box ref={rootNode} h="100%" flex={1} minh={0} pt={5} pb={20} />
+        <Box ref={rootNode} h="100%" flex={1} minh={220} />
     )
 }
 

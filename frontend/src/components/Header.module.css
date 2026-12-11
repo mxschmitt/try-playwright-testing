@@ -1,4 +1,82 @@
+.header {
+  flex: none;
+  border-bottom: 1px solid var(--app-border);
+  background: var(--app-surface) !important;
+  color: var(--app-text) !important;
+}
+
+.header :global(.rs-navbar-brand) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--app-text) !important;
+  font-size: 15px;
+  letter-spacing: -.025em;
+}
+
+.header :global(.rs-navbar-item) {
+  color: var(--app-muted) !important;
+  font-size: 12px;
+  padding-inline: 12px;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  margin-right: 5px;
+  border: 1px solid var(--app-accent);
+  border-radius: 7px;
+  background: var(--app-accent-soft);
+  color: var(--app-accent);
+  font: 600 14px/1 monospace;
+}
+
+.themeItem {
+  cursor: default !important;
+}
+
+.themeLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: var(--app-muted);
+  font-size: 12px;
+}
+
+.themeLabel select {
+  padding: 4px 8px;
+  font-size: 12px !important;
+}
+
 @media screen and (max-width: 420px) {
+  .hideSmallScreens {
+    display: none !important;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .header :global(.rs-navbar-brand),
+  .header :global(.rs-navbar-item) {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+  .header :global(.rs-navbar-brand) {
+    font-size: 13px;
+  }
+  .themeLabel select {
+    padding-inline: 5px;
+    max-width: 80px;
+  }
+  .mark {
+    width: 23px;
+    height: 23px;
+    margin-right: 2px;
+    font-size: 12px;
+  }
   .hideSmallScreens {
     display: none !important;
   }

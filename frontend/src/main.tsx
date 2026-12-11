@@ -2,6 +2,7 @@ import { LOCAL_ONLY } from './execution/preferences'
 import ReactDOM from 'react-dom/client'
 import * as Sentry from '@sentry/browser';
 import 'rsuite/dist/rsuite.min.css';
+import './theme.css';
 import App from './components/App';
 import CodeContextProvider from './components/CodeContext';
 
