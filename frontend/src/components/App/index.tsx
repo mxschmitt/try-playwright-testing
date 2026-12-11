@@ -12,7 +12,7 @@ const filledPanelBody = {
   minHeight: 0,
   display: 'flex',
   flexDirection: 'column',
-  overflowY: 'auto',
+  overflow: 'hidden',
 } as const
 
 const App: React.FunctionComponent = () => {
@@ -45,7 +45,9 @@ const App: React.FunctionComponent = () => {
                     </HStack>
                   }
                 >
-                  <ExecutionStatus execution={execution} />
+                  <div className={styles.executionStatus}>
+                    <ExecutionStatus execution={execution} />
+                  </div>
                   <Editor onExecution={execution.executeRef} />
                 </Panel>
               </Col>

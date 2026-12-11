@@ -111,7 +111,17 @@ const Editor: React.FunctionComponent<EditorProps> = ({ onExecution }) => {
         if (!editor || !node) {
             return
         }
-        const layout = () => editor.layout()
+        let width = -1
+        let height = -1
+        const layout = () => {
+            const nextWidth = node.clientWidth
+            const nextHeight = node.clientHeight
+            if (nextWidth === width && nextHeight === height)
+                return
+            width = nextWidth
+            height = nextHeight
+            editor.layout({ width, height })
+        }
         layout()
         const observer = new ResizeObserver(layout)
         observer.observe(node)
@@ -144,7 +154,7 @@ const Editor: React.FunctionComponent<EditorProps> = ({ onExecution }) => {
     }, [darkMode])
 
     return (
-        <Box ref={rootNode} h="100%" flex={1} minh={220} />
+        <Box ref={rootNode} flex={1} minh={220} minw={0} overflow="hidden" />
     )
 }
 

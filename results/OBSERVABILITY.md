@@ -45,6 +45,31 @@ once after the updated worker claims the page.
   desktop/mobile layout, expanded debug, usable editor, readable output and no
   horizontal overflow or page errors. These are UI checks, not guest evidence.
 
+## Editor visibility repair
+
+A user recording exposed repeated scrollbar changes and line wrapping. There
+is no downloaded editor font: its font stack uses installed monospace fonts.
+On Linux Chrome, three idle-ready viewport checks did not reproduce continuous
+oscillation. A separate regression using the actual application entry point did
+reproduce the editor disappearing below the panel when debug details expanded:
+at 1280×720 its visible height was −20.125px.
+
+The status area now scrolls independently and reserves scrollbar space. The
+editor keeps at least 220px, no longer requests 100% of its parent's height
+alongside the status, and cannot make the panel scroll horizontally. Monaco
+receives explicit host dimensions only when those dimensions change.
+
+The regression loads the production entry point and styles, with a fabricated
+Linux transport. It checks four desktop/mobile sizes with the timeline closed
+and open, at device scale factor 2. It samples five seconds at 1280×720 and
+45 frames at the other sizes, checking stable geometry, visible code and no
+horizontal overflow. The complete Chromium/Firefox frontend suite passes
+112 checks after the repair; the production build passes.
+
+An independent visual probe also found stable, fully visible editors on short
+desktop and mobile layouts while scrolling the debug area. These are layout
+checks, not a reproduction of macOS font rendering or browser guest efficacy.
+
 ## Hosted verification
 
 Pending the new exact deployment. The previous hosting report remains as-run;
