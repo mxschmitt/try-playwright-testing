@@ -54,6 +54,13 @@ async function run() {
     ['same-origin invalid range', './range-probe.bin', { Range: 'bytes=65536-' }],
     ['release tiny range', release + 'range-probe.bin', { Range: 'bytes=16-79' }],
     ['release entire tiny file', release + 'range-probe.bin', {}],
+    ['release API binary range',
+      'https://api.github.com/repos/mxschmitt/try-playwright-testing/releases/assets/866698051',
+      { Accept: 'application/octet-stream', Range: 'bytes=16-79' }],
+    ['release image tiny range',
+      'https://github.com/mxschmitt/try-playwright-testing/releases/download/chromium-image-experiment-20261211/chromium.erofs',
+      { Range: 'bytes=16-79' }],
+    ['same-origin image tiny range', './unkernel/chromium.erofs', { Range: 'bytes=16-79' }],
     ['release API metadata', apiAsset, { Accept: 'application/vnd.github+json' }],
   ];
   for (const [label, url, headers] of cases) {

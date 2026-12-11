@@ -1,0 +1,16 @@
+:8080
+
+root * /frontend
+
+file_server
+
+header *.js Cache-Control max-age=86400
+header *.css Cache-Control max-age=86400
+header *.tff Cache-Control max-age=86400
+
+log
+
+reverse_proxy /service/control/* control:8080
+reverse_proxy /file-uploads/* file:8080 {
+	method GET
+}

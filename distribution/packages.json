@@ -1,0 +1,3518 @@
+[
+  {
+    "Package": "adwaita-icon-theme",
+    "Version": "48.1-1",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "apt",
+    "Version": "3.0.4",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "at-spi2-common",
+    "Version": "2.56.2-1+deb13u2",
+    "Architecture": "all",
+    "Source": "at-spi2-core",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "base-files",
+    "Version": "13.8+deb13u7",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "base-passwd",
+    "Version": "3.6.7",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "bash",
+    "Version": "5.2.37-2+b10",
+    "Architecture": "arm64",
+    "Source": "bash (5.2.37-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "bsdutils",
+    "Version": "1:2.41.5-0+deb13u1",
+    "Architecture": "arm64",
+    "Source": "util-linux (2.41.5-0+deb13u1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "ca-certificates",
+    "Version": "20250419+deb13u1",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "coreutils",
+    "Version": "9.7-3",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "curl",
+    "Version": "8.14.1-2+deb13u7",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "dash",
+    "Version": "0.5.12-12",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "dbus-bin",
+    "Version": "1.16.2-2",
+    "Architecture": "arm64",
+    "Source": "dbus",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "dbus-daemon",
+    "Version": "1.16.2-2",
+    "Architecture": "arm64",
+    "Source": "dbus",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "dbus-session-bus-common",
+    "Version": "1.16.2-2",
+    "Architecture": "all",
+    "Source": "dbus",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "dbus-x11",
+    "Version": "1.16.2-2",
+    "Architecture": "arm64",
+    "Source": "dbus",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "dconf-gsettings-backend",
+    "Version": "0.40.0-5",
+    "Architecture": "arm64",
+    "Source": "dconf",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "dconf-service",
+    "Version": "0.40.0-5",
+    "Architecture": "arm64",
+    "Source": "dconf",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "debconf",
+    "Version": "1.5.91",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "debian-archive-keyring",
+    "Version": "2025.1",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "debianutils",
+    "Version": "5.23.2",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "dictionaries-common",
+    "Version": "1.30.10",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "diffutils",
+    "Version": "1:3.10-4",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "dpkg",
+    "Version": "1.22.22",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "emacsen-common",
+    "Version": "3.0.8",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "erofs-utils",
+    "Version": "1.8.6-1",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "findutils",
+    "Version": "4.10.0-3",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "fontconfig",
+    "Version": "2.15.0-2.3",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "fontconfig-config",
+    "Version": "2.15.0-2.3",
+    "Architecture": "arm64",
+    "Source": "fontconfig",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "fonts-dejavu-core",
+    "Version": "2.37-8",
+    "Architecture": "all",
+    "Source": "fonts-dejavu",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "fonts-dejavu-mono",
+    "Version": "2.37-8",
+    "Architecture": "all",
+    "Source": "fonts-dejavu",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "fonts-freefont-ttf",
+    "Version": "20211204+svn4273-2",
+    "Architecture": "all",
+    "Source": "fonts-freefont",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "fonts-ipafont-gothic",
+    "Version": "00303-23",
+    "Architecture": "all",
+    "Source": "fonts-ipafont",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "fonts-liberation",
+    "Version": "1:2.1.5-3",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "fonts-noto-color-emoji",
+    "Version": "2.051-0+deb13u1",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "fonts-tlwg-loma-otf",
+    "Version": "1:0.7.3-1",
+    "Architecture": "all",
+    "Source": "fonts-tlwg",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "fonts-unifont",
+    "Version": "1:15.1.01-1",
+    "Architecture": "all",
+    "Source": "unifont",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "fonts-wqy-zenhei",
+    "Version": "0.9.45-8",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "gcc-14-base",
+    "Version": "14.2.0-19",
+    "Architecture": "arm64",
+    "Source": "gcc-14",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "glib-networking",
+    "Version": "2.80.1-1",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "glib-networking-common",
+    "Version": "2.80.1-1",
+    "Architecture": "all",
+    "Source": "glib-networking",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "glib-networking-services",
+    "Version": "2.80.1-1",
+    "Architecture": "arm64",
+    "Source": "glib-networking",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "grep",
+    "Version": "3.11-4+b1",
+    "Architecture": "arm64",
+    "Source": "grep (3.11-4)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "gsettings-desktop-schemas",
+    "Version": "48.0-1",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "gstreamer1.0-libav",
+    "Version": "1.26.2-1+deb13u1",
+    "Architecture": "arm64",
+    "Source": "gst-libav1.0",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "gstreamer1.0-plugins-bad",
+    "Version": "1.26.2-3+deb13u3",
+    "Architecture": "arm64",
+    "Source": "gst-plugins-bad1.0",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "gstreamer1.0-plugins-base",
+    "Version": "1.26.2-1+deb13u2",
+    "Architecture": "arm64",
+    "Source": "gst-plugins-base1.0",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "gstreamer1.0-plugins-good",
+    "Version": "1.26.2-1+deb13u2",
+    "Architecture": "arm64",
+    "Source": "gst-plugins-good1.0",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "gtk-update-icon-cache",
+    "Version": "4.18.6+ds-2",
+    "Architecture": "arm64",
+    "Source": "gtk4",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "gzip",
+    "Version": "1.13-1+deb13u1",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "hicolor-icon-theme",
+    "Version": "0.18-2",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "hostname",
+    "Version": "3.25",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "htop",
+    "Version": "3.4.1-5",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "hunspell-en-us",
+    "Version": "1:2020.12.07-4",
+    "Architecture": "all",
+    "Source": "scowl (2020.12.07-4)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "init-system-helpers",
+    "Version": "1.69~deb13u1",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "insserv",
+    "Version": "1.26.0-1",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "iproute2",
+    "Version": "6.15.0-1",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "iso-codes",
+    "Version": "4.18.0-1",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "less",
+    "Version": "668-1",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libaa1",
+    "Version": "1.4p5-51.1+b1",
+    "Architecture": "arm64",
+    "Source": "aalib (1.4p5-51.1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libabsl20240722",
+    "Version": "20240722.0-4",
+    "Architecture": "arm64",
+    "Source": "abseil",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libacl1",
+    "Version": "2.3.2-2+b1",
+    "Architecture": "arm64",
+    "Source": "acl (2.3.2-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libaom3",
+    "Version": "3.12.1-1+deb13u1",
+    "Architecture": "arm64",
+    "Source": "aom",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libapparmor1",
+    "Version": "4.1.0-1",
+    "Architecture": "arm64",
+    "Source": "apparmor",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libapt-pkg7.0",
+    "Version": "3.0.4",
+    "Architecture": "arm64",
+    "Source": "apt",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libasound2-data",
+    "Version": "1.2.14-1+deb13u1",
+    "Architecture": "all",
+    "Source": "alsa-lib",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libasound2t64",
+    "Version": "1.2.14-1+deb13u1",
+    "Architecture": "arm64",
+    "Source": "alsa-lib",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libaspell15",
+    "Version": "0.60.8.1-4",
+    "Architecture": "arm64",
+    "Source": "aspell",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libass9",
+    "Version": "1:0.17.3-1+deb13u1",
+    "Architecture": "arm64",
+    "Source": "libass",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libasyncns0",
+    "Version": "0.8-6+b5",
+    "Architecture": "arm64",
+    "Source": "libasyncns (0.8-6)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libatk-bridge2.0-0t64",
+    "Version": "2.56.2-1+deb13u2",
+    "Architecture": "arm64",
+    "Source": "at-spi2-core",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libatk1.0-0t64",
+    "Version": "2.56.2-1+deb13u2",
+    "Architecture": "arm64",
+    "Source": "at-spi2-core",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libatomic1",
+    "Version": "14.2.0-19",
+    "Architecture": "arm64",
+    "Source": "gcc-14",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libatspi2.0-0t64",
+    "Version": "2.56.2-1+deb13u2",
+    "Architecture": "arm64",
+    "Source": "at-spi2-core",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libattr1",
+    "Version": "1:2.5.2-3",
+    "Architecture": "arm64",
+    "Source": "attr",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libaudit-common",
+    "Version": "1:4.0.2-2+deb13u1",
+    "Architecture": "all",
+    "Source": "audit",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libaudit1",
+    "Version": "1:4.0.2-2+deb13u1",
+    "Architecture": "arm64",
+    "Source": "audit",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libavahi-client3",
+    "Version": "0.8-16",
+    "Architecture": "arm64",
+    "Source": "avahi",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libavahi-common-data",
+    "Version": "0.8-16",
+    "Architecture": "arm64",
+    "Source": "avahi",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libavahi-common3",
+    "Version": "0.8-16",
+    "Architecture": "arm64",
+    "Source": "avahi",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libavc1394-0",
+    "Version": "0.5.4-5+b2",
+    "Architecture": "arm64",
+    "Source": "libavc1394 (0.5.4-5)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libavcodec61",
+    "Version": "7:7.1.5-0+deb13u1",
+    "Architecture": "arm64",
+    "Source": "ffmpeg",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libavfilter10",
+    "Version": "7:7.1.5-0+deb13u1",
+    "Architecture": "arm64",
+    "Source": "ffmpeg",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libavformat61",
+    "Version": "7:7.1.5-0+deb13u1",
+    "Architecture": "arm64",
+    "Source": "ffmpeg",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libavif16",
+    "Version": "1.2.1-1.2",
+    "Architecture": "arm64",
+    "Source": "libavif",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libavtp0",
+    "Version": "0.2.0-2",
+    "Architecture": "arm64",
+    "Source": "libavtp",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libavutil59",
+    "Version": "7:7.1.5-0+deb13u1",
+    "Architecture": "arm64",
+    "Source": "ffmpeg",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libblas3",
+    "Version": "3.12.1-6",
+    "Architecture": "arm64",
+    "Source": "lapack",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libblkid1",
+    "Version": "2.41.5-0+deb13u1",
+    "Architecture": "arm64",
+    "Source": "util-linux",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libbluray2",
+    "Version": "1:1.3.4-1+b2",
+    "Architecture": "arm64",
+    "Source": "libbluray (1:1.3.4-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libbpf1",
+    "Version": "1:1.5.0-3",
+    "Architecture": "arm64",
+    "Source": "libbpf (1.5.0-3)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libbrotli1",
+    "Version": "1.1.0-2+deb13u1",
+    "Architecture": "arm64",
+    "Source": "brotli",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libbs2b0",
+    "Version": "3.1.0+dfsg-8+b1",
+    "Architecture": "arm64",
+    "Source": "libbs2b (3.1.0+dfsg-8)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libbsd0",
+    "Version": "0.12.2-2",
+    "Architecture": "arm64",
+    "Source": "libbsd",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libbz2-1.0",
+    "Version": "1.0.8-6",
+    "Architecture": "arm64",
+    "Source": "bzip2",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libc-bin",
+    "Version": "2.41-12+deb13u4",
+    "Architecture": "arm64",
+    "Source": "glibc",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libc6",
+    "Version": "2.41-12+deb13u4",
+    "Architecture": "arm64",
+    "Source": "glibc",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libcaca0",
+    "Version": "0.99.beta20-5+deb13u1",
+    "Architecture": "arm64",
+    "Source": "libcaca",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libcairo-gobject2",
+    "Version": "1.18.4-1+b1",
+    "Architecture": "arm64",
+    "Source": "cairo (1.18.4-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libcairo-script-interpreter2",
+    "Version": "1.18.4-1+b1",
+    "Architecture": "arm64",
+    "Source": "cairo (1.18.4-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libcairo2",
+    "Version": "1.18.4-1+b1",
+    "Architecture": "arm64",
+    "Source": "cairo (1.18.4-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libcap-ng0",
+    "Version": "0.8.5-4+b1",
+    "Architecture": "arm64",
+    "Source": "libcap-ng (0.8.5-4)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libcap2",
+    "Version": "1:2.75-10+deb13u1+b3",
+    "Architecture": "arm64",
+    "Source": "libcap2 (1:2.75-10+deb13u1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libcap2-bin",
+    "Version": "1:2.75-10+deb13u1+b3",
+    "Architecture": "arm64",
+    "Source": "libcap2 (1:2.75-10+deb13u1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libcares2",
+    "Version": "1.34.9-1~deb13u1",
+    "Architecture": "arm64",
+    "Source": "c-ares",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libcdparanoia0",
+    "Version": "3.10.2+debian-14+b1",
+    "Architecture": "arm64",
+    "Source": "cdparanoia (3.10.2+debian-14)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libchromaprint1",
+    "Version": "1.5.1-7",
+    "Architecture": "arm64",
+    "Source": "chromaprint",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libcjson1",
+    "Version": "1.7.18-3.1+deb13u1",
+    "Architecture": "arm64",
+    "Source": "cjson",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libcloudproviders0",
+    "Version": "0.3.6-2",
+    "Architecture": "arm64",
+    "Source": "libcloudproviders",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libcodec2-1.2",
+    "Version": "1.2.0-3",
+    "Architecture": "arm64",
+    "Source": "codec2",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libcolord2",
+    "Version": "1.4.7-3",
+    "Architecture": "arm64",
+    "Source": "colord",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libcom-err2",
+    "Version": "1.47.2-3+b12",
+    "Architecture": "arm64",
+    "Source": "e2fsprogs (1.47.2-3)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libcpuinfo0",
+    "Version": "0.0~git20250327.39ea79a-1",
+    "Architecture": "arm64",
+    "Source": "cpuinfo",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libcrypt1",
+    "Version": "1:4.4.38-1",
+    "Architecture": "arm64",
+    "Source": "libxcrypt",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libcups2t64",
+    "Version": "2.4.10-3+deb13u2",
+    "Architecture": "arm64",
+    "Source": "cups",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libcurl3t64-gnutls",
+    "Version": "8.14.1-2+deb13u7",
+    "Architecture": "arm64",
+    "Source": "curl",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libcurl4t64",
+    "Version": "8.14.1-2+deb13u7",
+    "Architecture": "arm64",
+    "Source": "curl",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libdatrie1",
+    "Version": "0.2.13-3+b1",
+    "Architecture": "arm64",
+    "Source": "libdatrie (0.2.13-3)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libdav1d7",
+    "Version": "1.5.1-1",
+    "Architecture": "arm64",
+    "Source": "dav1d",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libdb5.3t64",
+    "Version": "5.3.28+dfsg2-9",
+    "Architecture": "arm64",
+    "Source": "db5.3",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libdbus-1-3",
+    "Version": "1.16.2-2",
+    "Architecture": "arm64",
+    "Source": "dbus",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libdbus-glib-1-2",
+    "Version": "0.114-1",
+    "Architecture": "arm64",
+    "Source": "dbus-glib",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libdc1394-25",
+    "Version": "2.2.6-5",
+    "Architecture": "arm64",
+    "Source": "libdc1394",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libdca0",
+    "Version": "0.0.7-2+b2",
+    "Architecture": "arm64",
+    "Source": "libdca (0.0.7-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libdconf1",
+    "Version": "0.40.0-5",
+    "Architecture": "arm64",
+    "Source": "dconf",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libde265-0",
+    "Version": "1.0.15-1+deb13u2",
+    "Architecture": "arm64",
+    "Source": "libde265",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libdebconfclient0",
+    "Version": "0.280",
+    "Architecture": "arm64",
+    "Source": "cdebconf",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libdecor-0-0",
+    "Version": "0.2.2-2",
+    "Architecture": "arm64",
+    "Source": "libdecor-0",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libdeflate0",
+    "Version": "1.23-2",
+    "Architecture": "arm64",
+    "Source": "libdeflate",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libdnnl3.6",
+    "Version": "3.7.2+ds-2",
+    "Architecture": "arm64",
+    "Source": "onednn",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libdrm-amdgpu1",
+    "Version": "2.4.124-2",
+    "Architecture": "arm64",
+    "Source": "libdrm",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libdrm-common",
+    "Version": "2.4.124-2",
+    "Architecture": "all",
+    "Source": "libdrm",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libdrm2",
+    "Version": "2.4.124-2",
+    "Architecture": "arm64",
+    "Source": "libdrm",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libduktape207",
+    "Version": "2.7.0-2+b2",
+    "Architecture": "arm64",
+    "Source": "duktape (2.7.0-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libdv4t64",
+    "Version": "1.0.0-17.1+b1",
+    "Architecture": "arm64",
+    "Source": "libdv (1.0.0-17.1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libdvdnav4",
+    "Version": "6.1.1-3+b1",
+    "Architecture": "arm64",
+    "Source": "libdvdnav (6.1.1-3)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libdvdread8t64",
+    "Version": "6.1.3-2",
+    "Architecture": "arm64",
+    "Source": "libdvdread",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libebur128-1",
+    "Version": "1.2.6-1+b2",
+    "Architecture": "arm64",
+    "Source": "libebur128 (1.2.6-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libedit2",
+    "Version": "3.1-20250104-1",
+    "Architecture": "arm64",
+    "Source": "libedit",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libegl-mesa0",
+    "Version": "25.0.7-2+deb13u1",
+    "Architecture": "arm64",
+    "Source": "mesa",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libegl1",
+    "Version": "1.7.0-1+b2",
+    "Architecture": "arm64",
+    "Source": "libglvnd (1.7.0-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libelf1t64",
+    "Version": "0.192-4",
+    "Architecture": "arm64",
+    "Source": "elfutils",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libenchant-2-2",
+    "Version": "2.8.2+dfsg1-3",
+    "Architecture": "arm64",
+    "Source": "enchant-2",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libepoxy0",
+    "Version": "1.5.10-2",
+    "Architecture": "arm64",
+    "Source": "libepoxy",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libevdev2",
+    "Version": "1.13.4+dfsg-1",
+    "Architecture": "arm64",
+    "Source": "libevdev",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libevent-2.1-7t64",
+    "Version": "2.1.13-stable-1~deb13u1",
+    "Architecture": "arm64",
+    "Source": "libevent",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libevent-core-2.1-7t64",
+    "Version": "2.1.13-stable-1~deb13u1",
+    "Architecture": "arm64",
+    "Source": "libevent",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libexpat1",
+    "Version": "2.9.0-1~deb13u1",
+    "Architecture": "arm64",
+    "Source": "expat",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libfaad2",
+    "Version": "2.11.2-1",
+    "Architecture": "arm64",
+    "Source": "faad2",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libffi8",
+    "Version": "3.4.8-2",
+    "Architecture": "arm64",
+    "Source": "libffi",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libfftw3-double3",
+    "Version": "3.3.10-2+b1",
+    "Architecture": "arm64",
+    "Source": "fftw3 (3.3.10-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libfftw3-single3",
+    "Version": "3.3.10-2+b1",
+    "Architecture": "arm64",
+    "Source": "fftw3 (3.3.10-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libflac14",
+    "Version": "1.5.0+ds-2",
+    "Architecture": "arm64",
+    "Source": "flac",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libflite1",
+    "Version": "2.2-7",
+    "Architecture": "arm64",
+    "Source": "flite",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libfluidsynth3",
+    "Version": "2.4.4+dfsg-1+deb13u3",
+    "Architecture": "arm64",
+    "Source": "fluidsynth",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libfontconfig1",
+    "Version": "2.15.0-2.3",
+    "Architecture": "arm64",
+    "Source": "fontconfig",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libfontenc1",
+    "Version": "1:1.1.8-1+b2",
+    "Architecture": "arm64",
+    "Source": "libfontenc (1:1.1.8-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libfreeaptx0",
+    "Version": "0.2.2-1",
+    "Architecture": "arm64",
+    "Source": "libfreeaptx",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libfreetype6",
+    "Version": "2.13.3+dfsg-1+deb13u2",
+    "Architecture": "arm64",
+    "Source": "freetype",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libfribidi0",
+    "Version": "1.0.16-1",
+    "Architecture": "arm64",
+    "Source": "fribidi",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgav1-1",
+    "Version": "0.19.0-3+b1",
+    "Architecture": "arm64",
+    "Source": "libgav1 (0.19.0-3)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgbm1",
+    "Version": "25.0.7-2+deb13u1",
+    "Architecture": "arm64",
+    "Source": "mesa",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgcc-s1",
+    "Version": "14.2.0-19",
+    "Architecture": "arm64",
+    "Source": "gcc-14",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgcrypt20",
+    "Version": "1.11.0-7+deb13u1",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgdk-pixbuf-2.0-0",
+    "Version": "2.42.12+dfsg-4+deb13u1",
+    "Architecture": "arm64",
+    "Source": "gdk-pixbuf",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgdk-pixbuf2.0-common",
+    "Version": "2.42.12+dfsg-4+deb13u1",
+    "Architecture": "all",
+    "Source": "gdk-pixbuf",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgfortran5",
+    "Version": "14.2.0-19",
+    "Architecture": "arm64",
+    "Source": "gcc-14",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgl1",
+    "Version": "1.7.0-1+b2",
+    "Architecture": "arm64",
+    "Source": "libglvnd (1.7.0-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgl1-mesa-dri",
+    "Version": "25.0.7-2+deb13u1",
+    "Architecture": "arm64",
+    "Source": "mesa",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgles2",
+    "Version": "1.7.0-1+b2",
+    "Architecture": "arm64",
+    "Source": "libglvnd (1.7.0-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libglib2.0-0t64",
+    "Version": "2.84.4-3~deb13u5",
+    "Architecture": "arm64",
+    "Source": "glib2.0",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libglvnd0",
+    "Version": "1.7.0-1+b2",
+    "Architecture": "arm64",
+    "Source": "libglvnd (1.7.0-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libglx-mesa0",
+    "Version": "25.0.7-2+deb13u1",
+    "Architecture": "arm64",
+    "Source": "mesa",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libglx0",
+    "Version": "1.7.0-1+b2",
+    "Architecture": "arm64",
+    "Source": "libglvnd (1.7.0-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgme0",
+    "Version": "0.6.3-7+b2",
+    "Architecture": "arm64",
+    "Source": "game-music-emu (0.6.3-7)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgmp10",
+    "Version": "2:6.3.0+dfsg-3",
+    "Architecture": "arm64",
+    "Source": "gmp",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgnutls30t64",
+    "Version": "3.8.9-3+deb13u4",
+    "Architecture": "arm64",
+    "Source": "gnutls28",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgomp1",
+    "Version": "14.2.0-19",
+    "Architecture": "arm64",
+    "Source": "gcc-14",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgpg-error0",
+    "Version": "1.51-4",
+    "Architecture": "arm64",
+    "Source": "libgpg-error",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgpm2",
+    "Version": "1.20.7-11+b2",
+    "Architecture": "arm64",
+    "Source": "gpm (1.20.7-11)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgraphene-1.0-0",
+    "Version": "1.10.8-5",
+    "Architecture": "arm64",
+    "Source": "graphene",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgraphite2-3",
+    "Version": "1.3.14-2+deb13u1",
+    "Architecture": "arm64",
+    "Source": "graphite2",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgsm1",
+    "Version": "1.0.22-1+b2",
+    "Architecture": "arm64",
+    "Source": "libgsm (1.0.22-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgssapi-krb5-2",
+    "Version": "1.21.3-5+deb13u1",
+    "Architecture": "arm64",
+    "Source": "krb5",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgssdp-1.6-0",
+    "Version": "1.6.4-1~deb13u1",
+    "Architecture": "arm64",
+    "Source": "gssdp",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgstreamer-gl1.0-0",
+    "Version": "1.26.2-1+deb13u2",
+    "Architecture": "arm64",
+    "Source": "gst-plugins-base1.0",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgstreamer-plugins-bad1.0-0",
+    "Version": "1.26.2-3+deb13u3",
+    "Architecture": "arm64",
+    "Source": "gst-plugins-bad1.0",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgstreamer-plugins-base1.0-0",
+    "Version": "1.26.2-1+deb13u2",
+    "Architecture": "arm64",
+    "Source": "gst-plugins-base1.0",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgstreamer1.0-0",
+    "Version": "1.26.2-2",
+    "Architecture": "arm64",
+    "Source": "gstreamer1.0",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgtk-3-0t64",
+    "Version": "3.24.49-3",
+    "Architecture": "arm64",
+    "Source": "gtk+3.0",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgtk-3-common",
+    "Version": "3.24.49-3",
+    "Architecture": "all",
+    "Source": "gtk+3.0",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgtk-4-1",
+    "Version": "4.18.6+ds-2",
+    "Architecture": "arm64",
+    "Source": "gtk4",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgtk-4-common",
+    "Version": "4.18.6+ds-2",
+    "Architecture": "all",
+    "Source": "gtk4",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgudev-1.0-0",
+    "Version": "238-6",
+    "Architecture": "arm64",
+    "Source": "libgudev",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgupnp-1.6-0",
+    "Version": "1.6.8-2",
+    "Architecture": "arm64",
+    "Source": "gupnp",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libgupnp-igd-1.6-0",
+    "Version": "1.6.0-4+b1",
+    "Architecture": "arm64",
+    "Source": "gupnp-igd (1.6.0-4)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libharfbuzz-icu0",
+    "Version": "10.2.0-1+deb13u1",
+    "Architecture": "arm64",
+    "Source": "harfbuzz",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libharfbuzz-subset0",
+    "Version": "10.2.0-1+deb13u1",
+    "Architecture": "arm64",
+    "Source": "harfbuzz",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libharfbuzz0b",
+    "Version": "10.2.0-1+deb13u1",
+    "Architecture": "arm64",
+    "Source": "harfbuzz",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libhidapi-hidraw0",
+    "Version": "0.14.0-1+b2",
+    "Architecture": "arm64",
+    "Source": "hidapi (0.14.0-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libhogweed6t64",
+    "Version": "3.10.1-1",
+    "Architecture": "arm64",
+    "Source": "nettle",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libhunspell-1.7-0",
+    "Version": "1.7.2+really1.7.2-10+b4",
+    "Architecture": "arm64",
+    "Source": "hunspell (1.7.2+really1.7.2-10)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libhwy1t64",
+    "Version": "1.2.0-2+b2",
+    "Architecture": "arm64",
+    "Source": "highway (1.2.0-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libhyphen0",
+    "Version": "2.8.8-7+b2",
+    "Architecture": "arm64",
+    "Source": "hyphen (2.8.8-7)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libice6",
+    "Version": "2:1.1.1-1",
+    "Architecture": "arm64",
+    "Source": "libice",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libicu76",
+    "Version": "76.1-4",
+    "Architecture": "arm64",
+    "Source": "icu",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libidn2-0",
+    "Version": "2.3.8-2",
+    "Architecture": "arm64",
+    "Source": "libidn2",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libiec61883-0",
+    "Version": "1.2.0-7",
+    "Architecture": "arm64",
+    "Source": "libiec61883",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libimath-3-1-29t64",
+    "Version": "3.1.12-1+b3",
+    "Architecture": "arm64",
+    "Source": "imath (3.1.12-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libinstpatch-1.0-2",
+    "Version": "1.1.6-1+b2",
+    "Architecture": "arm64",
+    "Source": "libinstpatch (1.1.6-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libjack-jackd2-0",
+    "Version": "1.9.22~dfsg-4",
+    "Architecture": "arm64",
+    "Source": "jackd2",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libjbig0",
+    "Version": "2.1-6.1+b2",
+    "Architecture": "arm64",
+    "Source": "jbigkit (2.1-6.1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libjemalloc2",
+    "Version": "5.3.0-3",
+    "Architecture": "arm64",
+    "Source": "jemalloc",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libjpeg62-turbo",
+    "Version": "1:2.1.5-4",
+    "Architecture": "arm64",
+    "Source": "libjpeg-turbo",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libjson-glib-1.0-0",
+    "Version": "1.10.6+ds-2",
+    "Architecture": "arm64",
+    "Source": "json-glib",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libjson-glib-1.0-common",
+    "Version": "1.10.6+ds-2",
+    "Architecture": "all",
+    "Source": "json-glib",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libjxl0.11",
+    "Version": "0.11.2-0.1~deb13u3",
+    "Architecture": "arm64",
+    "Source": "jpeg-xl",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libk5crypto3",
+    "Version": "1.21.3-5+deb13u1",
+    "Architecture": "arm64",
+    "Source": "krb5",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libkeyutils1",
+    "Version": "1.6.3-6",
+    "Architecture": "arm64",
+    "Source": "keyutils",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libkrb5-3",
+    "Version": "1.21.3-5+deb13u1",
+    "Architecture": "arm64",
+    "Source": "krb5",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libkrb5support0",
+    "Version": "1.21.3-5+deb13u1",
+    "Architecture": "arm64",
+    "Source": "krb5",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "liblapack3",
+    "Version": "3.12.1-6",
+    "Architecture": "arm64",
+    "Source": "lapack",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "liblastlog2-2",
+    "Version": "2.41.5-0+deb13u1",
+    "Architecture": "arm64",
+    "Source": "util-linux",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "liblc3-1",
+    "Version": "1.1.3+dfsg-1",
+    "Architecture": "arm64",
+    "Source": "liblc3",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "liblcms2-2",
+    "Version": "2.16-2+deb13u2",
+    "Architecture": "arm64",
+    "Source": "lcms2",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libldacbt-enc2",
+    "Version": "2.0.2.3+git20200429+ed310a0-5",
+    "Architecture": "arm64",
+    "Source": "libldac",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libldap2",
+    "Version": "2.6.10+dfsg-1",
+    "Architecture": "arm64",
+    "Source": "openldap",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "liblerc4",
+    "Version": "4.0.0+ds-5",
+    "Architecture": "arm64",
+    "Source": "lerc",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "liblilv-0-0",
+    "Version": "0.24.26-1",
+    "Architecture": "arm64",
+    "Source": "lilv",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libllvm19",
+    "Version": "1:19.1.7-3+b1",
+    "Architecture": "arm64",
+    "Source": "llvm-toolchain-19 (1:19.1.7-3)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "liblrdf0",
+    "Version": "0.6.1-4+b2",
+    "Architecture": "arm64",
+    "Source": "liblrdf (0.6.1-4)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libltc11",
+    "Version": "1.3.2-1+b2",
+    "Architecture": "arm64",
+    "Source": "libltc (1.3.2-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "liblz4-1",
+    "Version": "1.10.0-4",
+    "Architecture": "arm64",
+    "Source": "lz4",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "liblzma5",
+    "Version": "5.8.1-1+deb13u2",
+    "Architecture": "arm64",
+    "Source": "xz-utils",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "liblzo2-2",
+    "Version": "2.10-3+b1",
+    "Architecture": "arm64",
+    "Source": "lzo2 (2.10-3)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libmanette-0.2-0",
+    "Version": "0.2.12-1",
+    "Architecture": "arm64",
+    "Source": "libmanette",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libmbedcrypto16",
+    "Version": "3.6.6-0.1~deb13u1",
+    "Architecture": "arm64",
+    "Source": "mbedtls",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libmd0",
+    "Version": "1.1.0-2+b1",
+    "Architecture": "arm64",
+    "Source": "libmd (1.1.0-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libmjpegutils-2.1-0t64",
+    "Version": "1:2.1.0+debian-8.1+b1",
+    "Architecture": "arm64",
+    "Source": "mjpegtools (1:2.1.0+debian-8.1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libmnl0",
+    "Version": "1.0.5-3",
+    "Architecture": "arm64",
+    "Source": "libmnl",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libmodplug1",
+    "Version": "1:0.8.9.0-3+b2",
+    "Architecture": "arm64",
+    "Source": "libmodplug (1:0.8.9.0-3)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libmount1",
+    "Version": "2.41.5-0+deb13u1",
+    "Architecture": "arm64",
+    "Source": "util-linux",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libmp3lame0",
+    "Version": "3.100-6+b3",
+    "Architecture": "arm64",
+    "Source": "lame (3.100-6)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libmpcdec6",
+    "Version": "2:0.1~r495-3",
+    "Architecture": "arm64",
+    "Source": "libmpc",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libmpeg2encpp-2.1-0t64",
+    "Version": "1:2.1.0+debian-8.1+b1",
+    "Architecture": "arm64",
+    "Source": "mjpegtools (1:2.1.0+debian-8.1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libmpg123-0t64",
+    "Version": "1.32.10-1+deb13u1",
+    "Architecture": "arm64",
+    "Source": "mpg123",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libmplex2-2.1-0t64",
+    "Version": "1:2.1.0+debian-8.1+b1",
+    "Architecture": "arm64",
+    "Source": "mjpegtools (1:2.1.0+debian-8.1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libmysofa1",
+    "Version": "1.3.3+dfsg-1",
+    "Architecture": "arm64",
+    "Source": "libmysofa",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libncurses6",
+    "Version": "6.5+20250216-2",
+    "Architecture": "arm64",
+    "Source": "ncurses",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libncursesw6",
+    "Version": "6.5+20250216-2",
+    "Architecture": "arm64",
+    "Source": "ncurses",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libneon27t64",
+    "Version": "0.34.2-1",
+    "Architecture": "arm64",
+    "Source": "neon27",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libnettle8t64",
+    "Version": "3.10.1-1",
+    "Architecture": "arm64",
+    "Source": "nettle",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libnghttp2-14",
+    "Version": "1.64.0-1.1+deb13u1",
+    "Architecture": "arm64",
+    "Source": "nghttp2",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libnghttp3-9",
+    "Version": "1.8.0-1",
+    "Architecture": "arm64",
+    "Source": "nghttp3",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libngtcp2-16",
+    "Version": "1.11.0-1+deb13u1",
+    "Architecture": "arm64",
+    "Source": "ngtcp2",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libngtcp2-crypto-gnutls8",
+    "Version": "1.11.0-1+deb13u1",
+    "Architecture": "arm64",
+    "Source": "ngtcp2",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libnice10",
+    "Version": "0.1.22-1",
+    "Architecture": "arm64",
+    "Source": "libnice",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libnode115",
+    "Version": "20.19.2+dfsg-1+deb13u3",
+    "Architecture": "arm64",
+    "Source": "nodejs",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libnorm1t64",
+    "Version": "1.5.9+dfsg-3.1+b2",
+    "Architecture": "arm64",
+    "Source": "norm (1.5.9+dfsg-3.1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libnotify4",
+    "Version": "0.8.6-1",
+    "Architecture": "arm64",
+    "Source": "libnotify",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libnspr4",
+    "Version": "2:4.36-1",
+    "Architecture": "arm64",
+    "Source": "nspr",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libnss3",
+    "Version": "2:3.110-1+deb13u5",
+    "Architecture": "arm64",
+    "Source": "nss",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libnuma1",
+    "Version": "2.0.19-1",
+    "Architecture": "arm64",
+    "Source": "numactl",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libogg0",
+    "Version": "1.3.5-3+b2",
+    "Architecture": "arm64",
+    "Source": "libogg (1.3.5-3)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libonnx1t64",
+    "Version": "1.17.0-3+b1",
+    "Architecture": "arm64",
+    "Source": "onnx (1.17.0-3)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libonnxruntime1.21",
+    "Version": "1.21.0+dfsg-1",
+    "Architecture": "arm64",
+    "Source": "onnxruntime",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libopenal-data",
+    "Version": "1:1.24.2-1",
+    "Architecture": "all",
+    "Source": "openal-soft",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libopenal1",
+    "Version": "1:1.24.2-1",
+    "Architecture": "arm64",
+    "Source": "openal-soft",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libopencore-amrnb0",
+    "Version": "0.1.6-1+b2",
+    "Architecture": "arm64",
+    "Source": "opencore-amr (0.1.6-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libopencore-amrwb0",
+    "Version": "0.1.6-1+b2",
+    "Architecture": "arm64",
+    "Source": "opencore-amr (0.1.6-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libopenexr-3-1-30",
+    "Version": "3.2.12-1~deb13u2",
+    "Architecture": "arm64",
+    "Source": "openexr",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libopengl0",
+    "Version": "1.7.0-1+b2",
+    "Architecture": "arm64",
+    "Source": "libglvnd (1.7.0-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libopenh264-8",
+    "Version": "2.6.0+dfsg-2",
+    "Architecture": "arm64",
+    "Source": "openh264",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libopenjp2-7",
+    "Version": "2.5.3-2.1~deb13u2",
+    "Architecture": "arm64",
+    "Source": "openjpeg2",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libopenmpt0t64",
+    "Version": "0.7.13-1+b1",
+    "Architecture": "arm64",
+    "Source": "libopenmpt (0.7.13-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libopenni2-0",
+    "Version": "2.2.0.33+dfsg-18+b2",
+    "Architecture": "arm64",
+    "Source": "openni2 (2.2.0.33+dfsg-18)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libopus0",
+    "Version": "1.5.2-2",
+    "Architecture": "arm64",
+    "Source": "opus",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "liborc-0.4-0t64",
+    "Version": "1:0.4.41-1",
+    "Architecture": "arm64",
+    "Source": "orc",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libp11-kit0",
+    "Version": "0.25.5-3",
+    "Architecture": "arm64",
+    "Source": "p11-kit",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libpam-modules",
+    "Version": "1.7.0-5",
+    "Architecture": "arm64",
+    "Source": "pam",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libpam-modules-bin",
+    "Version": "1.7.0-5",
+    "Architecture": "arm64",
+    "Source": "pam",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libpam-runtime",
+    "Version": "1.7.0-5",
+    "Architecture": "all",
+    "Source": "pam",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libpam0g",
+    "Version": "1.7.0-5",
+    "Architecture": "arm64",
+    "Source": "pam",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libpango-1.0-0",
+    "Version": "1.56.3-1",
+    "Architecture": "arm64",
+    "Source": "pango1.0",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libpangocairo-1.0-0",
+    "Version": "1.56.3-1",
+    "Architecture": "arm64",
+    "Source": "pango1.0",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libpangoft2-1.0-0",
+    "Version": "1.56.3-1",
+    "Architecture": "arm64",
+    "Source": "pango1.0",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libpcre2-8-0",
+    "Version": "10.46-1~deb13u3",
+    "Architecture": "arm64",
+    "Source": "pcre2",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libpgm-5.3-0t64",
+    "Version": "5.3.128~dfsg-2.1+b1",
+    "Architecture": "arm64",
+    "Source": "libpgm (5.3.128~dfsg-2.1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libpipewire-0.3-0t64",
+    "Version": "1.4.2-1",
+    "Architecture": "arm64",
+    "Source": "pipewire",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libpixman-1-0",
+    "Version": "0.44.0-3",
+    "Architecture": "arm64",
+    "Source": "pixman",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libplacebo349",
+    "Version": "7.349.0-3",
+    "Architecture": "arm64",
+    "Source": "libplacebo",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libpng16-16t64",
+    "Version": "1.6.48-1+deb13u6",
+    "Architecture": "arm64",
+    "Source": "libpng1.6",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libpocketsphinx3",
+    "Version": "0.8+5prealpha+1-15+b4",
+    "Architecture": "arm64",
+    "Source": "pocketsphinx (0.8+5prealpha+1-15)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libpostproc58",
+    "Version": "7:7.1.5-0+deb13u1",
+    "Architecture": "arm64",
+    "Source": "ffmpeg",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libproc2-0",
+    "Version": "2:4.0.4-9",
+    "Architecture": "arm64",
+    "Source": "procps",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libprotobuf32t64",
+    "Version": "3.21.12-11+deb13u1",
+    "Architecture": "arm64",
+    "Source": "protobuf",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libproxy1v5",
+    "Version": "0.5.9-1",
+    "Architecture": "arm64",
+    "Source": "libproxy",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libpsl5t64",
+    "Version": "0.21.2-1.1+b1",
+    "Architecture": "arm64",
+    "Source": "libpsl (0.21.2-1.1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libpthreadpool0",
+    "Version": "0.0~git20240616.560c60d-1",
+    "Architecture": "arm64",
+    "Source": "pthreadpool",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libpulse0",
+    "Version": "17.0+dfsg1-2+b1",
+    "Architecture": "arm64",
+    "Source": "pulseaudio (17.0+dfsg1-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libqrencode4",
+    "Version": "4.1.1-2",
+    "Architecture": "arm64",
+    "Source": "qrencode",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "librabbitmq4",
+    "Version": "0.15.0-1+deb13u2",
+    "Architecture": "arm64",
+    "Source": "librabbitmq",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libraptor2-0",
+    "Version": "2.0.16-6",
+    "Architecture": "arm64",
+    "Source": "raptor2",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "librav1e0.7",
+    "Version": "0.7.1-9+b2",
+    "Architecture": "arm64",
+    "Source": "rust-rav1e (0.7.1-9)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libraw1394-11",
+    "Version": "2.1.2-2+b2",
+    "Architecture": "arm64",
+    "Source": "libraw1394 (2.1.2-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libre2-11",
+    "Version": "20240702-3+b1",
+    "Architecture": "arm64",
+    "Source": "re2 (20240702-3)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libreadline8t64",
+    "Version": "8.2-6",
+    "Architecture": "arm64",
+    "Source": "readline",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "librist4",
+    "Version": "0.2.11+dfsg-1",
+    "Architecture": "arm64",
+    "Source": "librist",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "librsvg2-2",
+    "Version": "2.60.0+dfsg-1+deb13u1",
+    "Architecture": "arm64",
+    "Source": "librsvg",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "librtmp1",
+    "Version": "2.4+20151223.gitfa8646d.1-2+b5",
+    "Architecture": "arm64",
+    "Source": "rtmpdump (2.4+20151223.gitfa8646d.1-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "librubberband2",
+    "Version": "3.3.0+dfsg-2+b3",
+    "Architecture": "arm64",
+    "Source": "rubberband (3.3.0+dfsg-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsamplerate0",
+    "Version": "0.2.2-4+b2",
+    "Architecture": "arm64",
+    "Source": "libsamplerate (0.2.2-4)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsasl2-2",
+    "Version": "2.1.28+dfsg1-9",
+    "Architecture": "arm64",
+    "Source": "cyrus-sasl2",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsasl2-modules-db",
+    "Version": "2.1.28+dfsg1-9",
+    "Architecture": "arm64",
+    "Source": "cyrus-sasl2",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsbc1",
+    "Version": "2.1-1",
+    "Architecture": "arm64",
+    "Source": "sbc",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsdl2-2.0-0",
+    "Version": "2.32.4+dfsg-1",
+    "Architecture": "arm64",
+    "Source": "libsdl2",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libseccomp2",
+    "Version": "2.6.0-2",
+    "Architecture": "arm64",
+    "Source": "libseccomp",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsecret-1-0",
+    "Version": "0.21.7-1",
+    "Architecture": "arm64",
+    "Source": "libsecret",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsecret-common",
+    "Version": "0.21.7-1",
+    "Architecture": "all",
+    "Source": "libsecret",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libselinux1",
+    "Version": "3.8.1-1",
+    "Architecture": "arm64",
+    "Source": "libselinux",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsemanage-common",
+    "Version": "3.8.1-1",
+    "Architecture": "all",
+    "Source": "libsemanage",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsemanage2",
+    "Version": "3.8.1-1",
+    "Architecture": "arm64",
+    "Source": "libsemanage",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsensors-config",
+    "Version": "1:3.6.2-2",
+    "Architecture": "all",
+    "Source": "lm-sensors",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsensors5",
+    "Version": "1:3.6.2-2",
+    "Architecture": "arm64",
+    "Source": "lm-sensors",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsepol2",
+    "Version": "3.8.1-1",
+    "Architecture": "arm64",
+    "Source": "libsepol",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libserd-0-0",
+    "Version": "0.32.4-1",
+    "Architecture": "arm64",
+    "Source": "serd",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsharpyuv0",
+    "Version": "1.5.0-0.1",
+    "Architecture": "arm64",
+    "Source": "libwebp",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libshine3",
+    "Version": "3.1.1-2+b2",
+    "Architecture": "arm64",
+    "Source": "shine (3.1.1-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libshout3",
+    "Version": "2.4.6-1+b3",
+    "Architecture": "arm64",
+    "Source": "libshout (2.4.6-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libslang2",
+    "Version": "2.3.3-5+b2",
+    "Architecture": "arm64",
+    "Source": "slang2 (2.3.3-5)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsm6",
+    "Version": "2:1.2.6-1",
+    "Architecture": "arm64",
+    "Source": "libsm",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsmartcols1",
+    "Version": "2.41.5-0+deb13u1",
+    "Architecture": "arm64",
+    "Source": "util-linux",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsnappy1v5",
+    "Version": "1.2.2-1",
+    "Architecture": "arm64",
+    "Source": "snappy",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsndfile1",
+    "Version": "1.2.2-2+deb13u1",
+    "Architecture": "arm64",
+    "Source": "libsndfile",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsodium23",
+    "Version": "1.0.18-1+deb13u1",
+    "Architecture": "arm64",
+    "Source": "libsodium",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsord-0-0",
+    "Version": "0.16.18-1",
+    "Architecture": "arm64",
+    "Source": "sord",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsoundtouch1",
+    "Version": "2.4.0+ds-1",
+    "Architecture": "arm64",
+    "Source": "soundtouch",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsoup-3.0-0",
+    "Version": "3.6.5-3",
+    "Architecture": "arm64",
+    "Source": "libsoup3",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsoup-3.0-common",
+    "Version": "3.6.5-3",
+    "Architecture": "all",
+    "Source": "libsoup3",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsoxr0",
+    "Version": "0.1.3-4+b2",
+    "Architecture": "arm64",
+    "Source": "libsoxr (0.1.3-4)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libspa-0.2-modules",
+    "Version": "1.4.2-1",
+    "Architecture": "arm64",
+    "Source": "pipewire",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libspandsp2t64",
+    "Version": "0.0.6+dfsg-2.2",
+    "Architecture": "arm64",
+    "Source": "spandsp",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libspeex1",
+    "Version": "1.2.1-3",
+    "Architecture": "arm64",
+    "Source": "speex",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsphinxbase3t64",
+    "Version": "0.8+5prealpha+1-21+b1",
+    "Architecture": "arm64",
+    "Source": "sphinxbase (0.8+5prealpha+1-21)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsqlite3-0",
+    "Version": "3.46.1-7+deb13u2",
+    "Architecture": "arm64",
+    "Source": "sqlite3",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsratom-0-0",
+    "Version": "0.6.18-1",
+    "Architecture": "arm64",
+    "Source": "sratom",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsrt1.5-gnutls",
+    "Version": "1.5.4-1+deb13u1",
+    "Architecture": "arm64",
+    "Source": "srt",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsrtp2-1",
+    "Version": "2.7.0-3",
+    "Architecture": "arm64",
+    "Source": "libsrtp2",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libssh-4",
+    "Version": "0.11.5-0+deb13u1",
+    "Architecture": "arm64",
+    "Source": "libssh",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libssh2-1t64",
+    "Version": "1.11.1-1+deb13u2",
+    "Architecture": "arm64",
+    "Source": "libssh2",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libssl3t64",
+    "Version": "3.5.7-1~deb13u3",
+    "Architecture": "arm64",
+    "Source": "openssl",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libstdc++6",
+    "Version": "14.2.0-19",
+    "Architecture": "arm64",
+    "Source": "gcc-14",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsvtav1enc2",
+    "Version": "2.3.0+dfsg-1",
+    "Architecture": "arm64",
+    "Source": "svt-av1",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libswresample5",
+    "Version": "7:7.1.5-0+deb13u1",
+    "Architecture": "arm64",
+    "Source": "ffmpeg",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libswscale8",
+    "Version": "7:7.1.5-0+deb13u1",
+    "Architecture": "arm64",
+    "Source": "ffmpeg",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libsystemd0",
+    "Version": "257.13-1~deb13u1",
+    "Architecture": "arm64",
+    "Source": "systemd",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libtag2",
+    "Version": "2.0.2-2",
+    "Architecture": "arm64",
+    "Source": "taglib",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libtasn1-6",
+    "Version": "4.20.0-2+deb13u1",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libtext-iconv-perl",
+    "Version": "1.7-8+b4",
+    "Architecture": "arm64",
+    "Source": "libtext-iconv-perl (1.7-8)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libthai-data",
+    "Version": "0.1.29-2",
+    "Architecture": "all",
+    "Source": "libthai",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libthai0",
+    "Version": "0.1.29-2+b1",
+    "Architecture": "arm64",
+    "Source": "libthai (0.1.29-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libtheora0",
+    "Version": "1.2.0~alpha1+dfsg-6",
+    "Architecture": "arm64",
+    "Source": "libtheora",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libtheoradec1",
+    "Version": "1.2.0~alpha1+dfsg-6",
+    "Architecture": "arm64",
+    "Source": "libtheora",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libtheoraenc1",
+    "Version": "1.2.0~alpha1+dfsg-6",
+    "Architecture": "arm64",
+    "Source": "libtheora",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libtiff6",
+    "Version": "4.7.0-3+deb13u3",
+    "Architecture": "arm64",
+    "Source": "tiff",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libtinfo6",
+    "Version": "6.5+20250216-2",
+    "Architecture": "arm64",
+    "Source": "ncurses",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libtirpc-common",
+    "Version": "1.3.6+ds-1",
+    "Architecture": "all",
+    "Source": "libtirpc",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libtirpc3t64",
+    "Version": "1.3.6+ds-1",
+    "Architecture": "arm64",
+    "Source": "libtirpc",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libtwolame0",
+    "Version": "0.4.0-2+b2",
+    "Architecture": "arm64",
+    "Source": "twolame (0.4.0-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libudev1",
+    "Version": "257.13-1~deb13u1",
+    "Architecture": "arm64",
+    "Source": "systemd",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libudfread0",
+    "Version": "1.1.2-1+b2",
+    "Architecture": "arm64",
+    "Source": "libudfread (1.1.2-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libunibreak6",
+    "Version": "6.1-3",
+    "Architecture": "arm64",
+    "Source": "libunibreak",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libunistring5",
+    "Version": "1.3-2",
+    "Architecture": "arm64",
+    "Source": "libunistring",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libunwind8",
+    "Version": "1.8.1-0.1",
+    "Architecture": "arm64",
+    "Source": "libunwind",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libusb-1.0-0",
+    "Version": "2:1.0.28-1",
+    "Architecture": "arm64",
+    "Source": "libusb-1.0",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libuuid1",
+    "Version": "2.41.5-0+deb13u1",
+    "Architecture": "arm64",
+    "Source": "util-linux",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libuv1t64",
+    "Version": "1.50.0-2",
+    "Architecture": "arm64",
+    "Source": "libuv1",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libv4l-0t64",
+    "Version": "1.30.1-1",
+    "Architecture": "arm64",
+    "Source": "v4l-utils",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libv4lconvert0t64",
+    "Version": "1.30.1-1",
+    "Architecture": "arm64",
+    "Source": "v4l-utils",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libva-drm2",
+    "Version": "2.22.0-3",
+    "Architecture": "arm64",
+    "Source": "libva",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libva-x11-2",
+    "Version": "2.22.0-3",
+    "Architecture": "arm64",
+    "Source": "libva",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libva2",
+    "Version": "2.22.0-3",
+    "Architecture": "arm64",
+    "Source": "libva",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libvdpau1",
+    "Version": "1.5-3+b1",
+    "Architecture": "arm64",
+    "Source": "libvdpau (1.5-3)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libvidstab1.1",
+    "Version": "1.1.0-2+b2",
+    "Architecture": "arm64",
+    "Source": "libvidstab (1.1.0-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libvisual-0.4-0",
+    "Version": "0.4.2-2+b2",
+    "Architecture": "arm64",
+    "Source": "libvisual (0.4.2-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libvo-aacenc0",
+    "Version": "0.1.3-3",
+    "Architecture": "arm64",
+    "Source": "vo-aacenc",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libvo-amrwbenc0",
+    "Version": "0.1.3-2+b2",
+    "Architecture": "arm64",
+    "Source": "vo-amrwbenc (0.1.3-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libvorbis0a",
+    "Version": "1.3.7-3",
+    "Architecture": "arm64",
+    "Source": "libvorbis",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libvorbisenc2",
+    "Version": "1.3.7-3",
+    "Architecture": "arm64",
+    "Source": "libvorbis",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libvorbisfile3",
+    "Version": "1.3.7-3",
+    "Architecture": "arm64",
+    "Source": "libvorbis",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libvpx9",
+    "Version": "1.15.0-2.1+deb13u1",
+    "Architecture": "arm64",
+    "Source": "libvpx",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libvulkan1",
+    "Version": "1.4.309.0-1",
+    "Architecture": "arm64",
+    "Source": "vulkan-loader",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libwavpack1",
+    "Version": "5.8.1-1",
+    "Architecture": "arm64",
+    "Source": "wavpack",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libwayland-client0",
+    "Version": "1.23.1-3",
+    "Architecture": "arm64",
+    "Source": "wayland",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libwayland-cursor0",
+    "Version": "1.23.1-3",
+    "Architecture": "arm64",
+    "Source": "wayland",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libwayland-egl1",
+    "Version": "1.23.1-3",
+    "Architecture": "arm64",
+    "Source": "wayland",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libwayland-server0",
+    "Version": "1.23.1-3",
+    "Architecture": "arm64",
+    "Source": "wayland",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libwebp7",
+    "Version": "1.5.0-0.1",
+    "Architecture": "arm64",
+    "Source": "libwebp",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libwebpdemux2",
+    "Version": "1.5.0-0.1",
+    "Architecture": "arm64",
+    "Source": "libwebp",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libwebpmux3",
+    "Version": "1.5.0-0.1",
+    "Architecture": "arm64",
+    "Source": "libwebp",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libwebrtc-audio-processing-1-3",
+    "Version": "1.3-3+b1",
+    "Architecture": "arm64",
+    "Source": "webrtc-audio-processing (1.3-3)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libwildmidi2",
+    "Version": "0.4.3-1+b3",
+    "Architecture": "arm64",
+    "Source": "wildmidi (0.4.3-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libwoff1",
+    "Version": "1.0.2-2+b2",
+    "Architecture": "arm64",
+    "Source": "woff2 (1.0.2-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libx11-6",
+    "Version": "2:1.8.12-1",
+    "Architecture": "arm64",
+    "Source": "libx11",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libx11-data",
+    "Version": "2:1.8.12-1",
+    "Architecture": "all",
+    "Source": "libx11",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libx11-xcb1",
+    "Version": "2:1.8.12-1",
+    "Architecture": "arm64",
+    "Source": "libx11",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libx264-164",
+    "Version": "2:0.164.3108+git31e19f9-2+b1",
+    "Architecture": "arm64",
+    "Source": "x264 (2:0.164.3108+git31e19f9-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libx265-215",
+    "Version": "4.1-2",
+    "Architecture": "arm64",
+    "Source": "x265",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxau6",
+    "Version": "1:1.0.11-1",
+    "Architecture": "arm64",
+    "Source": "libxau",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxaw7",
+    "Version": "2:1.0.16-1",
+    "Architecture": "arm64",
+    "Source": "libxaw",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxcb-cursor0",
+    "Version": "0.1.5-1",
+    "Architecture": "arm64",
+    "Source": "xcb-util-cursor",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxcb-dri3-0",
+    "Version": "1.17.0-2+b1",
+    "Architecture": "arm64",
+    "Source": "libxcb (1.17.0-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxcb-glx0",
+    "Version": "1.17.0-2+b1",
+    "Architecture": "arm64",
+    "Source": "libxcb (1.17.0-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxcb-image0",
+    "Version": "0.4.0-2+b2",
+    "Architecture": "arm64",
+    "Source": "xcb-util-image (0.4.0-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxcb-present0",
+    "Version": "1.17.0-2+b1",
+    "Architecture": "arm64",
+    "Source": "libxcb (1.17.0-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxcb-randr0",
+    "Version": "1.17.0-2+b1",
+    "Architecture": "arm64",
+    "Source": "libxcb (1.17.0-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxcb-render-util0",
+    "Version": "0.3.10-1",
+    "Architecture": "arm64",
+    "Source": "xcb-util-renderutil",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxcb-render0",
+    "Version": "1.17.0-2+b1",
+    "Architecture": "arm64",
+    "Source": "libxcb (1.17.0-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxcb-shm0",
+    "Version": "1.17.0-2+b1",
+    "Architecture": "arm64",
+    "Source": "libxcb (1.17.0-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxcb-sync1",
+    "Version": "1.17.0-2+b1",
+    "Architecture": "arm64",
+    "Source": "libxcb (1.17.0-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxcb-util1",
+    "Version": "0.4.1-1",
+    "Architecture": "arm64",
+    "Source": "xcb-util",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxcb-xfixes0",
+    "Version": "1.17.0-2+b1",
+    "Architecture": "arm64",
+    "Source": "libxcb (1.17.0-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxcb-xkb1",
+    "Version": "1.17.0-2+b1",
+    "Architecture": "arm64",
+    "Source": "libxcb (1.17.0-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxcb1",
+    "Version": "1.17.0-2+b1",
+    "Architecture": "arm64",
+    "Source": "libxcb (1.17.0-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxcomposite1",
+    "Version": "1:0.4.6-1",
+    "Architecture": "arm64",
+    "Source": "libxcomposite",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxcursor1",
+    "Version": "1:1.2.3-1",
+    "Architecture": "arm64",
+    "Source": "libxcursor",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxdamage1",
+    "Version": "1:1.1.6-1+b2",
+    "Architecture": "arm64",
+    "Source": "libxdamage (1:1.1.6-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxdmcp6",
+    "Version": "1:1.1.5-1",
+    "Architecture": "arm64",
+    "Source": "libxdmcp",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxext6",
+    "Version": "2:1.3.4-1+b3",
+    "Architecture": "arm64",
+    "Source": "libxext (2:1.3.4-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxfixes3",
+    "Version": "1:6.0.0-2+b4",
+    "Architecture": "arm64",
+    "Source": "libxfixes (1:6.0.0-2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxfont2",
+    "Version": "1:2.0.6-1+deb13u1",
+    "Architecture": "arm64",
+    "Source": "libxfont",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxi6",
+    "Version": "2:1.8.2-1",
+    "Architecture": "arm64",
+    "Source": "libxi",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxinerama1",
+    "Version": "2:1.1.4-3+b4",
+    "Architecture": "arm64",
+    "Source": "libxinerama (2:1.1.4-3)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxkbcommon-x11-0",
+    "Version": "1.7.0-2",
+    "Architecture": "arm64",
+    "Source": "libxkbcommon",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxkbcommon0",
+    "Version": "1.7.0-2",
+    "Architecture": "arm64",
+    "Source": "libxkbcommon",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxkbfile1",
+    "Version": "1:1.1.0-1+b4",
+    "Architecture": "arm64",
+    "Source": "libxkbfile (1:1.1.0-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxml2",
+    "Version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxmu6",
+    "Version": "2:1.1.3-3+b4",
+    "Architecture": "arm64",
+    "Source": "libxmu (2:1.1.3-3)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxnnpack0.20241108",
+    "Version": "0.0~git20241108.4ea82e5-2",
+    "Architecture": "arm64",
+    "Source": "xnnpack",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxpm4",
+    "Version": "1:3.5.17-1+deb13u1",
+    "Architecture": "arm64",
+    "Source": "libxpm",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxrandr2",
+    "Version": "2:1.5.4-1+b3",
+    "Architecture": "arm64",
+    "Source": "libxrandr (2:1.5.4-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxrender1",
+    "Version": "1:0.9.12-1",
+    "Architecture": "arm64",
+    "Source": "libxrender",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxshmfence1",
+    "Version": "1.3.3-1",
+    "Architecture": "arm64",
+    "Source": "libxshmfence",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxslt1.1",
+    "Version": "1.1.35-1.2+deb13u3",
+    "Architecture": "arm64",
+    "Source": "libxslt",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxss1",
+    "Version": "1:1.2.3-1+b3",
+    "Architecture": "arm64",
+    "Source": "libxss (1:1.2.3-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxt6t64",
+    "Version": "1:1.2.1-1.2+b2",
+    "Architecture": "arm64",
+    "Source": "libxt (1:1.2.1-1.2)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxtables12",
+    "Version": "1.8.11-2",
+    "Architecture": "arm64",
+    "Source": "iptables",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxtst6",
+    "Version": "2:1.2.5-1",
+    "Architecture": "arm64",
+    "Source": "libxtst",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxvidcore4",
+    "Version": "2:1.3.7-1+b2",
+    "Architecture": "arm64",
+    "Source": "xvidcore (2:1.3.7-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxxf86vm1",
+    "Version": "1:1.1.4-1+b4",
+    "Architecture": "arm64",
+    "Source": "libxxf86vm (1:1.1.4-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libxxhash0",
+    "Version": "0.8.3-2",
+    "Architecture": "arm64",
+    "Source": "xxhash",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libyajl2",
+    "Version": "2.1.0-5+b2",
+    "Architecture": "arm64",
+    "Source": "yajl (2.1.0-5)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libyuv0",
+    "Version": "0.0.1904.20250204-1",
+    "Architecture": "arm64",
+    "Source": "libyuv",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libz3-4",
+    "Version": "4.13.3-1",
+    "Architecture": "arm64",
+    "Source": "z3",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libzbar0t64",
+    "Version": "0.23.93-8",
+    "Architecture": "arm64",
+    "Source": "zbar",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libzimg2",
+    "Version": "3.0.5+ds1-1+b2",
+    "Architecture": "arm64",
+    "Source": "zimg (3.0.5+ds1-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libzix-0-0",
+    "Version": "0.6.2-1",
+    "Architecture": "arm64",
+    "Source": "zix",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libzmq5",
+    "Version": "4.3.5-1+b3",
+    "Architecture": "arm64",
+    "Source": "zeromq3 (4.3.5-1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libzstd1",
+    "Version": "1.5.7+dfsg-1",
+    "Architecture": "arm64",
+    "Source": "libzstd",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libzvbi-common",
+    "Version": "0.2.44-1",
+    "Architecture": "all",
+    "Source": "zvbi",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libzvbi0t64",
+    "Version": "0.2.44-1",
+    "Architecture": "arm64",
+    "Source": "zvbi",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "libzxing3",
+    "Version": "2.3.0-4",
+    "Architecture": "arm64",
+    "Source": "zxing-cpp",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "login",
+    "Version": "1:4.16.0-2+really2.41.5-0+deb13u1",
+    "Architecture": "arm64",
+    "Source": "util-linux (2.41.5-0+deb13u1)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "login.defs",
+    "Version": "1:4.17.4-2",
+    "Architecture": "all",
+    "Source": "shadow",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "mawk",
+    "Version": "1.3.4.20250131-1",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "mesa-libgallium",
+    "Version": "25.0.7-2+deb13u1",
+    "Architecture": "arm64",
+    "Source": "mesa",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "mount",
+    "Version": "2.41.5-0+deb13u1",
+    "Architecture": "arm64",
+    "Source": "util-linux",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "ncurses-base",
+    "Version": "6.5+20250216-2",
+    "Architecture": "all",
+    "Source": "ncurses",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "ncurses-bin",
+    "Version": "6.5+20250216-2",
+    "Architecture": "arm64",
+    "Source": "ncurses",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "node-acorn",
+    "Version": "8.8.1+ds+~cs25.17.7-2",
+    "Architecture": "all",
+    "Source": "acorn",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "node-balanced-match",
+    "Version": "2.0.0-1",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "node-brace-expansion",
+    "Version": "2.0.1+~1.1.0-2",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "node-cjs-module-lexer",
+    "Version": "1.2.3+dfsg-1",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "node-corepack",
+    "Version": "0.24.0-5",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "node-minimatch",
+    "Version": "9.0.3-6",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "node-undici",
+    "Version": "7.3.0+dfsg1+~cs24.12.11-1",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "node-xtend",
+    "Version": "4.0.2-3",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "nodejs",
+    "Version": "20.19.2+dfsg-1+deb13u3",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "ocl-icd-libopencl1",
+    "Version": "2.3.3-1",
+    "Architecture": "arm64",
+    "Source": "ocl-icd",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "openssl",
+    "Version": "3.5.7-1~deb13u3",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "openssl-provider-legacy",
+    "Version": "3.5.7-1~deb13u3",
+    "Architecture": "arm64",
+    "Source": "openssl",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "passwd",
+    "Version": "1:4.17.4-2",
+    "Architecture": "arm64",
+    "Source": "shadow",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "perl-base",
+    "Version": "5.40.1-6+deb13u1",
+    "Architecture": "arm64",
+    "Source": "perl",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "procps",
+    "Version": "2:4.0.4-9",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "readline-common",
+    "Version": "8.2-6",
+    "Architecture": "all",
+    "Source": "readline",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "sed",
+    "Version": "4.9-2+deb13u1",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "shared-mime-info",
+    "Version": "2.4-5+b2",
+    "Architecture": "arm64",
+    "Source": "shared-mime-info (2.4-5)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "sqv",
+    "Version": "1.3.0-3+b2",
+    "Architecture": "arm64",
+    "Source": "rust-sequoia-sqv (1.3.0-3)",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "startpar",
+    "Version": "0.66-1",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "sudo",
+    "Version": "1.9.16p2-3+deb13u2",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "sysv-rc",
+    "Version": "3.14-4",
+    "Architecture": "all",
+    "Source": "sysvinit",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "sysvinit-utils",
+    "Version": "3.14-4",
+    "Architecture": "arm64",
+    "Source": "sysvinit",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "tar",
+    "Version": "1.35+dfsg-3.1",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "timgm6mb-soundfont",
+    "Version": "1.3-5",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "tmux",
+    "Version": "3.5a-3",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "tzdata",
+    "Version": "2026f-0+deb13u1",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "unzip",
+    "Version": "6.0-29+deb13u1",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "util-linux",
+    "Version": "2.41.5-0+deb13u1",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "vim-common",
+    "Version": "2:9.1.1230-2+deb13u2",
+    "Architecture": "all",
+    "Source": "vim",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "vim-tiny",
+    "Version": "2:9.1.1230-2+deb13u2",
+    "Architecture": "arm64",
+    "Source": "vim",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "wget",
+    "Version": "1.25.0-2",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "x11-common",
+    "Version": "1:7.7+24+deb13u1",
+    "Architecture": "all",
+    "Source": "xorg",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "x11-xkb-utils",
+    "Version": "7.7+9",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "xfonts-encodings",
+    "Version": "1:1.0.4-2.2",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "xfonts-scalable",
+    "Version": "1:1.0.3-1.3",
+    "Architecture": "all",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "xfonts-utils",
+    "Version": "1:7.7+7",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "xkb-data",
+    "Version": "2.42-1",
+    "Architecture": "all",
+    "Source": "xkeyboard-config",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "xserver-common",
+    "Version": "2:21.1.16-1.3+deb13u4",
+    "Architecture": "all",
+    "Source": "xorg-server",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "xvfb",
+    "Version": "2:21.1.16-1.3+deb13u4",
+    "Architecture": "arm64",
+    "Source": "xorg-server",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "xz-utils",
+    "Version": "5.8.1-1+deb13u2",
+    "Architecture": "arm64",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "zlib1g",
+    "Version": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+    "Architecture": "arm64",
+    "Source": "zlib",
+    "Status": "install ok installed"
+  },
+  {
+    "Package": "zstd",
+    "Version": "1.5.7+dfsg-1",
+    "Architecture": "arm64",
+    "Source": "libzstd",
+    "Status": "install ok installed"
+  }
+]

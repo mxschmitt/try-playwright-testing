@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/gzuidhof/coi-serviceworker",
+  "commit": "7b1d2a092d0d2dd2b7270b6f12f13605de26f214",
+  "files": {
+    "coi-serviceworker.js": "coi-serviceworker.js",
+    "coi-serviceworker.LICENSE": "LICENSE"
+  }
+}

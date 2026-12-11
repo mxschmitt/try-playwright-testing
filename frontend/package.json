@@ -1,0 +1,27 @@
+{
+  "name": "try-playwright-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@rsuite/icons": "^1.4.1",
+    "@sentry/browser": "^11.10.0",
+    "monaco-editor": "0.57.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rsuite": "6.2.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.2.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.5"
+  }
+}

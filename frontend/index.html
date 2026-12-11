@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="%BASE_URL%favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="An interactive playground for Playwright with various examples available."/>
+    <title>Try Playwright</title>
+    <script>
+      (function () {
+        var override = window.__TRY_PLAYWRIGHT_TURNSTILE__;
+        var host = window.location.hostname;
+        var skip = override !== 'cloudflare' && (override === 'noop' || host === 'localhost' || host === '127.0.0.1');
+        if (skip) {
+          return;
+        }
+        var script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        document.head.appendChild(script);
+      })();
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-34156117-11"></script>
+    <script>
+      if (!window.location.search.includes("no-analytics")) {
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', 'UA-34156117-11');
+      }
+      </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

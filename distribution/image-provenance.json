@@ -1,0 +1,48 @@
+{
+  "image": {
+    "filename": "chromium.erofs",
+    "bytes": 213225472,
+    "sha256": "cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651"
+  },
+  "normalized_tar": {
+    "bytes": 564203520,
+    "sha256": "9b25afedfdf7f873cd61a3032135bc85e1117cfe566a252dfac5c5b64f23d890"
+  },
+  "architecture": "arm64",
+  "distribution": "Debian 13",
+  "playwright_core": {
+    "version": "1.64.1",
+    "url": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.64.1.tgz",
+    "integrity": "sha512-BC4s8y6SEVA6Q1rSxZTto8hI1KUI3xXlHGZgvGqP4IqPdI/a6FX9H29IDNz7vKo9l21b6LfYosScPL6M3xxyDQ==",
+    "filename": "playwright-core-1.64.1.tgz",
+    "git_commit": "cfe490d941f992655948eee8fd4fd94e1c4234bf"
+  },
+  "chromium": {
+    "filename": "chromium-headless-shell.zip",
+    "url": "https://cdn.playwright.dev/builds/cft/156.0.8078.4/linux-arm64/chrome-headless-shell-linux-arm64.zip",
+    "sha256": "81ab9d4d3c301dc5fdfb6c541b9e6632b16fc819a6a854460f40a76fe2b2c476",
+    "bytes": 125711061,
+    "cache_directory": "chromium_headless_shell-1248",
+    "revision": "1248",
+    "version": "156.0.8078.4"
+  },
+  "nodejs_debian_package": "20.19.2+dfsg-1+deb13u3",
+  "erofs": {
+    "version": "1.8.6",
+    "compression": "zstd,9",
+    "cluster_bytes": 131072,
+    "label": "kwroot",
+    "timestamp": 0,
+    "uuid": "00000000-0000-0000-0000-000000000000",
+    "mkfs_sha256": "95d7fe9f35ffb7184cb5878ab3389c37c7d0c5288b94deef06d3b16ff1e6cddd"
+  },
+  "inventory_scope": "packages.json is installed-package metadata from prepared Debian root; some package payloads were pruned from the final image.",
+  "privacy_scan": {
+    "regular_bytes_scanned": 559679375,
+    "exact_ero_fs_tar_comparison": "all5899 members, zero mismatches",
+    "all_shadow_accounts_locked": true,
+    "credentials_or_private_data_found": false,
+    "limitation": "Pattern scan is not a guarantee that every possible secret encoding is absent."
+  },
+  "source_materials": "Retain matching public upstream source and build/pruning/repair recipes; notices bundle and package metadata are provenance, not a complete corresponding-source archive."
+}
