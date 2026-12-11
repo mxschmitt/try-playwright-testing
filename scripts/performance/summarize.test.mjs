@@ -139,3 +139,85 @@ test('an incomplete download and retry remain separate, with unknown compressed 
   assert.equal(result.boot.downloads[1].totalBytesReported, 0);
   assert.equal(csvRows([result])[0].kernel_download_ms, null);
 });
+
+test('timing eligibility requires final success, no errors and all cleanup witnesses', () => {
+  const clean = {kind: 'browser-local-performance-row', finishedAt: '2026-12-11T00:00:01Z',
+    success: true, browserClosed: true, outerPidAbsent: true, serverClosed: true, arm: {id: 'fixed'}};
+  const eligible = summarizeResult(clean);
+  assert.equal(eligible.kind, clean.kind);
+  assert.equal(eligible.timingEligible, true);
+  assert.deepEqual(eligible.timingExclusionReasons, []);
+  for (const patch of [
+    {finishedAt: undefined}, {finishedAt: 'invalid'}, {success: false}, {success: null},
+    {error: 'failed'}, {error: ''}, {cleanupError: 'stop failed'},
+    {browserClosed: false}, {outerPidAbsent: undefined}, {serverClosed: null},
+    {arm: {id: 'fixed', generateCache: true}},
+  ]) {
+    const summary = summarizeResult({...clean, ...patch});
+    assert.equal(summary.timingEligible, false, JSON.stringify(patch));
+    assert.ok(summary.timingExclusionReasons.length > 0);
+  }
+  assert.equal(summarizeResult({...clean, error: null, cleanupError: null}).timingEligible, true);
+});
+
+test('successful cache preparation remains retained and excluded; payloads never enter summaries', () => {
+  const result = summarizeResult({kind: 'guest-cache-preparation-not-timing',
+    arm: {id: 'generation', generateCache: true}, success: true, finishedAt: '2026-12-11T00:00:01Z',
+    browserClosed: true, outerPidAbsent: true, serverClosed: true, runs: [{index: 0, success: true,
+      cacheGeneration: {
+        metadata: {identity: {node: '20.19.2', cachedDataVersionTag: 123, base64: 'SECRET-NESTED'}},
+        receipt: {kind: 'generation', generatorSha256: 'generator', payloadBase64: 'SECRET-RECEIPT'},
+        files: [{name: 'core.bin', bytes: 42, sha256: 'file-pin', base64: 'SECRET-FILE', payload: 'SECRET-PAYLOAD'}],
+        totalBytes: 42, base64: 'SECRET-TOP', unexpected: 'SECRET-EXTRA',
+      },
+    }]});
+  assert.equal(result.kind, 'guest-cache-preparation-not-timing');
+  assert.equal(result.outcome, 'passed');
+  assert.equal(result.timingEligible, false);
+  assert.match(result.timingExclusionReasons.join(' '), /preparation/);
+  assert.equal(result.runs.length, 1);
+  assert.equal(result.runs[0].cacheGeneration.metadata.identity.cachedDataVersionTag, 123);
+  assert.deepEqual(result.runs[0].cacheGeneration.files, [{name: 'core.bin', bytes: 42, sha256: 'file-pin'}]);
+  assert.equal(result.runs[0].cacheGeneration.receipt.generatorSha256, 'generator');
+  assert.equal(result.runs[0].cacheGeneration.totalBytes, 42);
+  assert.doesNotMatch(JSON.stringify(result), /SECRET-/);
+  const csv = csvRows([result]);
+  assert.equal(csv.length, 1);
+  assert.equal(csv[0].timing_eligible, false);
+  assert.equal(csv[0].run_cache_generation_bytes, 42);
+  assert.equal(summarizeResult({kind: 'guest-cache-preparation-not-timing', success: true,
+    finishedAt: '2026-12-11T00:00:01Z', browserClosed: true, outerPidAbsent: true, serverClosed: true}).timingEligible, false);
+});
+
+test('cache acceptance, exact identity and unsummed phase statistics survive', () => {
+  const qualification = {kind: 'qualified-stock-cache-acceptance-v1', accepted: true, stats: {
+    identity: {node: '20.19.2', v8: 'v8-pin', arch: 'arm64', wrapperSha256: 'wrapper'},
+    available: true, loads: [
+      {file: 'core.js', status: 'accepted', readAndGuardMs: 3, compileMs: 4, evaluateMs: 50},
+      {file: 'utils.js', status: 'accepted', readAndGuardMs: 2, compileMs: 3, evaluateMs: 20},
+    ],
+  }};
+  const result = summarizeResult({runs: [{index: 0, cache: qualification}]});
+  assert.deepEqual(result.runs[0].cache, qualification);
+  assert.equal(result.runs[0].cache.stats.loads[0].evaluateMs, 50);
+  assert.equal(result.runs[0].cache.stats.loads[1].evaluateMs, 20);
+  assert.equal(csvRows([result])[0].run_cache_accepted, true);
+  assert.deepEqual(JSON.parse(csvRows([result])[0].run_cache_identity_json), qualification.stats.identity);
+  assert.deepEqual(JSON.parse(csvRows([result])[0].run_cache_phase_stats_json), qualification.stats.loads);
+  assert.equal(summarizeResult({runs: [{cache: {accepted: false}}]}).runs[0].cache.accepted, false);
+});
+
+test('idle endpoint deltas retain reported observations and signed RSS changes', () => {
+  const idle = {start: {atMs: 10, sampledCpuSeconds: 7, rssBytes: 200, processes: 5},
+    end: {atMs: 510, sampledCpuSeconds: 7.25, rssBytes: 150, processes: 4},
+    elapsedMs: 999, sampledCpuSeconds: 0.2};
+  const result = summarizeResult({runs: [{idle}]});
+  assert.deepEqual(result.runs[0].idle.start, idle.start);
+  assert.deepEqual(result.runs[0].idle.end, idle.end);
+  assert.equal(result.runs[0].idle.elapsedMs, 999);
+  assert.equal(result.runs[0].idle.sampledCpuSeconds, 0.2);
+  assert.deepEqual(result.runs[0].idle.observedDeltas,
+    {elapsedMs: 500, sampledCpuSeconds: 0.25, sumRssBytes: -50, processes: -1});
+  const partial = summarizeResult({runs: [{idle: {start: idle.start}}]}).runs[0].idle;
+  assert.deepEqual(partial.observedDeltas, {elapsedMs: null, sampledCpuSeconds: null, sumRssBytes: null, processes: null});
+});

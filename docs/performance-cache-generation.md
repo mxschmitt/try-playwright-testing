@@ -31,23 +31,38 @@ implemented ISA features are advertised through `AT_HWCAP`.
 The expanded virtual CPU is a concrete explanation for why a newer SDK
 can invalidate caches even though its root image and Node binary are unchanged.
 
-This remains a source-supported attribution rather than a measured comparison
-of both guests' exact capability masks. The new generator captures current
-`AT_HWCAP`/`AT_HWCAP2` and `/proc/cpuinfo` features to test it. No host flag,
-CPU-feature setting or stored cache tag is modified.
+Fresh generation has now completed in **both** pinned guests using the same
+image, default task, generator, helper hashes and explicit Node invocation:
+
+| Guest SDK | V8 cache tag | `AT_HWCAP` | `AT_HWCAP2` | Additional `/proc/cpuinfo` features |
+| --- | ---: | --- | --- | --- |
+| `0.2.0-261127-3b71fa5` | 288914376 | `0x2209fb` | `0x0` | — |
+| `0.3.0-261211-8c60aa6` | 2960025426 | `0x3229fb` | `0x0` | `jscvt asimddp` |
+
+Both reported 4 KiB pages, Node 20.19.2, V8 `11.3.244.8-node.38`,
+ARM64/Linux, the same CommonJS wrapper hash,
+`--require /work/cache/generate-preload.cjs` and
+`NODE_OPTIONS=--unhandled-rejections=strict`.
+The observed HWCAP difference is `0x102000`, the JSCVT and ASIMDDP bits.
+This directly measured comparison agrees with the V8 source mechanism and
+Unkernel's expanded feature mask. It is stronger than matching version
+strings, but it is not an isolated one-feature toggle experiment or a
+measurement of V8's internal flag-list hash. No host flag, CPU-feature setting
+or stored cache tag was modified. This is a compatibility constraint, not an
+established upstream defect.
 
 The official source bytes, retrieval URLs and SHA-256 values are retained in
 `.local/performance/runtime/tag-source-v1/`. Those include the exact Node
 20.19.2 sources and both pinned Unkernel revisions.
 
-## Prepared generation experiment
+## Completed generation experiment
 
 The new generation overlay imports the original selected SDK. It mounts only
 three small, read-only trusted helpers at `/work/cache`, and adds
 `--require /work/cache/generate-preload.cjs` to the ordinary fresh Node
 invocation. The editor's default task and Chromium lifecycle remain intact.
-Configure exactly **one Run**, mark it `generateCache`, and exclude the
-whole row from timing comparisons.
+Each generation row used exactly **one Run**, marked `generateCache`, and
+is excluded from timing comparisons.
 
 The guest preloader checks the runtime, wrapper and exact two stock source
 hashes. It compiles/evaluates each CommonJS bundle once using the retained
@@ -59,12 +74,28 @@ the old cache metadata.
 Generated metadata and binaries are written into the fresh `/work` filesystem.
 Before child/parent unmount, the adapter captures four bounded files into
 `window.__cacheGeneration`, with exact byte counts, hashes and base64 content.
-The controller must export them into a new run's `generated-cache/` directory
-after the task/PNG passes and before closing the outer browser.
+The controller exported them into a new run's `generated-cache/` directory
+after the task/PNG passed and before closing the outer browser.
 
 These caches are warmed by the default task, unlike a require-only generator.
 Any subsequent gain must be described as the effect of this newly generated
 cache, not attributed solely to repairing the tag mismatch.
+
+The retained preparation rows are:
+
+- `.local/performance/runs/prepare-cache-generation-1/`: current SDK, Run
+  21,703 ms, generated cache payload 3,595,536 bytes; four exported files total
+  3,598,360 bytes including metadata and the generation receipt.
+- `.local/performance/runs/prepare-cache-generation-stock-1/`: old SDK, Run
+  21,917 ms, generated cache payload 3,595,672 bytes; four exported files total
+  3,598,480 bytes.
+
+Both rows completed the unchanged offline task, produced the expected
+1,280×720 PNG and record successful outer-browser/server closure. A later
+read-only audit rehashed the physical exported files against each result's
+export manifest. These preparation durations are not performance results.
+The old-SDK generation establishes the direct capability/tag comparison;
+its newly generated cache was not used in a consumer timing comparison.
 
 ## Packaging and qualification
 
@@ -90,10 +121,27 @@ The adapter and receipt reader now accept an explicitly supplied validated
 descriptor. Their omitted-argument default still expects **288914376**.
 Each descriptor must contain one fixed tag, exact stock source hashes and the
 unchanged loader helper hashes. There is no wildcard-tag or forced-acceptance
-option. A fresh consumer smoke must separately report both caches accepted,
-the unchanged effect/PNG and successful cleanup before any timing campaign.
+option. A separate fresh consumer smoke then reported both caches accepted
+on each of two Runs, the unchanged effect/PNG and successful cleanup.
 
-At this preparation checkpoint these new scripts and controls have not been
-run. Syntax checks, fabricated controls, guest generation, export verification
-and fresh-process consumption remain pending. No new speedup or upstream
-defect is established.
+The staged current overlay is
+`.local/performance/cache-overlay-current-v1/`. Its six mounted assets total
+3,602,166 bytes and its descriptor SHA-256 is:
+
+```text
+9904931fffc1f34ef6c78aed16733977961faa84e273de9c85efae71ed8c9210
+```
+
+`smoke-current-cache-1` completed in 15,310 and 13,119 ms. This selection
+smoke is excluded from confirmation aggregates. The subsequent frozen-source
+three-control/three-cache confirmation completed successfully; its results,
+phase timings, CPU/RSS limits and independent physical-artifact audit are in
+[performance-cache-results.md](performance-cache-results.md).
+
+The original `smoke-stock-cache-1` remains a **failed cache qualification**:
+its task exited zero in 20,303 ms, but the preloader disabled itself at the
+runtime-identity guard and the controller rejected the cache arm. Its output
+contains one `status:"disabled"` record, not an actual cached compilation or
+a V8 `cachedDataRejected` result. Qualification stopped before extracting the
+task PNG, so that failed row has only a UI failure screenshot. Do not fold it
+into cache-success or confirmation statistics.

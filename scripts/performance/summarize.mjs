@@ -7,6 +7,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 const finite = value => typeof value === 'number' && Number.isFinite(value) ? value : null;
 const flag = value => typeof value === 'boolean' ? value : null;
 const difference = (end, start) => finite(end) !== null && finite(start) !== null && end >= start ? end - start : null;
+const change = (end, start) => finite(end) !== null && finite(start) !== null ? end - start : null;
 const maximum = values => {
   const present = values.map(finite).filter(value => value !== null);
   return present.length ? Math.max(...present) : null;
@@ -158,7 +159,44 @@ function resources(samples) {
     maximumSampleGapMs: maximum(gaps),
     peakSumRssBytes: maximum(rows.map(row => row.rssBytes)),
     sampledCpuSeconds: maximum(rows.map(row => row.sampledCpuSeconds)),
-    accounting: 'Owned Chrome process-tree sampled CPU lower bound; cumulative CPU is a maximum, not a sum. Sum RSS double-counts shared pages; short-lived processes can be missed. This is not USS or a leak test.',
+    accounting: 'Incomplete sampled Chrome tree: main-thread-child traversal can miss children forked by other threads and short-lived processes. CPU is a lower bound; cumulative CPU is a maximum, not a sum. Sum RSS double-counts shared pages. This is not USS or a leak test.',
+  };
+}
+
+// Cache reports are metadata. Keep identities and phase stats, never export
+// cached-data payloads that might be present in a preparation receipt.
+function cacheMetadata(value) {
+  if (value === null || typeof value !== 'object') return value;
+  if (Array.isArray(value)) return value.map(cacheMetadata);
+  return Object.fromEntries(Object.entries(value)
+    .filter(([key]) => !/base64/i.test(key) && !/^payload$/i.test(key))
+    .map(([key, entry]) => [key, cacheMetadata(entry)]));
+}
+
+function cacheGenerationSummary(value) {
+  if (!value || typeof value !== 'object') return null;
+  const pinFields = ['name', 'path', 'bytes', 'sha256', 'dataBytes', 'dataSha256', 'sourceSha256'];
+  return {
+    metadata: value.metadata === undefined ? null : cacheMetadata(value.metadata),
+    receipt: value.receipt === undefined ? null : cacheMetadata(value.receipt),
+    files: Array.isArray(value.files) ? value.files.map(file => Object.fromEntries(
+      pinFields.filter(key => Object.hasOwn(file, key)).map(key => [key, cacheMetadata(file[key])]),
+    )) : null,
+    totalBytes: finite(value.totalBytes),
+  };
+}
+
+function idleSummary(value) {
+  if (!value || typeof value !== 'object') return null;
+  return {
+    ...cacheMetadata(value),
+    observedDeltas: {
+      elapsedMs: difference(value.end?.atMs, value.start?.atMs),
+      sampledCpuSeconds: difference(value.end?.sampledCpuSeconds, value.start?.sampledCpuSeconds),
+      sumRssBytes: change(value.end?.rssBytes, value.start?.rssBytes),
+      processes: change(value.end?.processes, value.start?.processes),
+    },
+    accounting: 'Deltas use the recorded idle endpoints; reported deltas are retained separately. CPU sampling can miss processes, and sum-RSS changes include shared pages/GC. This is not a leak test.',
   };
 }
 
@@ -192,7 +230,10 @@ function runSummary(row) {
     })),
     png: row.png ? {width: finite(row.png.width), height: finite(row.png.height),
       bytes: finite(row.png.bytes), sha256: row.png.sha256 ?? null} : null,
-    accounting: 'Click/status/decoded-PNG/collection are controller observations. Console.time and Node uptime are guest-reported. Page stage intervals include output delivery. Do not sum across these clocks or add nested program intervals to totals.',
+    cache: row.cache === undefined ? null : cacheMetadata(row.cache),
+    cacheGeneration: cacheGenerationSummary(row.cacheGeneration),
+    idle: idleSummary(row.idle),
+    accounting: 'Click/status/decoded-PNG/collection are controller observations. Console.time, Node uptime and cache phase statistics are guest-reported. Page stage intervals include output delivery. Do not sum across clocks or add nested program/cache intervals to totals.',
   };
 }
 
@@ -203,11 +244,20 @@ export function summarizeResult(result, {inputPath = null, inputSha256 = null, h
     serverClosed: flag(result.serverClosed), error: result.cleanupError ?? null};
   const checks = [cleanup.browserClosed, cleanup.outerPidAbsent, cleanup.serverClosed];
   cleanup.allRecordedChecksPassed = checks.every(value => value === true) ? true : checks.some(value => value === false) ? false : null;
+  const timingExclusionReasons = [];
+  if (!finalized) timingExclusionReasons.push('not finalized');
+  if (success !== true) timingExclusionReasons.push('success is not true');
+  if (result.error !== undefined && result.error !== null) timingExclusionReasons.push('error recorded');
+  if (result.cleanupError !== undefined && result.cleanupError !== null) timingExclusionReasons.push('cleanup error recorded');
+  if (cleanup.allRecordedChecksPassed !== true) timingExclusionReasons.push('cleanup checks are not all true');
+  if (result.arm?.generateCache || result.kind === 'guest-cache-preparation-not-timing')
+    timingExclusionReasons.push('cache generation is preparation, not timing');
   const first = result.runs?.[0];
   const metadata = result.server ?? result.http?.metadata;
   return {
-    inputPath, inputSha256,
+    inputPath, inputSha256, kind: result.kind ?? null,
     finalized, outcome: !finalized ? 'incomplete' : success === true ? 'passed' : success === false ? 'failed' : 'unknown',
+    timingEligible: timingExclusionReasons.length === 0, timingExclusionReasons,
     success, error: result.error ?? null, startedAt: result.startedAt ?? null, finishedAt: result.finishedAt ?? null,
     arm: result.arm ?? null,
     source: {
@@ -247,7 +297,8 @@ const guestColumns = [
 export function csvRows(attempts) {
   return attempts.flatMap(attempt => (attempt.runs.length ? attempt.runs : [null]).map(run => ({
     input_path: attempt.inputPath, arm: attempt.arm?.id, sdk: attempt.arm?.sdk, image: attempt.arm?.image,
-    outcome: attempt.outcome, finalized: attempt.finalized, error: attempt.error,
+    kind: attempt.kind, outcome: attempt.outcome, finalized: attempt.finalized, error: attempt.error,
+    timing_eligible: attempt.timingEligible, timing_exclusion_reasons: attempt.timingExclusionReasons.join('; '),
     nav_linux_ready_ms: attempt.outer.navigationToLinuxReadyMs,
     nav_editor_ready_ms: attempt.outer.navigationToEditorReadyMs,
     nav_interactive_ms: attempt.outer.navigationToInteractiveMs,
@@ -265,6 +316,13 @@ export function csvRows(attempts) {
     run_click_to_decoded_png_ms: run?.clickToDecodedPngObservedMs,
     run_page_reported_ms: run?.pageReportedRunMs,
     ...Object.fromEntries(guestColumns.map(([key, label]) => [key, run?.guestTimings?.find(timing => timing.label === label)?.durationMs])),
+    run_cache_accepted: flag(run?.cache?.accepted),
+    run_cache_identity_json: run?.cache?.stats?.identity ? JSON.stringify(run.cache.stats.identity) : null,
+    run_cache_phase_stats_json: run?.cache?.stats?.loads ? JSON.stringify(run.cache.stats.loads) : null,
+    run_cache_generation_bytes: run?.cacheGeneration?.totalBytes,
+    run_idle_elapsed_ms: run?.idle?.observedDeltas.elapsedMs,
+    run_idle_sampled_cpu_seconds: run?.idle?.observedDeltas.sampledCpuSeconds,
+    run_idle_sum_rss_delta_bytes: run?.idle?.observedDeltas.sumRssBytes,
     attempt_image_body_bytes: attempt.http?.byClass.image?.bodyBytes,
     attempt_static_body_bytes: attempt.http?.byClass.static?.bodyBytes,
     attempt_other_body_bytes: attempt.http?.byClass.other?.bodyBytes,
@@ -309,6 +367,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     generatedAt: new Date().toISOString(), summarizerSha256: helperSha256, attempts,
     csvAccounting: 'One row per Run; a pre-Run failure/incomplete attempt gets one row. attempt_* fields repeat across its Runs and must not be summed.',
     timingAccounting: 'Outer/controller observations, page SDK windows and guest timers stay separate. No nested-window sum or causal component attribution.',
+    timingEligibilityAccounting: 'Only finalized success without error/cleanupError and with all recorded cleanup checks true is eligible. Cache-generation preparations remain retained and excluded.',
   };
   fs.writeFileSync(values.json, JSON.stringify(report, null, 2) + '\n', {flag: 'wx'});
   fs.writeFileSync(values.csv, formatCsv(csvRows(attempts)), {flag: 'wx'});

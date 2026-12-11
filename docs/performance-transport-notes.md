@@ -213,6 +213,13 @@ not a sum of successive snapshots. Intermediate HTTP snapshots remain partial.
 
 CSV has one row per Run, or one row for a failure before any Run. Its
 `attempt_*` fields repeat and must not be summed across those rows.
-Seven pure accounting controls pass. SDK version/source fields remain null
+Eleven pure accounting controls pass. SDK version/source fields remain null
 when the controller did not capture them; staging receipts supply separate
 package evidence rather than silently filling missing as-run provenance.
+The source `kind` is retained. `timingEligible` requires finalized success,
+no recorded error/cleanup error and all recorded cleanup checks true;
+cache-generation preparations are retained and excluded. Per-Run cache
+acceptance, identity and individual phase statistics remain intact, while
+generation summaries contain metadata, receipts and file pins without cached
+data payloads. Idle endpoint observations and their CPU/RSS deltas are kept
+separately from reported deltas and do not establish a leak.
