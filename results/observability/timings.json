@@ -1,0 +1,501 @@
+{
+  "version": 2,
+  "exportedAt": "2026-12-11T19:16:25.159Z",
+  "mode": "success",
+  "label": "Run finished",
+  "startedAt": 1797016525130,
+  "phaseAt": 1797016584988,
+  "runs": 2,
+  "kernel": {
+    "loaded": 11328192,
+    "stage": "start"
+  },
+  "image": {
+    "received": 142344192,
+    "covered": 142344192,
+    "requests": 287,
+    "active": 0,
+    "errors": 0,
+    "available": true,
+    "total": 213225472
+  },
+  "rows": [
+    {
+      "id": 1,
+      "phase": "session-config-loading",
+      "label": "Loading execution settings",
+      "elapsedMs": 1,
+      "at": 1797016525130,
+      "scope": "boot"
+    },
+    {
+      "id": 2,
+      "phase": "session-boot-start",
+      "label": "Preparing the browser runtime",
+      "elapsedMs": 22,
+      "at": 1797016525152,
+      "scope": "boot"
+    },
+    {
+      "id": 3,
+      "phase": "session-sdk-loading",
+      "label": "Loading browser runtime SDK",
+      "elapsedMs": 22,
+      "at": 1797016525152,
+      "scope": "boot"
+    },
+    {
+      "id": 4,
+      "phase": "session-sdk-loaded",
+      "label": "Checking browser capabilities",
+      "elapsedMs": 96,
+      "at": 1797016525225,
+      "scope": "boot"
+    },
+    {
+      "id": 5,
+      "phase": "image-observer",
+      "label": "Image stream observer connected",
+      "elapsedMs": 100,
+      "at": 1797016525229,
+      "scope": "boot"
+    },
+    {
+      "id": 6,
+      "phase": "kernel:compile",
+      "label": "Compiling the Linux kernel",
+      "elapsedMs": 106,
+      "at": 1797016525235,
+      "scope": "boot",
+      "data": {}
+    },
+    {
+      "id": 7,
+      "phase": "kernel:download",
+      "label": "Downloading the Linux runtime",
+      "elapsedMs": 127,
+      "at": 1797016525256,
+      "scope": "boot",
+      "data": {
+        "what": "kernel",
+        "total": 0
+      }
+    },
+    {
+      "id": 8,
+      "phase": "kernel:worker",
+      "label": "Starting the Linux worker",
+      "elapsedMs": 128,
+      "at": 1797016525257,
+      "scope": "boot",
+      "data": {}
+    },
+    {
+      "id": 9,
+      "phase": "kernel:download",
+      "label": "Downloading the Linux runtime",
+      "elapsedMs": 128,
+      "at": 1797016525257,
+      "scope": "boot",
+      "data": {
+        "what": "kernel",
+        "total": 0
+      }
+    },
+    {
+      "id": 10,
+      "phase": "kernel:compiled",
+      "label": "Linux kernel compiled",
+      "elapsedMs": 393,
+      "at": 1797016525522,
+      "scope": "boot",
+      "data": {}
+    },
+    {
+      "id": 11,
+      "phase": "kernel:memory",
+      "label": "Preparing guest memory",
+      "elapsedMs": 1971,
+      "at": 1797016527100,
+      "scope": "boot",
+      "data": {}
+    },
+    {
+      "id": 12,
+      "phase": "kernel:instantiate",
+      "label": "Creating the Linux instance",
+      "elapsedMs": 1971,
+      "at": 1797016527101,
+      "scope": "boot",
+      "data": {}
+    },
+    {
+      "id": 13,
+      "phase": "kernel:start",
+      "label": "Booting Linux",
+      "elapsedMs": 1991,
+      "at": 1797016527121,
+      "scope": "boot",
+      "data": {}
+    },
+    {
+      "id": 14,
+      "phase": "session_kernel_created",
+      "label": "Waiting for Linux command readiness",
+      "elapsedMs": 2029,
+      "at": 1797016527158,
+      "scope": "boot"
+    },
+    {
+      "id": 15,
+      "phase": "session-ready",
+      "label": "Linux is ready",
+      "elapsedMs": 2594,
+      "at": 1797016527723,
+      "scope": "boot"
+    },
+    {
+      "id": 16,
+      "phase": "warm_run_start",
+      "label": "Preparing this Run",
+      "elapsedMs": 0,
+      "at": 1797016540203,
+      "scope": "run",
+      "runId": "41c40110-5773-4900-9676-e0abc2cc3bb7"
+    },
+    {
+      "id": 17,
+      "phase": "work_mount_start",
+      "label": "Preparing a fresh working folder",
+      "elapsedMs": 1,
+      "at": 1797016540204,
+      "scope": "run",
+      "runId": "41c40110-5773-4900-9676-e0abc2cc3bb7"
+    },
+    {
+      "id": 18,
+      "phase": "spawn_request",
+      "label": "Starting Node",
+      "elapsedMs": 16,
+      "at": 1797016540219,
+      "scope": "run",
+      "runId": "41c40110-5773-4900-9676-e0abc2cc3bb7"
+    },
+    {
+      "id": 19,
+      "phase": "spawn_ready",
+      "label": "Running your program",
+      "elapsedMs": 35,
+      "at": 1797016540238,
+      "scope": "run",
+      "runId": "41c40110-5773-4900-9676-e0abc2cc3bb7"
+    },
+    {
+      "id": 20,
+      "phase": "program-stage",
+      "label": "Loading Playwright",
+      "elapsedMs": 3743,
+      "at": 1797016543946,
+      "scope": "run",
+      "runId": "41c40110-5773-4900-9676-e0abc2cc3bb7",
+      "data": {
+        "source": "guest program"
+      }
+    },
+    {
+      "id": 21,
+      "phase": "program-stage",
+      "label": "Launching Chromium",
+      "elapsedMs": 16403,
+      "at": 1797016556606,
+      "scope": "run",
+      "runId": "41c40110-5773-4900-9676-e0abc2cc3bb7",
+      "data": {
+        "source": "guest program"
+      }
+    },
+    {
+      "id": 22,
+      "phase": "program-stage",
+      "label": "Creating the browser page",
+      "elapsedMs": 20345,
+      "at": 1797016560549,
+      "scope": "run",
+      "runId": "41c40110-5773-4900-9676-e0abc2cc3bb7",
+      "data": {
+        "source": "guest program"
+      }
+    },
+    {
+      "id": 23,
+      "phase": "program-stage",
+      "label": "Running page actions",
+      "elapsedMs": 21817,
+      "at": 1797016562020,
+      "scope": "run",
+      "runId": "41c40110-5773-4900-9676-e0abc2cc3bb7",
+      "data": {
+        "source": "guest program"
+      }
+    },
+    {
+      "id": 24,
+      "phase": "program-stage",
+      "label": "Taking a screenshot",
+      "elapsedMs": 23650,
+      "at": 1797016563853,
+      "scope": "run",
+      "runId": "41c40110-5773-4900-9676-e0abc2cc3bb7",
+      "data": {
+        "source": "guest program"
+      }
+    },
+    {
+      "id": 25,
+      "phase": "program-stage",
+      "label": "Closing Chromium",
+      "elapsedMs": 24150,
+      "at": 1797016564353,
+      "scope": "run",
+      "runId": "41c40110-5773-4900-9676-e0abc2cc3bb7",
+      "data": {
+        "source": "guest program"
+      }
+    },
+    {
+      "id": 26,
+      "phase": "fixture_exit",
+      "label": "Collecting screenshots and output",
+      "elapsedMs": 24676,
+      "at": 1797016564879,
+      "scope": "run",
+      "runId": "41c40110-5773-4900-9676-e0abc2cc3bb7"
+    },
+    {
+      "id": 27,
+      "phase": "work_unmount_start",
+      "label": "Releasing the working folder",
+      "elapsedMs": 24677,
+      "at": 1797016564880,
+      "scope": "run",
+      "runId": "41c40110-5773-4900-9676-e0abc2cc3bb7"
+    },
+    {
+      "id": 28,
+      "phase": "work_unmount_end",
+      "label": "Working folder released",
+      "elapsedMs": 24908,
+      "at": 1797016565112,
+      "scope": "run",
+      "runId": "41c40110-5773-4900-9676-e0abc2cc3bb7"
+    },
+    {
+      "id": 29,
+      "phase": "warm_run_end",
+      "label": "Run finished",
+      "elapsedMs": 24909,
+      "at": 1797016565112,
+      "scope": "run",
+      "runId": "41c40110-5773-4900-9676-e0abc2cc3bb7"
+    },
+    {
+      "id": 30,
+      "phase": "warm_run_start",
+      "label": "Preparing this Run",
+      "elapsedMs": 0,
+      "at": 1797016565246,
+      "scope": "run",
+      "runId": "ddcb8047-e541-4cf5-8d69-a72814c78086"
+    },
+    {
+      "id": 31,
+      "phase": "session-reuse",
+      "label": "Reusing the Linux session",
+      "elapsedMs": 0,
+      "at": 1797016565246,
+      "scope": "run",
+      "runId": "ddcb8047-e541-4cf5-8d69-a72814c78086"
+    },
+    {
+      "id": 32,
+      "phase": "work_mount_start",
+      "label": "Preparing a fresh working folder",
+      "elapsedMs": 0,
+      "at": 1797016565246,
+      "scope": "run",
+      "runId": "ddcb8047-e541-4cf5-8d69-a72814c78086"
+    },
+    {
+      "id": 33,
+      "phase": "spawn_request",
+      "label": "Starting Node",
+      "elapsedMs": 16,
+      "at": 1797016565261,
+      "scope": "run",
+      "runId": "ddcb8047-e541-4cf5-8d69-a72814c78086"
+    },
+    {
+      "id": 34,
+      "phase": "spawn_ready",
+      "label": "Running your program",
+      "elapsedMs": 20,
+      "at": 1797016565266,
+      "scope": "run",
+      "runId": "ddcb8047-e541-4cf5-8d69-a72814c78086"
+    },
+    {
+      "id": 35,
+      "phase": "program-stage",
+      "label": "Loading Playwright",
+      "elapsedMs": 2723,
+      "at": 1797016567969,
+      "scope": "run",
+      "runId": "ddcb8047-e541-4cf5-8d69-a72814c78086",
+      "data": {
+        "source": "guest program"
+      }
+    },
+    {
+      "id": 36,
+      "phase": "program-stage",
+      "label": "Launching Chromium",
+      "elapsedMs": 14650,
+      "at": 1797016579896,
+      "scope": "run",
+      "runId": "ddcb8047-e541-4cf5-8d69-a72814c78086",
+      "data": {
+        "source": "guest program"
+      }
+    },
+    {
+      "id": 37,
+      "phase": "program-stage",
+      "label": "Creating the browser page",
+      "elapsedMs": 15769,
+      "at": 1797016581015,
+      "scope": "run",
+      "runId": "ddcb8047-e541-4cf5-8d69-a72814c78086",
+      "data": {
+        "source": "guest program"
+      }
+    },
+    {
+      "id": 38,
+      "phase": "program-stage",
+      "label": "Running page actions",
+      "elapsedMs": 16747,
+      "at": 1797016581992,
+      "scope": "run",
+      "runId": "ddcb8047-e541-4cf5-8d69-a72814c78086",
+      "data": {
+        "source": "guest program"
+      }
+    },
+    {
+      "id": 39,
+      "phase": "program-stage",
+      "label": "Taking a screenshot",
+      "elapsedMs": 18570,
+      "at": 1797016583816,
+      "scope": "run",
+      "runId": "ddcb8047-e541-4cf5-8d69-a72814c78086",
+      "data": {
+        "source": "guest program"
+      }
+    },
+    {
+      "id": 40,
+      "phase": "program-stage",
+      "label": "Closing Chromium",
+      "elapsedMs": 19032,
+      "at": 1797016584278,
+      "scope": "run",
+      "runId": "ddcb8047-e541-4cf5-8d69-a72814c78086",
+      "data": {
+        "source": "guest program"
+      }
+    },
+    {
+      "id": 41,
+      "phase": "fixture_exit",
+      "label": "Collecting screenshots and output",
+      "elapsedMs": 19536,
+      "at": 1797016584781,
+      "scope": "run",
+      "runId": "ddcb8047-e541-4cf5-8d69-a72814c78086"
+    },
+    {
+      "id": 42,
+      "phase": "work_unmount_start",
+      "label": "Releasing the working folder",
+      "elapsedMs": 19536,
+      "at": 1797016584782,
+      "scope": "run",
+      "runId": "ddcb8047-e541-4cf5-8d69-a72814c78086"
+    },
+    {
+      "id": 43,
+      "phase": "work_unmount_end",
+      "label": "Working folder released",
+      "elapsedMs": 19742,
+      "at": 1797016584988,
+      "scope": "run",
+      "runId": "ddcb8047-e541-4cf5-8d69-a72814c78086"
+    },
+    {
+      "id": 44,
+      "phase": "warm_run_end",
+      "label": "Run finished",
+      "elapsedMs": 19742,
+      "at": 1797016584988,
+      "scope": "run",
+      "runId": "ddcb8047-e541-4cf5-8d69-a72814c78086"
+    }
+  ],
+  "logs": [],
+  "programTimings": [
+    {
+      "label": "Load Playwright",
+      "durationMs": 11917
+    },
+    {
+      "label": "Launch Chromium",
+      "durationMs": 1109
+    },
+    {
+      "label": "Create page",
+      "durationMs": 972.265
+    },
+    {
+      "label": "Page content and click",
+      "durationMs": 1820
+    },
+    {
+      "label": "Take screenshot",
+      "durationMs": 459.365
+    },
+    {
+      "label": "Close Chromium",
+      "durationMs": 459.925
+    }
+  ],
+  "droppedRows": 0,
+  "sessionId": "1373718e-85f7-4eff-b4a5-82772c5b5c9f",
+  "cpus": 4,
+  "memoryMiB": 2048,
+  "transport": "shared",
+  "bootMs": 2594,
+  "runId": "ddcb8047-e541-4cf5-8d69-a72814c78086",
+  "runMs": 19742,
+  "runStartedAt": 1797016565246,
+  "environment": {
+    "crossOriginIsolated": true,
+    "serviceWorker": true,
+    "hardwareConcurrency": 64,
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "clock": "Outer-page observation clock, milliseconds since preparation or Run start.",
+  "programStage": "Program stage and console.time durations are reported by the guest program, independently of the outer-page clock.",
+  "imageAccounting": "Per-session response bytes include repeated/cache-served reads; covered bytes count unique completed file ranges, not network traffic. Linux does not require the entire image before boot.",
+  "privacy": "Does not include source code, stdout, screenshots or credentials."
+}

@@ -8,8 +8,9 @@ No browser-execution server, serverless function or guest Internet relay is used
 The measured deployment is source commit
 `400d2851dca624c594edea05369dc1d86a16481d`, built and deployed by
 [workflow 48849074440](https://github.com/mxschmitt/try-playwright-testing/actions/runs/48849074440).
-The deployed site stays on that exact build: later report-only commits do not
-automatically deploy. Observer source is checkpoint `59f1202`, with its exact
+These measurements retain that original build. Subsequent theme, progress and
+editor changes are recorded in [the follow-up](OBSERVABILITY.md); report-only
+commits do not automatically deploy. Observer source is checkpoint `59f1202`, with its exact
 file SHA-256 in [summary.json](summary.json).
 
 ## What worked and what failed

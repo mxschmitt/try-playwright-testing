@@ -4,16 +4,18 @@ import { createRequire } from 'node:module';
 import { parseArgs } from 'node:util';
 const require = createRequire(new URL('../frontend/package.json', import.meta.url));
 const {chromium}=require('playwright-core');
-const {values}=parseArgs({strict:true,options:{url:{type:'string'},out:{type:'string'}}});
+const {values}=parseArgs({strict:true,options:{url:{type:'string'},out:{type:'string'},'expected-commit':{type:'string'}}});
 if(!values.url||!values.out)throw Error('Supply --url HTTPS_PAGES_URL --out NEW_RECEIPT_DIRECTORY');
+const expectedCommit=values['expected-commit'];
+if(expectedCommit&&!/^[0-9a-f]{40}$/.test(expectedCommit))throw Error('--expected-commit requires the full lowercase 40-character commit SHA.');
 const target=new URL(values.url);
 if(target.protocol!=='https:')throw Error('Use the actual HTTPS deployment');
 const out=values.out;
 fs.mkdirSync(out);
-const result={kind:'github-pages-dark-observability-qualification',url:target.href,startedAt:new Date().toISOString(),success:false,runs:[],requests:[],pageErrors:[],browserClosed:false};
+const result={kind:'github-pages-dark-observability-qualification',url:target.href,expectedCommit,startedAt:new Date().toISOString(),success:false,runs:[],requests:[],pageErrors:[],layoutChecks:[],browserClosed:false};
 const save=()=>fs.writeFileSync(out+'/result.json',JSON.stringify(result,null,2)+'\n');
 const must=(v,m)=>{if(!v)throw Error(m)};
-let browser, timeout;
+let browser, page, timeout;
 try {
  await Promise.race([(async()=>{
  browser=await chromium.launch({executablePath:process.env.CHROME_EXECUTABLE||undefined,headless:true,chromiumSandbox:true,args:['--disable-dev-shm-usage'],timeout:30000});
@@ -21,8 +23,8 @@ try {
  const cdp=await browser.newBrowserCDPSession();
  result.outerProcess=(await cdp.send('SystemInfo.getProcessInfo')).processInfo.find(p=>p.type==='browser');
  await cdp.detach();
- const context=await browser.newContext({viewport:{width:1500,height:1100},colorScheme:'dark',serviceWorkers:'allow',acceptDownloads:true});
- const page=await context.newPage();
+ const context=await browser.newContext({viewport:{width:1500,height:1100},deviceScaleFactor:2,colorScheme:'dark',serviceWorkers:'allow',acceptDownloads:true});
+ page=await context.newPage();
  page.on('request',r=>{if(result.requests.length<4096){const u=new URL(r.url());result.requests.push({url:u.origin+u.pathname,method:r.method(),range:r.headers().range});}else result.requestOverflow=true});
  result.mainNavigations=[];
  page.on('framenavigated',frame=>{if(frame===page.mainFrame())result.mainNavigations.push({url:frame.url(),at:new Date().toISOString()})});
@@ -43,10 +45,78 @@ try {
  await page.goto(target.href,{waitUntil:'domcontentloaded',timeout:60000});
  await page.waitForFunction(()=>crossOriginIsolated,null,{timeout:90000});
  result.isolation={crossOriginIsolated:await page.evaluate(()=>crossOriginIsolated),serviceWorkerControlled:await page.evaluate(()=>Boolean(navigator.serviceWorker.controller)),readyAt:new Date().toISOString()};
- await page.waitForFunction(()=>window.monacoEditorModel&&window.__qualification.events.some(e=>e.detail.phase==='session-ready'),null,{timeout:190000});
+ await page.waitForFunction(expected=>window.monacoEditorModel
+   &&window.__qualification.events.some(e=>e.detail.phase==='session-ready')
+   &&(!expected||(new URL(navigator.serviceWorker.controller.scriptURL).searchParams.get('v')===expected
+     &&document.querySelector('footer a[title]')?.getAttribute('title')===expected)),expectedCommit??null,{timeout:190000});
+ result.deployment=await page.evaluate(()=>({
+   controllerURL:navigator.serviceWorker.controller?.scriptURL,
+   footerCommit:document.querySelector('footer a[title]')?.getAttribute('title'),
+   devicePixelRatio,
+ }));
+ if(expectedCommit){
+   must(new URL(result.deployment.controllerURL).searchParams.get('v')===expectedCommit,'Wrong deployed service worker source');
+   must(result.deployment.footerCommit===expectedCommit,'Wrong deployed frontend source');
+ }
  result.initialEvents=await page.evaluate(()=>window.__qualification.events);
+ result.bootImageObservations=await page.evaluate(()=>window.__imageObservations);
+ must(result.bootImageObservations.some(message=>message.receivedBytes>0),'No image byte progress observed during preparation');
  result.theme=await page.evaluate(()=>({theme:document.documentElement.dataset.theme,body:getComputedStyle(document.body).backgroundColor}));
  must(result.theme.theme==='dark','System dark theme was not applied');
+ async function layoutCheck(label,viewport,expanded,durationMs){
+   await page.setViewportSize(viewport);
+   await page.locator('[data-testid="execution-progress"] > details').evaluate((node,open)=>{node.open=open},expanded);
+   // Ignore the deliberate disclosure/viewport resize and its first delivery.
+   await page.waitForTimeout(250);
+   const samples=await page.evaluate(async duration=>{
+     const samples=[],started=performance.now();
+     for(;;){
+       await new Promise(resolve=>requestAnimationFrame(resolve));
+       const editor=document.querySelector('.monaco-editor');
+       const body=editor.closest('.rs-panel-body');
+       const card=document.querySelector('[data-testid="execution-progress"]');
+       const e=editor.getBoundingClientRect(),b=body.getBoundingClientRect(),c=card.getBoundingClientRect();
+       let top=Math.max(0,e.top),bottom=Math.min(innerHeight,e.bottom);
+       // Measure the part a human can actually see, through every clipping
+       // ancestor and the viewport; a 220px element can still be entirely hidden.
+       for(let ancestor=editor.parentElement;ancestor;ancestor=ancestor.parentElement){
+         const css=getComputedStyle(ancestor);
+         if(/^(auto|scroll|hidden|clip)$/.test(css.overflowY)){
+           const rect=ancestor.getBoundingClientRect(),clipTop=rect.top+ancestor.clientTop;
+           top=Math.max(top,clipTop);bottom=Math.min(bottom,clipTop+ancestor.clientHeight);
+         }
+       }
+       // Monaco replaces rendered lines during layout; never retain a stale node.
+       const line=editor.querySelector('.view-line'),font=line?getComputedStyle(line):undefined;
+       samples.push({atPageMs:performance.now(),width:e.width,height:e.height,top:e.top,
+         visibleHeight:Math.max(0,bottom-top),bodyHeight:b.height,cardHeight:c.height,
+         bodyWidth:body.clientWidth,bodyScrollWidth:body.scrollWidth,
+         fontSize:font?.fontSize??null,lineHeight:font?.lineHeight??null,
+         visibleLines:editor.querySelector('.view-lines')?.children.length??0});
+       if(performance.now()-started>=duration)break;
+     }
+     return samples;
+   },durationMs);
+   const observation={label,viewport,expanded,durationMs,samples};
+   result.layoutChecks.push(observation);save();
+   for(const key of ['width','height','top','cardHeight']){
+     const values=samples.map(sample=>sample[key]);
+     must(Math.max(...values)-Math.min(...values)<=1,label+': '+key+' oscillates');
+   }
+   must(Math.min(...samples.map(sample=>sample.visibleHeight))>=219,label+': editor is clipped or invisible');
+   must(Math.max(...samples.map(sample=>sample.bodyScrollWidth-sample.bodyWidth))<=1,label+': horizontal overflow');
+   must(samples.every(sample=>sample.fontSize&&sample.visibleLines>0),label+': editor text is absent');
+   must(new Set(samples.map(sample=>sample.fontSize)).size===1,label+': editor font size changes');
+   await page.screenshot({path:out+'/layout-'+label+'.png',fullPage:viewport.width<600});
+ }
+ await layoutCheck('desktop-closed',{width:1280,height:720},false,5000);
+ await layoutCheck('desktop-open',{width:1280,height:720},true,1200);
+ await layoutCheck('wide-closed',{width:1870,height:1090},false,1200);
+ await layoutCheck('wide-open',{width:1870,height:1090},true,1200);
+ await layoutCheck('mobile-open',{width:390,height:844},true,1200);
+ await page.setViewportSize({width:1500,height:1100});
+ await page.locator('[data-testid="execution-progress"] > details').evaluate(node=>{node.open=false});
+ await page.waitForTimeout(250);
  await page.screenshot({path:out+'/dark-ready.png'});
  result.defaultSource=await page.evaluate(()=>window.monacoEditorModel.getValue());
  fs.writeFileSync(out+'/default-as-run.cjs',result.defaultSource);
@@ -170,9 +240,9 @@ try {
  must(result.manualLight==='light','Manual light theme failed');
  await page.screenshot({path:out+'/light-complete.png'});
  await page.getByRole('combobox',{name:'Color theme',exact:true}).selectOption('dark');
- await page.setViewportSize({width:390,height:844});
+ await layoutCheck('mobile-after-recovery',{width:390,height:844},true,1200);
  result.mobile=await page.evaluate(()=>({viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,editorHeight:document.querySelector('.monaco-editor').getBoundingClientRect().height}));
- must(result.mobile.scrollWidth<=result.mobile.viewport&&result.mobile.editorHeight>=220,'Mobile layout overflow/collapsed editor');
+ must(result.mobile.scrollWidth<=result.mobile.viewport,'Mobile layout horizontal overflow');
  await page.screenshot({path:out+'/dark-mobile.png',fullPage:true});
  result.eventOverflow=await page.evaluate(()=>window.__qualification.overflow);
  must(!result.eventOverflow&&!result.requestOverflow,'Observer overflow');must(result.pageErrors.length===0,'Frontend page error');
@@ -180,13 +250,33 @@ try {
  await Promise.all(responseObservers);
  result.success=true;
  })(),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('Fixed 900-second observer deadline exceeded')),900000)})]);
-} catch(e){result.error=String(e);}
+} catch(e){
+ result.error=String(e);
+ if(page&&!page.isClosed()){
+  try{
+   result.failureSnapshot=await page.evaluate(()=>({url:location.href,
+     controller:navigator.serviceWorker.controller?.scriptURL,
+     progress:document.querySelector('[data-testid="execution-progress"]')?.textContent,
+     editor:document.querySelector('.monaco-editor')?.getBoundingClientRect().toJSON()}));
+   await page.screenshot({path:out+'/failure.png',timeout:3000});
+  }catch{}
+ }
+}
 finally {
  if(browser){
   let closeTimer;
   try{await Promise.race([browser.close(),new Promise((_,reject)=>{closeTimer=setTimeout(()=>reject(Error('Browser close exceeded 10 seconds')),10000)})]);result.browserClosed=true;}
-  catch(e){result.cleanupError=String(e);result.success=false;}
+  catch(e){
+   result.cleanupError=String(e);result.success=false;
+   if(result.outerProcess)try{process.kill(result.outerProcess.id,'SIGTERM');result.forcedBrowserTermination=true}catch{}
+  }
   finally{clearTimeout(closeTimer);}
+ }
+ if(result.outerProcess){
+   const absent=()=>{try{process.kill(result.outerProcess.id,0);return false}catch(e){return e.code==='ESRCH'}};
+   for(let tries=0;tries<10&&!absent();tries++)await new Promise(resolve=>setTimeout(resolve,50));
+   result.outerPidAbsent=absent();
+   if(!result.outerPidAbsent){result.cleanupError='Owned outer browser PID is still present.';result.success=false;}
  }
  result.finishedAt=new Date().toISOString();save();clearTimeout(timeout);
  console.log(JSON.stringify({success:result.success,browserClosed:result.browserClosed,error:result.error,runs:result.runs.map(r=>({label:r.label,pid:r.pid,sessionId:r.sessionId,runId:r.runId,png:r.png})),out},null,2));

@@ -4,6 +4,13 @@
 Use desktop Chrome and click **Run** on the supplied offline example.
 The first visit reloads once to activate the isolation service worker.
 
+Use **Theme** to choose System, Light or Dark. The runtime card shows image
+blocks as they arrive and the current boot or program stage. Open **Show timing
+timeline** for diagnostics and **Download timings** for a debug report.
+The editor stays visible while the status area scrolls independently.
+See the [theme, progress and editor follow-up](results/OBSERVABILITY.md) for
+implementation details and verification status.
+
 An isolated public experiment using the browser-local Chromium frontend from
 [`mxschmitt/try-playwright`](https://github.com/mxschmitt/try-playwright), source
 commit `60cffda55e2ce91cbde09777752c3712794fdb00`.

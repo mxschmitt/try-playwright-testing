@@ -1,0 +1,235 @@
+{
+  "kind": "derived-hosted-theme-progress-layout-summary",
+  "source": "8a5ec92336d7d56fbad970d1fd663e331bd570ad",
+  "workflowRunId": 48855661977,
+  "startedAt": "2026-12-11T19:15:24.157Z",
+  "finishedAt": "2026-12-11T19:16:42.644Z",
+  "browser": "159.0.8154.58",
+  "deployment": {
+    "controllerURL": "https://mxschmitt.github.io/try-playwright-testing/coi-serviceworker.js?v=8a5ec92336d7d56fbad970d1fd663e331bd570ad",
+    "footerCommit": "8a5ec92336d7d56fbad970d1fd663e331bd570ad",
+    "devicePixelRatio": 2
+  },
+  "success": true,
+  "harnessSha256": "4f86dc4fa470964c4e6375d76d25369657445db25f0a05d01204bae2e7a1b7ff",
+  "localCompleteReceiptSha256": "48eb0b54e01e84b80e17f9016f9954c6cb53ae3c52ff2c6ad6d9c6086b5de88d",
+  "bootMs": 2594,
+  "defaultRuns": [
+    {
+      "label": "default-first",
+      "pid": 130,
+      "sessionId": "1373718e-85f7-4eff-b4a5-82772c5b5c9f",
+      "runId": "41c40110-5773-4900-9676-e0abc2cc3bb7",
+      "png": {
+        "bytes": 7427,
+        "width": 1280,
+        "height": 720,
+        "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+      },
+      "runMs": 24909
+    },
+    {
+      "label": "default-repeat",
+      "pid": 215,
+      "sessionId": "1373718e-85f7-4eff-b4a5-82772c5b5c9f",
+      "runId": "ddcb8047-e541-4cf5-8d69-a72814c78086",
+      "png": {
+        "bytes": 7427,
+        "width": 1280,
+        "height": 720,
+        "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+      },
+      "runMs": 19742
+    }
+  ],
+  "sameLinux": true,
+  "distinctProgramIdentity": true,
+  "identicalPngs": true,
+  "image": {
+    "received": 142344192,
+    "covered": 142344192,
+    "requests": 287,
+    "active": 0,
+    "errors": 0,
+    "available": true,
+    "total": 213225472
+  },
+  "programTimings": [
+    {
+      "label": "Load Playwright",
+      "durationMs": 11917
+    },
+    {
+      "label": "Launch Chromium",
+      "durationMs": 1109
+    },
+    {
+      "label": "Create page",
+      "durationMs": 972.265
+    },
+    {
+      "label": "Page content and click",
+      "durationMs": 1820
+    },
+    {
+      "label": "Take screenshot",
+      "durationMs": 459.365
+    },
+    {
+      "label": "Close Chromium",
+      "durationMs": 459.925
+    }
+  ],
+  "layoutChecks": [
+    {
+      "label": "desktop-closed",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "expanded": false,
+      "frames": 301,
+      "minimumVisibleEditorPx": 223,
+      "maximumOscillationPx": {
+        "width": 0,
+        "height": 0,
+        "top": 0.0,
+        "cardHeight": 0.0
+      },
+      "fontSizes": [
+        "12px"
+      ]
+    },
+    {
+      "label": "desktop-open",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "expanded": true,
+      "frames": 74,
+      "minimumVisibleEditorPx": 220,
+      "maximumOscillationPx": {
+        "width": 0,
+        "height": 0,
+        "top": 0.0,
+        "cardHeight": 0.0
+      },
+      "fontSizes": [
+        "12px"
+      ]
+    },
+    {
+      "label": "wide-closed",
+      "viewport": {
+        "width": 1870,
+        "height": 1090
+      },
+      "expanded": false,
+      "frames": 73,
+      "minimumVisibleEditorPx": 611,
+      "maximumOscillationPx": {
+        "width": 0,
+        "height": 0,
+        "top": 0.0,
+        "cardHeight": 0.0
+      },
+      "fontSizes": [
+        "12px"
+      ]
+    },
+    {
+      "label": "wide-open",
+      "viewport": {
+        "width": 1870,
+        "height": 1090
+      },
+      "expanded": true,
+      "frames": 74,
+      "minimumVisibleEditorPx": 366,
+      "maximumOscillationPx": {
+        "width": 0,
+        "height": 0,
+        "top": 0.0,
+        "cardHeight": 0.0
+      },
+      "fontSizes": [
+        "12px"
+      ]
+    },
+    {
+      "label": "mobile-open",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "expanded": true,
+      "frames": 74,
+      "minimumVisibleEditorPx": 220,
+      "maximumOscillationPx": {
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "cardHeight": 0.0
+      },
+      "fontSizes": [
+        "12px"
+      ]
+    },
+    {
+      "label": "mobile-after-recovery",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "expanded": true,
+      "frames": 74,
+      "minimumVisibleEditorPx": 220,
+      "maximumOscillationPx": {
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "cardHeight": 0.0
+      },
+      "fontSizes": [
+        "12px"
+      ]
+    }
+  ],
+  "checks": {
+    "reset": true,
+    "syntaxFailureWithNoStalePng": true,
+    "cancelAfterGuestStdout": true,
+    "recovery": true,
+    "manualLight": true,
+    "dark": true,
+    "secondTabRangeStatus": 206,
+    "secondTabRangeBytes": 64,
+    "mainWindowReceivedOnlyOwnSessions": true,
+    "pageErrors": [],
+    "executionServiceRequests": 0
+  },
+  "existingProfileUpgrade": {
+    "previousController": "https://mxschmitt.github.io/try-playwright-testing/coi-serviceworker.js",
+    "updated": {
+      "isolated": true,
+      "script": "https://mxschmitt.github.io/try-playwright-testing/coi-serviceworker.js?v=8a5ec92336d7d56fbad970d1fd663e331bd570ad",
+      "theme": "dark"
+    },
+    "navigations": 2,
+    "minimumVisibleEditorPx": 220,
+    "stableEditorDimensions": true,
+    "themePreferenceStored": "light",
+    "browserClosed": true,
+    "outerPidAbsent": true
+  },
+  "cleanup": {
+    "browserClosed": true,
+    "outerPidAbsent": true
+  },
+  "limitations": [
+    "Linux Chrome qualification; macOS rendering not directly tested.",
+    "Timing observations are not a controlled performance comparison; an independent browser upgrade check overlapped.",
+    "Complete raw receipts remain in ignored local storage; this file is a derived summary."
+  ]
+}
