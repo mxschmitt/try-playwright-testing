@@ -289,3 +289,21 @@ test('a gzip arm refuses a changed static file instead of compressing during nav
     assert.match(server.snapshot().rows[0].error, /not prepared before navigation/);
   });
 });
+
+
+test('explicit cache-turn policy is passed unchanged and rejects non-booleans', async () => {
+  await fixture(async server => {
+    assert.throws(() => server.setVariant({id: 'bad-policy', sdk: 'stock', image: 'stock',
+      disk: {cacheTurns: 1}}, {browserClosed: true}), /explicit boolean/);
+    server.setVariant({id: 'turn-policy', sdk: 'stock', image: 'stock',
+      disk: {cacheTurns: true}}, {browserClosed: true});
+    const wrapper = await (await fetch(server.url + 'unkernel/variants/turn-policy/wrapper.mjs')).text();
+    assert.match(wrapper, /"cacheTurns":true/);
+    const ordinary = await rawGet(server.url + 'unkernel/chromium.erofs', {Range: 'bytes=10-19'});
+    const keyed = await rawGet(server.url + 'unkernel/chromium.erofs?kwb=0', {Range: 'bytes=10-19'});
+    assert.deepEqual(keyed.bytes, ordinary.bytes);
+    assert.equal(keyed.headers.etag, ordinary.headers.etag);
+    await settled(server);
+    assert.equal(server.snapshot().metadata.disk.cacheTurns, true);
+  });
+});

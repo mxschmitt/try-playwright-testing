@@ -112,6 +112,7 @@ export async function startPerformanceServer({
     if (disk.prefetch !== undefined)
       requireValue(disk.prefetch === false || (Number.isSafeInteger(disk.prefetch) && disk.prefetch >= 0
         && disk.prefetch <= imageFiles[value.image].bytes), 'prefetch must be false or a bounded byte count.');
+    requireValue(disk.cacheTurns === undefined || typeof disk.cacheTurns === 'boolean', 'cacheTurns must be an explicit boolean.');
     const shaping = {latencyMs: 0, bytesPerSecond: 0, burstBytes: 65536, ...value.shaping};
     requireValue(Number.isFinite(shaping.latencyMs) && shaping.latencyMs >= 0 && shaping.latencyMs <= 5000, 'Invalid fixed response latency.');
     requireValue(Number.isFinite(shaping.bytesPerSecond) && shaping.bytesPerSecond >= 0
@@ -141,12 +142,12 @@ export async function startPerformanceServer({
   }
 
   function wrapper() {
-    const patch = {cacheTurns: false};
+    const patch = {cacheTurns: arm.disk.cacheTurns ?? false};
     if (arm.disk.chunkSize !== undefined) patch.chunkSize = arm.disk.chunkSize;
     if (arm.disk.prefetch !== undefined) patch.prefetch = arm.disk.prefetch;
     const entry = `${basePath}unkernel/sdk/${arm.sdk}/web.mjs`;
     const info = {variantId: arm.id, sdk: arm.sdk, image: arm.image,
-      disk: arm.disk, cacheTurns: false, imageBytes: imageFiles[arm.image].bytes};
+      disk: arm.disk, cacheTurns: patch.cacheTurns, imageBytes: imageFiles[arm.image].bytes};
     return `// Generated benchmark wrapper; original SDK assets are unchanged.\n`
       + `import * as SDK from ${JSON.stringify(entry)};\nexport * from ${JSON.stringify(entry)};\n`
       + `export const performanceVariant = Object.freeze(${JSON.stringify(info)});\n`

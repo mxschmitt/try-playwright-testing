@@ -127,6 +127,15 @@ export async function benchmark(config, arm, out) {
           }).observe({type: 'longtask', buffered: true});
         } catch {}
       });
+      if (arm.transportDiagnostic) {
+        result.transportConsole = [];
+        page.on('console', message => {
+          const value = message.text();
+          if (!value.startsWith('[transport]') && !value.startsWith('[preload]')) return;
+          if (result.transportConsole.length >= 4096) { result.transportConsoleOverflow = true; return; }
+          result.transportConsole.push({outerMs: observe(), type: message.type(), text: value, location: message.location()});
+        });
+      }
       page.on('pageerror', error => { if (result.pageErrors.length < 64) result.pageErrors.push(String(error)); });
       page.on('framenavigated', frame => {
         if (frame === page.mainFrame() && result.navigations.length < 16)
@@ -246,7 +255,7 @@ export async function benchmark(config, arm, out) {
         navigation: performance.getEntriesByType('navigation').map(entry => entry.toJSON()),
       }));
       must(result.pageErrors.length === 0 && !result.eventOverflow
-        && !result.browserObservation.overflow, 'Observer overflow or page error.');
+        && !result.browserObservation.overflow && !result.transportConsoleOverflow, 'Observer overflow or page error.');
       must(!server.snapshot().overflow, 'Server observer overflow.');
       await page.screenshot({path: path.join(out, 'complete.png')});
       must(!timedOut, 'Row deadline has already expired.');
