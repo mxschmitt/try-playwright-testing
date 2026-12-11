@@ -6,6 +6,11 @@ export { prepareLocalKernel, resetLocalKernel }
 export const cancelLocalExecution = cancelWarmExecution
 export const releaseLocalFiles = releaseWorkFiles
 export type LocalEngine = 'chromium'
+export type PerformanceConfig = {
+  profile: 'task-preload' | 'task-preload-cache'
+  imageSha256: string
+  sdkVersion: string
+}
 
 export type Config = {
   sdk: string
@@ -16,6 +21,7 @@ export type Config = {
   nodePath: string
   browsersPath: string
   wisp?: string
+  performance?: PerformanceConfig
 }
 
 const assetsBase = new URL(`${import.meta.env.BASE_URL}unkernel/`, location.origin)
@@ -42,7 +48,7 @@ export function validateConfig(value: unknown): Config {
   if (!value || typeof value !== 'object' || Array.isArray(value))
     throw new Error('Local execution configuration must be an object.')
   const input = value as Record<string, unknown>
-  if (Object.keys(input).some(key => ![...Object.keys(defaults), 'wisp'].includes(key)))
+  if (Object.keys(input).some(key => ![...Object.keys(defaults), 'wisp', 'performance'].includes(key)))
     throw new Error('Unknown local execution configuration option.')
   const config = { ...defaults, ...input } as Config
   config.sdk = asset(config.sdk, 'sdk')
@@ -58,6 +64,16 @@ export function validateConfig(value: unknown): Config {
     if (typeof config[key] !== 'string' || !config[key].startsWith('/')
       || /[\0\r\n]/.test(config[key]))
       throw new Error(`${key} must contain absolute guest paths.`)
+  }
+  if (config.performance !== undefined) {
+    const profile = config.performance
+    if (!profile || typeof profile !== 'object' || Array.isArray(profile)
+      || Object.keys(profile).some(key => !['profile', 'imageSha256', 'sdkVersion'].includes(key))
+      || !['task-preload', 'task-preload-cache'].includes(profile.profile)
+      || profile.imageSha256 !== 'cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651'
+      || profile.sdkVersion !== '0.3.0-261211-8c60aa6')
+      throw new Error('Performance profiles require the qualified Chromium image and SDK version.')
+    config.performance = { profile: profile.profile, imageSha256: profile.imageSha256, sdkVersion: profile.sdkVersion }
   }
   if (config.wisp !== undefined) {
     if (typeof config.wisp !== 'string') throw new Error('wisp must be a WebSocket URL.')

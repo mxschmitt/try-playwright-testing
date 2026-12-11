@@ -199,10 +199,16 @@ export async function acquireImage(expected, {
   return { filename: await downloadImage(expected, cacheDirectory, { fetchImpl, signal }), source: 'download' };
 }
 
-async function stage(filename, sha256, root) {
+async function stage(filename, sha256, root, env) {
+  const profile = env.BROWSER_PERFORMANCE_PROFILE || 'standard';
+  require(['standard', 'task-preload', 'task-preload-cache'].includes(profile),
+    'BROWSER_PERFORMANCE_PROFILE must be standard, task-preload or task-preload-cache.');
+  const options = ['--profile', profile];
+  if (env.BROWSER_PERFORMANCE_CACHE_DIR)
+    options.push('--cache-dir', path.resolve(root, env.BROWSER_PERFORMANCE_CACHE_DIR));
   await new Promise((resolve, reject) => {
     const child = spawn(process.execPath, [path.join(root, 'tools/unkernel/stage.mjs'),
-      '--image', filename, '--sha256', sha256], { cwd: root, stdio: 'inherit' });
+      '--image', filename, '--sha256', sha256, ...options], { cwd: root, stdio: 'inherit' });
     child.once('error', () => reject(new PreviewError('Could not start the existing asset stager.')));
     child.once('exit', (code, signal) => code === 0 && !signal ? resolve()
       : reject(new PreviewError('The existing SDK/image asset stager failed.')));
@@ -217,7 +223,7 @@ export async function preparePreview(env = process.env, root = ROOT) {
   const acquired = await acquireImage(expected, {
     cacheDirectory: path.join(root, 'node_modules/.cache/unkernel-preview'),
   });
-  await stage(acquired.filename, expected.sha256, root);
+  await stage(acquired.filename, expected.sha256, root, env);
   return { success: true, source: acquired.source, imageBytes: expected.bytes,
     imageSha256: expected.sha256, execution: 'browser-local', guestExecutedDuringBuild: false };
 }

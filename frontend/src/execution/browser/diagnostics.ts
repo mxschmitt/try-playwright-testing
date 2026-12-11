@@ -151,6 +151,19 @@ function observe(event: Event) {
   } else if (phase === 'runtime-log') {
     state.logs.push({ at: Date.now(), text: String(data.message).slice(0, 600) })
     state.logs = state.logs.slice(-60); publish(); return
+  } else if (phase === 'performance-profile') {
+    row(phase, `Performance profile: ${data.profile}`, detail.elapsedMs, data, scope)
+    publish(true); return
+  } else if (phase === 'performance-preload') {
+    const label = data.phase === 'start' ? 'Warming image blocks in the background'
+      : data.phase === 'end' ? (data.success ? 'Background image warming completed' : 'Background image warming had errors')
+      : 'Background image warming interrupted'
+    row(phase, label, detail.elapsedMs, data, scope)
+    publish(true); return
+  } else if (phase === 'performance-cache') {
+    row(phase, `Playwright compilation cache: ${data.accepted} accepted, ${data.fallback} fallback, ${data.disabled} disabled`,
+      detail.elapsedMs, data, scope)
+    publish(true); return
   } else if (phase === 'warm_run_end') {
     state.mode = data.success ? 'success' : 'failed'
     state.runMs = data.runElapsedMs ?? detail.elapsedMs

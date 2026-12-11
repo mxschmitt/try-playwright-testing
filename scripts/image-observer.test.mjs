@@ -93,6 +93,51 @@ test('two routes target their own window and session without broadcasts', async 
   assert(h.messages.every(x => x.wrongOwner && x.message.sessionId === 'session-b'));
 });
 
+test('SDK block keys retain distinct fixed-asset cache URLs and request semantics', async () => {
+  const h = harness();
+  const controller = new AbortController();
+  const keys = ['0', '1', '9007199254740991'];
+  for (const key of keys) {
+    const response = await h.fetch(new Request(route('window-a', 'keyed-session') + '?kwb=' + key, {
+      headers: { range: 'bytes=16-19', 'if-range': '"exact-image"' },
+      cache: 'force-cache', credentials: 'same-origin', redirect: 'manual',
+      referrerPolicy: 'no-referrer', signal: controller.signal,
+    }));
+    assert.equal(response.status, 206);
+    assert.equal(response.headers.get('content-range'), 'bytes 16-19/100');
+    assert.deepEqual([...new Uint8Array(await response.arrayBuffer())], [16, 17, 18, 19]);
+  }
+  assert.deepEqual(h.requests.map(request => request.url), keys.map(key => original + '?kwb=' + key));
+  for (const request of h.requests) {
+    assert.equal(request.method, 'GET');
+    assert.equal(request.headers.get('range'), 'bytes=16-19');
+    assert.equal(request.headers.get('if-range'), '"exact-image"');
+    assert.equal(request.cache, 'force-cache');
+    assert.equal(request.credentials, 'same-origin');
+    assert.equal(request.redirect, 'manual');
+    assert.equal(request.referrerPolicy, 'no-referrer');
+    assert.equal(request.signal.aborted, false);
+  }
+  controller.abort();
+  assert(h.requests.every(request => request.signal.aborted));
+  assert.equal(h.messages.filter(message => message.phase === 'end').length, keys.length);
+  assert(h.messages.every(message => message.sessionId === 'keyed-session' && !message.wrongOwner));
+});
+
+test('block keys reject malformed, duplicate, unknown and unsafe query parameters before fetching', async () => {
+  const h = harness();
+  for (const query of [
+    '?', '?kwb', '?kwb=', '?kwb=-1', '?kwb=+1', '?kwb=01', '?kwb=00',
+    '?kwb=1.0', '?kwb=1e2', '?kwb=NaN', '?kwb=Infinity',
+    '?kwb=9007199254740992', '?kwb=999999999999999999999999999999999999999999',
+    '?kwb=%31', '?%6bwb=1', '?KWB=1', '?kwb=1&', '?kwb=1&kwb=1',
+    '?kwb=1&other=2', '?other=2&kwb=1', '?kwb=1#fragment',
+  ]) {
+    assert.equal((await h.fetch(new Request(route() + query))).status, 400, query);
+  }
+  assert.equal(h.requests.length, 0);
+});
+
 test('invalid, out-of-scope and uncontrolled owners never fetch', async () => {
   for (const options of [
     { clients: [] },
@@ -101,7 +146,8 @@ test('invalid, out-of-scope and uncontrolled owners never fetch', async () => {
     { controlled: [] },
   ]) {
     const h = harness(options);
-    assert([403, 404].includes((await h.fetch(new Request(route()))).status));
+    for (const query of ['', '?kwb=0'])
+      assert([403, 404].includes((await h.fetch(new Request(route() + query))).status));
     assert.equal(h.requests.length, 0);
   }
 });
@@ -109,17 +155,20 @@ test('invalid, out-of-scope and uncontrolled owners never fetch', async () => {
 test('only the fixed image route is observed; malformed routes are rejected', async () => {
   const h = harness();
   assert.equal(h.fetch(new Request(original)), null);
+  assert.equal(h.fetch(new Request(route().replace('example.test', 'other.test') + '?kwb=0')), null);
   assert.equal((await h.fetch(new Request(route() + '?cache-bust=1'))).status, 400);
   assert.equal((await h.fetch(new Request(route().replace('chromium.erofs', 'other.erofs')))).status, 400);
   assert.equal((await h.fetch(new Request(route(), { method: 'POST' }))).status, 405);
+  assert.equal((await h.fetch(new Request(route() + '?kwb=0', { method: 'POST' }))).status, 405);
   assert.equal(h.requests.length, 0);
 });
 
 test('HEAD has no body read and keeps the image metadata', async () => {
   const h = harness({ response: () => new Response(null, { headers: { 'content-length': '100' } }) });
-  const response = await h.fetch(new Request(route(), { method: 'HEAD' }));
+  const response = await h.fetch(new Request(route() + '?kwb=2', { method: 'HEAD' }));
   assert.equal(response.body, null);
   assert.equal(h.requests[0].method, 'HEAD');
+  assert.equal(h.requests[0].url, original + '?kwb=2');
   assert.equal(h.messages.at(-1).phase, 'end');
   assert.equal(h.messages.at(-1).receivedBytes, 0);
   assert.equal(h.messages.at(-1).totalBytes, 0);

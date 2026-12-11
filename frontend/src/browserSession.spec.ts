@@ -1,10 +1,14 @@
 import { test, expect, type Page } from '@playwright/test'
+type Diagnostic = { phase: string; data: Record<string, unknown> }
 
 // These use the exported runtime and its ordinary same-origin SDK config,
 // with a fabricated SDK. They create no Linux worker or browser guest.
-async function fixture(page: Page, scenario: string) {
+async function fixture(page: Page, scenario: string, profile?: 'task-preload' | 'task-preload-cache') {
   await page.route('**/unkernel/config.json', route => route.fulfill({
-    json: { sdk: '/unkernel/fixture-sdk.mjs' },
+    json: { sdk: '/unkernel/fixture-sdk.mjs', ...(profile ? { performance: {
+      profile, imageSha256: 'cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651',
+      sdkVersion: '0.3.0-261211-8c60aa6',
+    } } : {}) },
   }))
   await page.route('**/unkernel/fixture-sdk.mjs', route => route.fulfill({
     contentType: 'text/javascript',
@@ -20,8 +24,22 @@ async function fixture(page: Page, scenario: string) {
         readdir() { return []; }
       }
       export const checkSupport = async () => ({ ok: true, problems: [] });
-      export async function createKernel() {
+      export async function createKernel(options) {
         window.fixtureTrace.kernels++;
+        if (scenario.startsWith('profile-')) {
+          window.fixtureTrace.cacheTurns = options.distro.cacheTurns ?? null;
+          for (let i = 0; i < 65; i++) options.log('ordinary runtime message');
+          const emit = value => options.log('[performance-preload] ' + JSON.stringify({
+            version: 1, planPhase: 'task', mode: 'background', ...value,
+          }));
+          emit({ phase: 'start', ranges: 195, coveredBytes: 51118080, parallel: 4,
+            imageSha256: 'cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651' });
+          emit({ phase: 'end', success: true, completed: 195, errors: 0,
+            elapsedMs: 1234, bytesDelta: 51118080, requestsDelta: 20 });
+          options.log('[performance-preload] not json');
+          emit({ phase: 'end', success: true, completed: -1, errors: 0,
+            elapsedMs: 1, bytesDelta: 1, requestsDelta: 1 });
+        }
         if (scenario === 'delayed-boot')
           await new Promise(resolve => { window.releaseFixtureKernel = resolve; });
         return {
@@ -36,7 +54,17 @@ async function fixture(page: Page, scenario: string) {
           async spawn() {
             window.fixtureTrace.spawns++;
             const stream = () => new ReadableStream({
-              start(controller) { if (scenario !== 'cancel') controller.close(); }
+              start(controller) {
+                if (scenario.startsWith('profile-')) controller.enqueue(new TextEncoder().encode(JSON.stringify({
+                  kind: 'pw-cached-data-stats', available: true,
+                  loads: ['coreBundle', 'utilsBundle'].map(name => ({
+                    file: '/opt/node_modules/playwright-core/lib/' + name + '.js',
+                    status: scenario === 'profile-fallback' ? 'fallback' : 'accepted',
+                    error: 'untrusted diagnostic text',
+                  })),
+                }) + '\\n'));
+                if (scenario !== 'cancel') controller.close();
+              }
             });
             return {
               pid: 7, stdin: { async close() {} }, stdout: stream(), stderr: stream(),
@@ -45,6 +73,7 @@ async function fixture(page: Page, scenario: string) {
           },
           async stop() {
             window.fixtureTrace.stops++;
+            if (scenario.startsWith('profile-')) return { code: 0 };
             throw new Error('fixture stop failed');
           },
         };
@@ -52,9 +81,51 @@ async function fixture(page: Page, scenario: string) {
   }))
   await page.goto('/playwright/gallery/index.html')
   await page.evaluate(async () => {
+    (window as any).fixtureDiagnostics = []
+    window.addEventListener('try-playwright:diagnostic', (event: Event) =>
+      (window as any).fixtureDiagnostics.push((event as CustomEvent).detail));
     (window as any).fixtureApi = await import(new URL('/src/unkernelExecution.ts', location.href).href)
   })
 }
+
+for (const [profile, scenario, accepted, fallback] of [
+  ['task-preload', 'profile-accepted', 0, 0],
+  ['task-preload-cache', 'profile-accepted', 2, 0],
+  ['task-preload-cache', 'profile-fallback', 0, 2],
+] as const) {
+  test(`${profile} emits bounded source diagnostics and ${scenario} preserves session reuse`, async ({ page }) => {
+    await fixture(page, scenario, profile)
+    const result = await page.evaluate(async () => {
+      const api = (window as any).fixtureApi
+      const runs = [await api.runLocalCode(''), await api.runLocalCode('')]
+      await api.resetLocalKernel()
+      return { runs, trace: (window as any).fixtureTrace, diagnostics: (window as any).fixtureDiagnostics as Diagnostic[] }
+    })
+    expect(result.runs.map(run => run.success)).toEqual([true, true])
+    expect(result.trace).toEqual({ kernels: 1, spawns: 2, stops: 1, cacheTurns: true })
+    expect(result.diagnostics.find(event => event.phase === 'performance-profile')?.data.profile).toBe(profile)
+    expect(result.diagnostics.filter(event => event.phase === 'runtime-log')).toHaveLength(60)
+    expect(result.diagnostics.filter(event => event.phase === 'performance-preload').map(event => event.data.phase)).toEqual(['start', 'end'])
+    const cache = result.diagnostics.filter(event => event.phase === 'performance-cache')
+    expect(cache).toHaveLength(profile === 'task-preload-cache' ? 2 : 0)
+    for (const event of cache) expect(event.data).toEqual({
+      available: true, accepted, fallback, disabled: 0, expected: 2, source: 'guest cache loader',
+    })
+  })
+}
+
+test('omitting the profile leaves SDK cache policy unchanged', async ({ page }) => {
+  await fixture(page, 'profile-accepted')
+  const result = await page.evaluate(async () => {
+    const api = (window as any).fixtureApi
+    const run = await api.runLocalCode('')
+    await api.resetLocalKernel()
+    return { run, trace: (window as any).fixtureTrace, diagnostics: (window as any).fixtureDiagnostics as Diagnostic[] }
+  })
+  expect(result.run.success).toBe(true)
+  expect(result.trace.cacheTurns).toBeNull()
+  expect(result.diagnostics.filter(event => event.phase.startsWith('performance-')).map(event => event.data)).toEqual([{ profile: 'standard' }])
+})
 
 async function nextBootIsBlocked(page: Page) {
   return page.evaluate(async () => {

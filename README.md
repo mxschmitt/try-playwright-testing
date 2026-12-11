@@ -20,6 +20,11 @@ and confirmed cache/transport results. Its experimental branch includes a
 manual loopback viewer and reproducible measurement helpers. Those experiments
 have not automatically redeployed the public site.
 
+The [deeper follow-up](results/PERFORMANCE-DEEPER.md) measures selective worker-cache
+preloading, a smaller scoped image, browser range-cache retries and real Pages
+HTTP/2 delivery. Its confirmation keeps the full stock image and fresh Node/
+Chromium processes per Run.
+
 An isolated public experiment using the browser-local Chromium frontend from
 [`mxschmitt/try-playwright`](https://github.com/mxschmitt/try-playwright), source
 commit `60cffda55e2ce91cbde09777752c3712794fdb00`.
@@ -45,6 +50,19 @@ Run **GitHub Pages experiment** in the Actions tab, with `probe_only` unchecked.
 The workflow downloads the pinned Chromium image from the temporary release,
 verifies it, stages the pinned SDK and builds with the repository's Pages base
 path. Publishing results commits does not automatically redeploy the site.
+
+The `performance_profile` input defaults to **standard**, retaining the original
+SDK. Choose **task-preload** to warm the measured task's image regions in the
+worker, or **task-preload-cache** to add guarded Playwright compiled-code caches.
+All profiles retain the full image and reuse Linux between successful Runs.
+The choice is fixed at build time; it adds no per-visitor runtime switch.
+See [profile setup and tradeoffs](tools/unkernel/README-PERFORMANCE.md).
+
+In the controlled offline comparison, median navigation to the first screenshot
+was **33.425 s** for current-SDK lazy loading, **22.015 s** for task preloading,
+and **18.046 s** for task preloading plus caches. These measurements use a
+shaped loopback server and three fresh rows per arm; they are not Pages latency
+promises or a comparison with the original standard SDK.
 
 The release image and generated SDK assets are intentionally absent from Git.
 Their redistribution notices and source/build provenance must accompany the

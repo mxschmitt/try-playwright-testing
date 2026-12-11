@@ -60,6 +60,11 @@ image hash before and after copying, and keeps the SDK's `LICENSE`,
 Use a new `--out` directory when restaging; `--sdk` can select an already
 installed copy of this exact package.
 
+For the optional `task-preload` and `task-preload-cache` profiles, use **Node
+24.20 or newer** and the [performance staging instructions](tools/unkernel/README-PERFORMANCE.md).
+These profiles use separately pinned SDK `0.3.0-261211-8c60aa6` and the exact
+full Chromium image. Standard staging continues to use the original SDK above.
+
 Open `http://127.0.0.1:5173/?execution=unkernel` in desktop Chrome. Vite binds
 loopback and sets the required isolation headers. The prepared integration
 has been exercised in outer Chrome 158 on Linux; other host browsers and
@@ -142,6 +147,15 @@ integers. Unknown options are rejected. A missing config uses these defaults.
 Changing a config does not mutate an already running Linux session: Reset or
 reload before using the new settings.
 
+The build helper can additionally write a `performance` object with `profile`
+(`task-preload` or `task-preload-cache`), `imageSha256` and `sdkVersion`. Only the
+qualified image/SDK identity is accepted. This config is produced by verified
+staging; editing the metadata does not verify replacement image or SDK bytes.
+Omitting it preserves the standard behavior. Profiles explicitly enable the
+SDK's block-keyed HTTP cache turns; the image observer preserves those keys
+while retaining a fixed same-origin image destination. URL query parameters
+cannot select a performance profile.
+
 Use an origin root with HTTP byte ranges, correct JavaScript/WebAssembly MIME
 types and these response headers:
 
@@ -179,6 +193,13 @@ The supplied local example logs program entry and separate `console.time`
 intervals for imports, browser launch, page work, screenshot and close. Those
 guest clocks are separate from outer observations; do not sum nested intervals.
 The downloadable timeline contains IDs/timings, without source or output.
+
+Optional profiles also emit the selected profile and image/SDK pins, structured
+preload start/end/error events, and guest-cache acceptance/fallback counts.
+Cache counts are guest-loader reports emitted at process exit. Runtime/source
+cache rejection falls back to ordinary compilation. Preload completion describes
+the fixed warming plan, not completion of an entire-image download or proof
+that arbitrary programs will be faster.
 
 Snippets are limited to 1 MiB, console output to 1 MiB, `/work` growth/writes
 to 20 MiB and entries to 256. Artifact symlinks are refused and old Blob URLs
