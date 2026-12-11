@@ -62,12 +62,12 @@ export async function benchmark(config, arm, out) {
       allowedCpus: read('/proc/self/status')?.match(/^Cpus_allowed_list:\s*(.*)$/m)?.[1],
       cpuQuotaV2: read('/sys/fs/cgroup/cpu.max'),
       cpuQuotaV1: read('/sys/fs/cgroup/cpu/cpu.cfs_quota_us'),
-      accounting: 'Sampled owned Chrome process-tree CPU lower bound; sum RSS includes shared pages, not USS or a leak test.',
+      accounting: 'Sampled Chrome tree CPU lower bound and incomplete sampled-tree sum RSS. Main-thread children traversal can miss children forked by other threads; RSS includes shared pages. Not USS or a leak test.',
     },
   };
   const save = () => fs.writeFileSync(path.join(out, 'result.json'), JSON.stringify(result, null, 2) + '\n');
   const observe = () => performance.now() - started;
-  let server, browser, page, deadline, sampler, cdp;
+  let server, browser, page, deadline, sampler, cdp, timedOut = false;
   const history = new Map();
   try {
     await Promise.race([(async () => {
@@ -158,8 +158,12 @@ export async function benchmark(config, arm, out) {
         const end = row.events.find(e => e.detail.phase === 'warm_run_end')?.detail;
         const spawn = row.events.find(e => e.detail.phase === 'spawn_ready')?.detail;
         const exit = row.events.find(e => e.detail.phase === 'fixture_exit')?.detail;
+        const released = row.events.find(e => e.detail.phase === 'work_unmount_end')?.detail;
+        const retained = row.events.find(e => e.detail.phase === 'session_retained')?.detail;
         must(end?.data.success === true && spawn?.data.pid > 0
-          && exit?.data.ended.type === 'exit' && exit.data.ended.code === 0, 'Program did not exit zero.');
+          && exit?.data.ended.type === 'exit' && exit.data.ended.code === 0
+          && released?.data.freshMemoryFsReleased === true && retained,
+        'Program exit, workspace release or retained-session witness missing.');
         Object.assign(row, {runId: end.runId, sessionId: end.sessionId, pid: spawn.data.pid,
           runMs: end.data.runElapsedMs, success: true});
         row.timings = row.events.filter(e => e.detail.phase === 'program-timing').map(e => e.detail.data);
@@ -184,7 +188,8 @@ export async function benchmark(config, arm, out) {
       }
       if (result.runs.length > 1)
         must(result.runs[0].sessionId === result.runs[1].sessionId
-          && result.runs[0].runId !== result.runs[1].runId, 'Linux reuse / fresh Run contract failed.');
+          && result.runs[0].runId !== result.runs[1].runId
+          && result.runs[0].pid !== result.runs[1].pid, 'Linux reuse / fresh Run contract failed.');
       result.browserObservation = await page.evaluate(() => ({
         ...window.__performanceObservation,
         resources: performance.getEntriesByType('resource').map(entry => entry.toJSON()),
@@ -194,9 +199,13 @@ export async function benchmark(config, arm, out) {
         && !result.browserObservation.overflow, 'Observer overflow or page error.');
       must(!server.snapshot().overflow, 'Server observer overflow.');
       await page.screenshot({path: path.join(out, 'complete.png')});
+      must(!timedOut, 'Row deadline has already expired.');
       result.success = true;
     })(), new Promise((_, reject) => {
-      deadline = setTimeout(() => reject(Error('Fixed 480-second row deadline exceeded.')), 480000);
+      deadline = setTimeout(() => {
+        timedOut = true;
+        reject(Error('Fixed 480-second row deadline exceeded.'));
+      }, 480000);
     })]);
   } catch (error) {
     result.error = String(error);
@@ -241,6 +250,8 @@ export async function benchmark(config, arm, out) {
       result.serverClosed = true;
     }
     result.host.loadAfter = os.loadavg();
+    result.sampledProcessIdentities = [...history.keys()];
+    if (timedOut) result.success = false;
     result.metrics = {
       navigationToLinuxReadyMs: result.linuxReadyAtMs - result.navigationAtMs,
       navigationToEditorReadyMs: result.editorReadyAtMs - result.navigationAtMs,
