@@ -1,0 +1,530 @@
+{
+  "kind": "reviewed-reduced-range-cache-diagnostic-evidence",
+  "version": 1,
+  "claim": "Same browser fetch internally issues two HTTP transactions under parallel same-URL force-cache. SDK and Linux are absent. Exact cache-lock branch is source-backed inference pending internal trace.",
+  "attempts": [
+    {
+      "attempt": "deeper-pure-force-5-1",
+      "receiptSha256": "641c6c9fe8102a1ab1c0155713b30f07e7d60e9fc7ff02b12648c0b00e8bb935",
+      "mode": "force-cache",
+      "serial": false,
+      "sourcePins": {
+        "controllerSha256": "30af94cae520f3ceba46d1dd0cca11391a5c4143075a0f0e562227e9fabe5d95",
+        "serverSha256": "82864ad12faaedbd2b7ed4d95aab7fc62242a0f1dedc386fdba1e7a80e4c519f"
+      },
+      "outerBrowser": "159.0.8154.58",
+      "startedAt": "2026-12-11T21:49:20.307Z",
+      "finishedAt": "2026-12-11T21:49:21.667Z",
+      "imageSha256": "cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651",
+      "browserFetchCalls": 5,
+      "imageServerResponses": 6,
+      "partialImageResponses": 1,
+      "imageServerBodyBytes": 8650752,
+      "applicationBodyBytes": 8388608,
+      "allRangeHashesMatched": true,
+      "kernelLaunches": 0,
+      "sdkImports": 0,
+      "browserClosed": true,
+      "serverClosed": true,
+      "outerPidAbsent": true,
+      "netlogSha256": "a65229d54a2021da912831460a611049cf4c56325b110c6e8edc4b9c5a629698",
+      "sequence": [
+        {
+          "atMs": 0,
+          "start": 0,
+          "end": 1048575
+        },
+        {
+          "atMs": 273.175,
+          "start": 114294784,
+          "end": 115343359
+        },
+        {
+          "atMs": 390.605,
+          "start": 115343360,
+          "end": 116391935
+        },
+        {
+          "atMs": 391.07,
+          "start": 116391936,
+          "end": 120586239
+        },
+        {
+          "atMs": 506.105,
+          "start": 127926272,
+          "end": 128974847
+        }
+      ]
+    },
+    {
+      "attempt": "deeper-pure-no-store-parallel-1",
+      "receiptSha256": "e95e7df01ecce45420328ba003fa70fe2d2ea86beb42244dbb9846638831c921",
+      "mode": "no-store",
+      "serial": false,
+      "sourcePins": {
+        "controllerSha256": "30af94cae520f3ceba46d1dd0cca11391a5c4143075a0f0e562227e9fabe5d95",
+        "serverSha256": "82864ad12faaedbd2b7ed4d95aab7fc62242a0f1dedc386fdba1e7a80e4c519f"
+      },
+      "outerBrowser": "159.0.8154.58",
+      "startedAt": "2026-12-11T21:49:34.964Z",
+      "finishedAt": "2026-12-11T21:49:36.271Z",
+      "imageSha256": "cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651",
+      "browserFetchCalls": 5,
+      "imageServerResponses": 5,
+      "partialImageResponses": 0,
+      "imageServerBodyBytes": 8388608,
+      "applicationBodyBytes": 8388608,
+      "allRangeHashesMatched": true,
+      "kernelLaunches": 0,
+      "sdkImports": 0,
+      "browserClosed": true,
+      "serverClosed": true,
+      "outerPidAbsent": true,
+      "netlogSha256": "8f10ade65d92e4d38705a9fc4ab23c4f32cb3ccab26b6e8cc4c73920e11b82ae",
+      "sequence": [
+        {
+          "atMs": 0,
+          "start": 0,
+          "end": 1048575
+        },
+        {
+          "atMs": 273.175,
+          "start": 114294784,
+          "end": 115343359
+        },
+        {
+          "atMs": 390.605,
+          "start": 115343360,
+          "end": 116391935
+        },
+        {
+          "atMs": 391.07,
+          "start": 116391936,
+          "end": 120586239
+        },
+        {
+          "atMs": 506.105,
+          "start": 127926272,
+          "end": 128974847
+        }
+      ]
+    },
+    {
+      "attempt": "deeper-pure-keyed-parallel-2",
+      "receiptSha256": "387c1231f99dbf1179c4c8349551da8d97a9117c9f497f66431e69fc0356df8b",
+      "mode": "keyed",
+      "serial": false,
+      "sourcePins": {
+        "controllerSha256": "30af94cae520f3ceba46d1dd0cca11391a5c4143075a0f0e562227e9fabe5d95",
+        "serverSha256": "82864ad12faaedbd2b7ed4d95aab7fc62242a0f1dedc386fdba1e7a80e4c519f"
+      },
+      "outerBrowser": "159.0.8154.58",
+      "startedAt": "2026-12-11T21:49:36.578Z",
+      "finishedAt": "2026-12-11T21:49:37.927Z",
+      "imageSha256": "cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651",
+      "browserFetchCalls": 5,
+      "imageServerResponses": 5,
+      "partialImageResponses": 0,
+      "imageServerBodyBytes": 8388608,
+      "applicationBodyBytes": 8388608,
+      "allRangeHashesMatched": true,
+      "kernelLaunches": 0,
+      "sdkImports": 0,
+      "browserClosed": true,
+      "serverClosed": true,
+      "outerPidAbsent": true,
+      "netlogSha256": "60478d1e3f7cec11352c1feaac67032abc69799954fa14060540ded4856e9590",
+      "sequence": [
+        {
+          "atMs": 0,
+          "start": 0,
+          "end": 1048575
+        },
+        {
+          "atMs": 273.175,
+          "start": 114294784,
+          "end": 115343359
+        },
+        {
+          "atMs": 390.605,
+          "start": 115343360,
+          "end": 116391935
+        },
+        {
+          "atMs": 391.07,
+          "start": 116391936,
+          "end": 120586239
+        },
+        {
+          "atMs": 506.105,
+          "start": 127926272,
+          "end": 128974847
+        }
+      ]
+    },
+    {
+      "attempt": "deeper-pure-force-cache-serial-3",
+      "receiptSha256": "a5da37a21c4751d450963b2edf6e42bf7c6bcfb293bae06456c469b8462d401d",
+      "mode": "force-cache",
+      "serial": true,
+      "sourcePins": {
+        "controllerSha256": "30af94cae520f3ceba46d1dd0cca11391a5c4143075a0f0e562227e9fabe5d95",
+        "serverSha256": "82864ad12faaedbd2b7ed4d95aab7fc62242a0f1dedc386fdba1e7a80e4c519f"
+      },
+      "outerBrowser": "159.0.8154.58",
+      "startedAt": "2026-12-11T21:49:38.249Z",
+      "finishedAt": "2026-12-11T21:49:39.481Z",
+      "imageSha256": "cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651",
+      "browserFetchCalls": 5,
+      "imageServerResponses": 5,
+      "partialImageResponses": 0,
+      "imageServerBodyBytes": 8388608,
+      "applicationBodyBytes": 8388608,
+      "allRangeHashesMatched": true,
+      "kernelLaunches": 0,
+      "sdkImports": 0,
+      "browserClosed": true,
+      "serverClosed": true,
+      "outerPidAbsent": true,
+      "netlogSha256": "cc7e07afeee540d91096cc4563975c05edb345a2ffeb664ac59d2ed5a9ca8c1c",
+      "sequence": [
+        {
+          "atMs": 0,
+          "start": 0,
+          "end": 1048575
+        },
+        {
+          "atMs": 273.175,
+          "start": 114294784,
+          "end": 115343359
+        },
+        {
+          "atMs": 390.605,
+          "start": 115343360,
+          "end": 116391935
+        },
+        {
+          "atMs": 391.07,
+          "start": 116391936,
+          "end": 120586239
+        },
+        {
+          "atMs": 506.105,
+          "start": 127926272,
+          "end": 128974847
+        }
+      ]
+    },
+    {
+      "attempt": "deeper-pure-force-cache-parallel-4",
+      "receiptSha256": "f4cbf8d5a2dbf2cee242868c21021ad9d5d2a58881b0b35bdb104c8a59f4d746",
+      "mode": "force-cache",
+      "serial": false,
+      "sourcePins": {
+        "controllerSha256": "30af94cae520f3ceba46d1dd0cca11391a5c4143075a0f0e562227e9fabe5d95",
+        "serverSha256": "82864ad12faaedbd2b7ed4d95aab7fc62242a0f1dedc386fdba1e7a80e4c519f"
+      },
+      "outerBrowser": "159.0.8154.58",
+      "startedAt": "2026-12-11T21:49:39.766Z",
+      "finishedAt": "2026-12-11T21:49:41.112Z",
+      "imageSha256": "cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651",
+      "browserFetchCalls": 5,
+      "imageServerResponses": 6,
+      "partialImageResponses": 1,
+      "imageServerBodyBytes": 8650752,
+      "applicationBodyBytes": 8388608,
+      "allRangeHashesMatched": true,
+      "kernelLaunches": 0,
+      "sdkImports": 0,
+      "browserClosed": true,
+      "serverClosed": true,
+      "outerPidAbsent": true,
+      "netlogSha256": "1e8efabc4759b001e66de5cd1ed57f8e5f4f8928832e1a21987d4f49246c6b31",
+      "sequence": [
+        {
+          "atMs": 0,
+          "start": 0,
+          "end": 1048575
+        },
+        {
+          "atMs": 273.175,
+          "start": 114294784,
+          "end": 115343359
+        },
+        {
+          "atMs": 390.605,
+          "start": 115343360,
+          "end": 116391935
+        },
+        {
+          "atMs": 391.07,
+          "start": 116391936,
+          "end": 120586239
+        },
+        {
+          "atMs": 506.105,
+          "start": 127926272,
+          "end": 128974847
+        }
+      ]
+    }
+  ],
+  "filteredNetLog": {
+    "attempt": "deeper-pure-force-5-1",
+    "sha256": "a65229d54a2021da912831460a611049cf4c56325b110c6e8edc4b9c5a629698",
+    "selection": "Only URL_REQUEST source954 chosen by target Range and source90 ENTRY_DOOM; request/response headers are allowlisted. Background browser traffic is excluded.",
+    "requestSourceId": 954,
+    "sparseCacheEntrySourceId": 90,
+    "events": [
+      {
+        "atNetLogMs": 526371,
+        "relativeToRequestMs": 0,
+        "sourceId": 954,
+        "sourceType": "URL_REQUEST",
+        "event": "HTTP_CACHE_CALLER_REQUEST_HEADERS",
+        "phase": "PHASE_NONE",
+        "params": {
+          "headers": [
+            "range: bytes=127926272-128974847"
+          ]
+        }
+      },
+      {
+        "atNetLogMs": 526371,
+        "relativeToRequestMs": 0,
+        "sourceId": 954,
+        "sourceType": "URL_REQUEST",
+        "event": "HTTP_CACHE_GET_BACKEND",
+        "phase": "PHASE_BEGIN"
+      },
+      {
+        "atNetLogMs": 526371,
+        "relativeToRequestMs": 0,
+        "sourceId": 954,
+        "sourceType": "URL_REQUEST",
+        "event": "HTTP_CACHE_GET_BACKEND",
+        "phase": "PHASE_END"
+      },
+      {
+        "atNetLogMs": 526371,
+        "relativeToRequestMs": 0,
+        "sourceId": 954,
+        "sourceType": "URL_REQUEST",
+        "event": "HTTP_CACHE_OPEN_OR_CREATE_ENTRY",
+        "phase": "PHASE_BEGIN"
+      },
+      {
+        "atNetLogMs": 526371,
+        "relativeToRequestMs": 0,
+        "sourceId": 954,
+        "sourceType": "URL_REQUEST",
+        "event": "HTTP_CACHE_OPEN_OR_CREATE_ENTRY",
+        "phase": "PHASE_END",
+        "params": {
+          "result": "opened"
+        }
+      },
+      {
+        "atNetLogMs": 526371,
+        "relativeToRequestMs": 0,
+        "sourceId": 954,
+        "sourceType": "URL_REQUEST",
+        "event": "HTTP_CACHE_ADD_TO_ENTRY",
+        "phase": "PHASE_BEGIN"
+      },
+      {
+        "atNetLogMs": 526371,
+        "relativeToRequestMs": 0,
+        "sourceId": 954,
+        "sourceType": "URL_REQUEST",
+        "event": "HTTP_CACHE_ADD_TO_ENTRY",
+        "phase": "PHASE_END"
+      },
+      {
+        "atNetLogMs": 526371,
+        "relativeToRequestMs": 0,
+        "sourceId": 954,
+        "sourceType": "URL_REQUEST",
+        "event": "HTTP_CACHE_READ_INFO",
+        "phase": "PHASE_BEGIN"
+      },
+      {
+        "atNetLogMs": 526371,
+        "relativeToRequestMs": 0,
+        "sourceId": 954,
+        "sourceType": "URL_REQUEST",
+        "event": "HTTP_CACHE_READ_INFO",
+        "phase": "PHASE_END"
+      },
+      {
+        "atNetLogMs": 526371,
+        "relativeToRequestMs": 0,
+        "sourceId": 954,
+        "sourceType": "URL_REQUEST",
+        "event": "HTTP_STREAM_REQUEST_BOUND_TO_JOB",
+        "phase": "PHASE_NONE",
+        "params": {
+          "source_dependency": {
+            "id": 956,
+            "type": 17
+          }
+        }
+      },
+      {
+        "atNetLogMs": 526371,
+        "relativeToRequestMs": 0,
+        "sourceId": 954,
+        "sourceType": "URL_REQUEST",
+        "event": "HTTP_TRANSACTION_SEND_REQUEST_HEADERS",
+        "phase": "PHASE_NONE",
+        "params": {
+          "headers": [
+            "Range: bytes=127926272-128974847",
+            "If-Range: \"cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651\""
+          ]
+        }
+      },
+      {
+        "atNetLogMs": 526418,
+        "relativeToRequestMs": 47,
+        "sourceId": 954,
+        "sourceType": "URL_REQUEST",
+        "event": "HTTP_TRANSACTION_READ_RESPONSE_HEADERS",
+        "phase": "PHASE_NONE",
+        "params": {
+          "headers": [
+            "HTTP/1.1 206 Partial Content",
+            "ETag: \"cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651\"",
+            "Cache-Control: public, max-age=31536000, immutable",
+            "Content-Length: 1048576",
+            "Content-Range: bytes 127926272-128974847/213225472"
+          ]
+        }
+      },
+      {
+        "atNetLogMs": 526418,
+        "relativeToRequestMs": 47,
+        "sourceId": 954,
+        "sourceType": "URL_REQUEST",
+        "event": "HTTP_CACHE_WRITE_INFO",
+        "phase": "PHASE_BEGIN"
+      },
+      {
+        "atNetLogMs": 526418,
+        "relativeToRequestMs": 47,
+        "sourceId": 954,
+        "sourceType": "URL_REQUEST",
+        "event": "HTTP_CACHE_WRITE_INFO",
+        "phase": "PHASE_END"
+      },
+      {
+        "atNetLogMs": 526443,
+        "relativeToRequestMs": 72,
+        "sourceId": 90,
+        "sourceType": "MEMORY_CACHE_ENTRY",
+        "event": "ENTRY_DOOM",
+        "phase": "PHASE_NONE"
+      },
+      {
+        "atNetLogMs": 526444,
+        "relativeToRequestMs": 73,
+        "sourceId": 954,
+        "sourceType": "URL_REQUEST",
+        "event": "HTTP_CACHE_CALLER_REQUEST_HEADERS",
+        "phase": "PHASE_NONE",
+        "params": {
+          "headers": [
+            "range: bytes=127926272-128974847"
+          ]
+        }
+      },
+      {
+        "atNetLogMs": 526444,
+        "relativeToRequestMs": 73,
+        "sourceId": 954,
+        "sourceType": "URL_REQUEST",
+        "event": "HTTP_CACHE_GET_BACKEND",
+        "phase": "PHASE_BEGIN"
+      },
+      {
+        "atNetLogMs": 526444,
+        "relativeToRequestMs": 73,
+        "sourceId": 954,
+        "sourceType": "URL_REQUEST",
+        "event": "HTTP_CACHE_GET_BACKEND",
+        "phase": "PHASE_END"
+      },
+      {
+        "atNetLogMs": 526444,
+        "relativeToRequestMs": 73,
+        "sourceId": 954,
+        "sourceType": "URL_REQUEST",
+        "event": "HTTP_STREAM_REQUEST_BOUND_TO_JOB",
+        "phase": "PHASE_NONE",
+        "params": {
+          "source_dependency": {
+            "id": 1198,
+            "type": 17
+          }
+        }
+      },
+      {
+        "atNetLogMs": 526444,
+        "relativeToRequestMs": 73,
+        "sourceId": 954,
+        "sourceType": "URL_REQUEST",
+        "event": "HTTP_TRANSACTION_SEND_REQUEST_HEADERS",
+        "phase": "PHASE_NONE",
+        "params": {
+          "headers": [
+            "Range: bytes=127926272-128974847"
+          ]
+        }
+      },
+      {
+        "atNetLogMs": 526494,
+        "relativeToRequestMs": 123,
+        "sourceId": 954,
+        "sourceType": "URL_REQUEST",
+        "event": "HTTP_TRANSACTION_READ_RESPONSE_HEADERS",
+        "phase": "PHASE_NONE",
+        "params": {
+          "headers": [
+            "HTTP/1.1 206 Partial Content",
+            "ETag: \"cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651\"",
+            "Cache-Control: public, max-age=31536000, immutable",
+            "Content-Length: 1048576",
+            "Content-Range: bytes 127926272-128974847/213225472"
+          ]
+        }
+      }
+    ]
+  },
+  "sourceReview": {
+    "kind": "chromium-source-read-only-pin",
+    "tag": "159.0.8154.58",
+    "revision": "dddaafb376caed960222ec039fe068737c3bb2db",
+    "resolution": "git ls-remote https://github.com/chromium/chromium.git refs/tags/159.0.8154.58 returned this revision; raw tag and raw commit bytes matched",
+    "files": [
+      {
+        "path": "net/http/http_cache_transaction.cc",
+        "revisionURL": "https://raw.githubusercontent.com/chromium/chromium/dddaafb376caed960222ec039fe068737c3bb2db/net/http/http_cache_transaction.cc",
+        "tagURL": "https://raw.githubusercontent.com/chromium/chromium/159.0.8154.58/net/http/http_cache_transaction.cc",
+        "bytes": 171936,
+        "sha256": "420396c4af091d484d548ec5e35bb9c4826338a6b84f878b05f5e2e02d2aff09"
+      },
+      {
+        "path": "net/http/http_cache.cc",
+        "revisionURL": "https://raw.githubusercontent.com/chromium/chromium/dddaafb376caed960222ec039fe068737c3bb2db/net/http/http_cache.cc",
+        "tagURL": "https://raw.githubusercontent.com/chromium/chromium/159.0.8154.58/net/http/http_cache.cc",
+        "bytes": 71326,
+        "sha256": "857fd0aafdb1b32d6189314815c062592533a8548607c73f404050bafd317646"
+      }
+    ]
+  },
+  "interpretation": {
+    "observed": "One URL_REQUEST source954 sends target Range with If-Range, receives valid206, then sends same Range again without If-Range under new HTTP streamjob1198. Sparse cache entry90 is doomed25ms after firstheaders. All returned content is correct.",
+    "inferred": "Pinned source AddCacheLockTimeoutHandler applies25ms to partial transactions behind exclusive writer; timeout sendsERR_CACHE_LOCK_TIMEOUT through DoFinishHeadersComplete and restarts uncached in DoHeadersPhaseCannotProceed. NetLog does not directly log that internal result code, so this branch remains an inference.",
+    "notClaimed": "No packet-loss/TLS/CDN fault or established upstream correctness bug. These few fixed-request diagnostics do not measure whole-task speed."
+  }
+}

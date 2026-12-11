@@ -1,0 +1,120 @@
+{
+  "kind": "source-bound-selective-worker-read-plan-v1",
+  "phase": "boot",
+  "chunkSize": 262144,
+  "imageSha256": "cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651",
+  "imageBytes": 213225472,
+  "receiptSha256": "c211806208f09842bba85a95d44ee0d20e068947c35425f4efdebc3dddd3f4da",
+  "sourceArm": "sdk-latest",
+  "cutoffAt": "2026-12-11T20:12:16.505Z",
+  "boundary": "first-Linux-ready-event",
+  "completedResponses": 27,
+  "responseBytes": 9175040,
+  "chunks": 35,
+  "coveredBytes": 9175040,
+  "ranges": [
+    {
+      "start": 0,
+      "end": 262143
+    },
+    {
+      "start": 115081216,
+      "end": 115343359
+    },
+    {
+      "start": 115867648,
+      "end": 116129791
+    },
+    {
+      "start": 128188416,
+      "end": 128450559
+    },
+    {
+      "start": 117440512,
+      "end": 117702655
+    },
+    {
+      "start": 176685056,
+      "end": 176947199
+    },
+    {
+      "start": 131858432,
+      "end": 132382719
+    },
+    {
+      "start": 132644864,
+      "end": 132907007
+    },
+    {
+      "start": 132382720,
+      "end": 132644863
+    },
+    {
+      "start": 185860096,
+      "end": 186122239
+    },
+    {
+      "start": 189530112,
+      "end": 189792255
+    },
+    {
+      "start": 116129792,
+      "end": 117440511
+    },
+    {
+      "start": 175636480,
+      "end": 175898623
+    },
+    {
+      "start": 211288064,
+      "end": 211550207
+    },
+    {
+      "start": 185597952,
+      "end": 185860095
+    },
+    {
+      "start": 124518400,
+      "end": 124780543
+    },
+    {
+      "start": 262144,
+      "end": 1572863
+    },
+    {
+      "start": 119275520,
+      "end": 119537663
+    },
+    {
+      "start": 171966464,
+      "end": 172228607
+    },
+    {
+      "start": 171442176,
+      "end": 171966463
+    },
+    {
+      "start": 124256256,
+      "end": 124518399
+    },
+    {
+      "start": 191627264,
+      "end": 191889407
+    },
+    {
+      "start": 210763776,
+      "end": 211288063
+    },
+    {
+      "start": 126615552,
+      "end": 126877695
+    }
+  ],
+  "limitations": [
+    "Derived from one fixed offline workload; task plan is workload-specific and not generic browser demand.",
+    "Completed response ranges include read-ahead, not exact useful guest/file bytes.",
+    "Only valid for this exact immutable image and chunk size; controller must verify image SHA.",
+    "Warming uses HttpBase.read and can trigger unchanged adaptive read-ahead; actual transfer can exceed plan.",
+    "Preparation and all warm reads belong inside navigation timing; no HTTP-cache-hit assumption."
+  ]
+}

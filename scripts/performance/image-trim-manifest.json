@@ -1,0 +1,561 @@
+{
+  "schema": 1,
+  "kind": "fixed Chromium image administrative/state trim",
+  "sourceTar": {
+    "bytes": 564203520,
+    "sha256": "9b25afedfdf7f873cd61a3032135bc85e1117cfe566a252dfac5c5b64f23d890"
+  },
+  "adminSource": {
+    "repository": "https://github.com/mxschmitt/cdp-lab",
+    "commit": "7a2c08a33d46f9c52829c3de4bc61fe77680ea34",
+    "path": "tools/try-playwright-unkernel/performance-v2/inputs/minimal-os-admin-v1.json",
+    "sha256": "8a0194d267893eaa72259bd9a1085870572630beac7ea03eb995f1c5f0fa1714"
+  },
+  "packageStatePrefixes": [
+    "var/lib/dpkg",
+    "var/cache/debconf",
+    "var/lib/apt"
+  ],
+  "adminRows": [
+    {
+      "path": "etc/alternatives/editor",
+      "type": "link",
+      "uid": 0,
+      "gid": 0,
+      "mode": 511,
+      "target": "/usr/bin/vim.tiny"
+    },
+    {
+      "path": "etc/alternatives/ex",
+      "type": "link",
+      "uid": 0,
+      "gid": 0,
+      "mode": 511,
+      "target": "/usr/bin/vim.tiny"
+    },
+    {
+      "path": "etc/alternatives/rview",
+      "type": "link",
+      "uid": 0,
+      "gid": 0,
+      "mode": 511,
+      "target": "/usr/bin/vim.tiny"
+    },
+    {
+      "path": "etc/alternatives/vi",
+      "type": "link",
+      "uid": 0,
+      "gid": 0,
+      "mode": 511,
+      "target": "/usr/bin/vim.tiny"
+    },
+    {
+      "path": "etc/alternatives/view",
+      "type": "link",
+      "uid": 0,
+      "gid": 0,
+      "mode": 511,
+      "target": "/usr/bin/vim.tiny"
+    },
+    {
+      "path": "usr/bin/apt",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 67832,
+      "sha256": "e730b8e418bc5826eb9100e479b4e3296e30e597c53b6c9ce3631226e3d9c5dd"
+    },
+    {
+      "path": "usr/bin/apt-cache",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 133512,
+      "sha256": "d204f5be344d9129692844ce1590b0b1b7691adcc9cfb11cf577307be052b6cc"
+    },
+    {
+      "path": "usr/bin/apt-cdrom",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 67912,
+      "sha256": "633628bff9d81b67bbb87ca94f31065b6af3ca62f575a974e44c871e4f96b0a7"
+    },
+    {
+      "path": "usr/bin/apt-config",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 67832,
+      "sha256": "be26a131ad92fb3eb495f91cfb506f7b1c1b99fe6739148c5df0131fa58c4cc2"
+    },
+    {
+      "path": "usr/bin/apt-get",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 67912,
+      "sha256": "8124a02e29b28b0f0164a816f4b2ad5ceae457cfa49fe75d89dc5d4ff52754ef"
+    },
+    {
+      "path": "usr/bin/apt-mark",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 67912,
+      "sha256": "adcf769da85a7ca4256c150efe38e9cd4f5d7c6c50d886350098edd4ee05ecf4"
+    },
+    {
+      "path": "usr/bin/deb-systemd-helper",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 24358,
+      "sha256": "a895d5f077651960b6ca4ed9c53f8b36eae422ae170f61c972d0c6579e9f8732"
+    },
+    {
+      "path": "usr/bin/deb-systemd-invoke",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 7135,
+      "sha256": "92eadae89f4df4cd6088f6316f5390b685faf8d0e312a4e5af3a507caaf81bdb"
+    },
+    {
+      "path": "usr/bin/debconf",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 2870,
+      "sha256": "d5beef1820da2445e173c90ba14c535f566db12cd7de0cb3d4385a6aa4bcd8e3"
+    },
+    {
+      "path": "usr/bin/debconf-apt-progress",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 11846,
+      "sha256": "ab24031d661b531961bab055a344c97d66ded2718c9a4c48ddbe0392273897e0"
+    },
+    {
+      "path": "usr/bin/debconf-communicate",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 623,
+      "sha256": "95dd9cc45752692e9288eed9abf9d0bbd22bb78ffe59a78cbfcbe96cffefbba5"
+    },
+    {
+      "path": "usr/bin/debconf-copydb",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 1718,
+      "sha256": "02f27a04a3485f487e654051a4e72a806e9aff40ccf87934f896f59c29fd6db2"
+    },
+    {
+      "path": "usr/bin/debconf-escape",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 668,
+      "sha256": "b1e81e2ac04c2a6c286514f2f410c57b9ac6188ed33ed558722f3bc252e93e87"
+    },
+    {
+      "path": "usr/bin/debconf-set-selections",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 3216,
+      "sha256": "1f32e8a3daba11364b8f4ca795e1fad83b688f02ab27df8066f5c552d1070f98"
+    },
+    {
+      "path": "usr/bin/debconf-show",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 1825,
+      "sha256": "314fa1730e1efe15db17307848e7a53e450d0093009b6f1596cd3fe0ffec1b67"
+    },
+    {
+      "path": "usr/bin/dpkg",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 396184,
+      "sha256": "d8878dcd8949b2d18359b98082e18b2c3bb77f4cbe14e7a90f58b3fad2670e79"
+    },
+    {
+      "path": "usr/bin/dpkg-deb",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 199256,
+      "sha256": "496045198f358af6537c40a217ac56d43f14a36a8864778f4e6f5fc5bc6290c1"
+    },
+    {
+      "path": "usr/bin/dpkg-divert",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 199344,
+      "sha256": "d0b380f67dcf94e287b2c5d2ac6e2f681d8c28a6bd71f801c07d48a29b0a9186"
+    },
+    {
+      "path": "usr/bin/dpkg-maintscript-helper",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 21124,
+      "sha256": "164ae6cd468674eea2f5dd7208f9ebac191b20bb0c0ac726560eb313b798d577"
+    },
+    {
+      "path": "usr/bin/dpkg-query",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 199328,
+      "sha256": "a5377f6b04e6d251d013c13a2399cb83db8462bf249949b5d76ae0e22842e83a"
+    },
+    {
+      "path": "usr/bin/dpkg-realpath",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 67912,
+      "sha256": "5a4d4e036b38beb9c58b05e050a1edd1e860c83053d5532d0e52d633645b0094"
+    },
+    {
+      "path": "usr/bin/dpkg-split",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 199104,
+      "sha256": "00f9938db0c0e2017fdcfa9c5b849e4cefc547b5670b9774ab9816486eacf835"
+    },
+    {
+      "path": "usr/bin/dpkg-statoverride",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 133600,
+      "sha256": "59c09edb3cafa6f41bc7b8a9a8567871cd473ac6b97826cf2d1f278e29d120ac"
+    },
+    {
+      "path": "usr/bin/dpkg-trigger",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 133576,
+      "sha256": "6ea40fd05d74b1c9cab9ce6fb7ce19d26914fc813fbfc4f75fb68992e4023890"
+    },
+    {
+      "path": "usr/bin/perl",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 3813416,
+      "sha256": "b37d5994e1790b1901d23e3939278de303de0eec57b181da0d1ff3f5ca54f3bb"
+    },
+    {
+      "path": "usr/bin/perl5.40.1",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 3813416,
+      "sha256": "b37d5994e1790b1901d23e3939278de303de0eec57b181da0d1ff3f5ca54f3bb"
+    },
+    {
+      "path": "usr/bin/update-alternatives",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 67840,
+      "sha256": "35616ec58ba58f3fb8b4820bdf893c47a842d56684b3335ba6ebf6df86b27cc5"
+    },
+    {
+      "path": "usr/bin/vim.tiny",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 1881208,
+      "sha256": "09faf02acb7cf30026fc2b5578fbb26a550575088575820e0bf388218e298348"
+    },
+    {
+      "path": "usr/lib/apt/apt-extracttemplates",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 67912,
+      "sha256": "328ab803a27483ffcce51fb5d657845e459e6ca30b1663c136e96b218728d286"
+    },
+    {
+      "path": "usr/lib/apt/apt-helper",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 68064,
+      "sha256": "4a317aaf367a70deb4f784032f3c4ee969dd26b7f27b74b86aa9e8b49a6abf1f"
+    },
+    {
+      "path": "usr/lib/apt/apt.systemd.daily",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 16325,
+      "sha256": "4949c220a844071ee4709115aadfc00684578d5c7dda9c1b5a5c65a75de9d50f"
+    },
+    {
+      "path": "usr/lib/apt/methods/cdrom",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 133448,
+      "sha256": "854d5656de5ccbe4164aec9f99c335308a5d726aee2cce5c00adc7b33a9b8a74"
+    },
+    {
+      "path": "usr/lib/apt/methods/copy",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 67912,
+      "sha256": "4a7d9788ba85b46164c532e70039bdc0633498ca32a4ddd234ccc4315e5897d6"
+    },
+    {
+      "path": "usr/lib/apt/methods/file",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 67912,
+      "sha256": "4dfc67b5211783a5b9dfadcc5cca7d961d487043a118271352738eb57b65a6e0"
+    },
+    {
+      "path": "usr/lib/apt/methods/gpgv",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 133448,
+      "sha256": "a5b5a23148f782d614bfb926715e9801d3a92430c823d7411c8b3fb5578f1052"
+    },
+    {
+      "path": "usr/lib/apt/methods/http",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 264520,
+      "sha256": "8b1d01d3bf78606af1d150e1ff79537b8ffbcdb36ea891a7e26920fd50a95ab2"
+    },
+    {
+      "path": "usr/lib/apt/methods/https",
+      "type": "link",
+      "uid": 0,
+      "gid": 0,
+      "mode": 511,
+      "target": "http"
+    },
+    {
+      "path": "usr/lib/apt/methods/mirror",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 133448,
+      "sha256": "33678f68bc32e7a477d56678b871bc51027a2f03a118047c47ec498d442de373"
+    },
+    {
+      "path": "usr/lib/apt/methods/mirror+copy",
+      "type": "link",
+      "uid": 0,
+      "gid": 0,
+      "mode": 511,
+      "target": "mirror"
+    },
+    {
+      "path": "usr/lib/apt/methods/mirror+file",
+      "type": "link",
+      "uid": 0,
+      "gid": 0,
+      "mode": 511,
+      "target": "mirror"
+    },
+    {
+      "path": "usr/lib/apt/methods/mirror+http",
+      "type": "link",
+      "uid": 0,
+      "gid": 0,
+      "mode": 511,
+      "target": "mirror"
+    },
+    {
+      "path": "usr/lib/apt/methods/mirror+https",
+      "type": "link",
+      "uid": 0,
+      "gid": 0,
+      "mode": 511,
+      "target": "mirror"
+    },
+    {
+      "path": "usr/lib/apt/methods/rred",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 133448,
+      "sha256": "11813183837c7e8cb6b70be6485eeba66c2c3f61fd31e03aeb009725c5a2c6b8"
+    },
+    {
+      "path": "usr/lib/apt/methods/sqv",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 133504,
+      "sha256": "d1906dc9c1795947ea3913c9881728473b2fa277871605e516ab448e6209ff08"
+    },
+    {
+      "path": "usr/lib/apt/methods/store",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 133448,
+      "sha256": "4c425df32dbf1f912c02bb3de4fd6b8649bdadccbce9c46776181ad9a72199c6"
+    },
+    {
+      "path": "usr/lib/apt/planners/dump",
+      "type": "link",
+      "uid": 0,
+      "gid": 0,
+      "mode": 511,
+      "target": "../solvers/dump"
+    },
+    {
+      "path": "usr/lib/apt/solvers/dump",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 67832,
+      "sha256": "4fea760918fcdc82f1ac413c8023252ec8db53ea76989f28d1c2d5f5a0fb8fc4"
+    },
+    {
+      "path": "usr/lib/dpkg/methods/apt/install",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 2861,
+      "sha256": "810da1fcf97636219401c67e891a04a7a4f01b2a0d73fd60bf3bbbdfb3775f76"
+    },
+    {
+      "path": "usr/lib/dpkg/methods/apt/setup",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 7751,
+      "sha256": "8ed0cdf963b43429d845e8df810a4f8451560fcf16de84e1f6247e6e7e7e528f"
+    },
+    {
+      "path": "usr/lib/dpkg/methods/apt/update",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 1242,
+      "sha256": "605ae19f87289e8d4cdb80028dd071c4b3ea0e2e46da9ad697b6bd739ba4c6b3"
+    },
+    {
+      "path": "usr/sbin/dpkg-preconfigure",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 4563,
+      "sha256": "39577985ac160864db65d2efe65e411941010fd3facb5c6e07e9c5da26998fea"
+    },
+    {
+      "path": "usr/sbin/dpkg-reconfigure",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 4536,
+      "sha256": "8a7869c4c3efd0aa83a32e873b5bad435cc954080bb2490e605eb84096902343"
+    },
+    {
+      "path": "usr/sbin/pam-auth-update",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 21441,
+      "sha256": "861082578098d25ed7e02d7d7bab7287effc6a378d5e43a4631744f1665cf91e"
+    },
+    {
+      "path": "usr/sbin/pam_getenv",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 2890,
+      "sha256": "982cca7d6a9afe07d7ba3fc929082ef11ed1cadb88d253f6464bfc0a19730674"
+    },
+    {
+      "path": "usr/sbin/update-rc.d",
+      "type": "file",
+      "uid": 0,
+      "gid": 0,
+      "mode": 493,
+      "bytes": 18147,
+      "sha256": "9a85792c1ee2714d34ad2f0dac9becd987cbaedbfe25519dede7378e6c9ebbf1"
+    }
+  ],
+  "expectedRemovedEntries": 463,
+  "expectedRemovedRegularBytes": 18856700,
+  "expectedRetainedEntries": 5436,
+  "expectedRetainedRegularBytes": 540822675,
+  "scopeLoss": [
+    "Package management and Playwright install-deps",
+    "Perl",
+    "Tiny editor",
+    "Registered package/service/PAM administration utilities"
+  ],
+  "preservation": "All other source tar entries, bytes, owners, permissions, links and ordering remain unchanged; browser/runtime libraries, fonts, locales, Node runtime data, boot mountpoints and notices are retained."
+}

@@ -14,6 +14,12 @@ implementation details and verification status.
 The [readiness follow-up](results/READINESS.md) explains why image coverage is
 not a startup percentage.
 
+The [performance investigation](results/PERFORMANCE.md) traces delivery, boot,
+Playwright loading and execution, with image/compression/preload comparisons
+and confirmed cache/transport results. Its experimental branch includes a
+manual loopback viewer and reproducible measurement helpers. Those experiments
+have not automatically redeployed the public site.
+
 An isolated public experiment using the browser-local Chromium frontend from
 [`mxschmitt/try-playwright`](https://github.com/mxschmitt/try-playwright), source
 commit `60cffda55e2ce91cbde09777752c3712794fdb00`.

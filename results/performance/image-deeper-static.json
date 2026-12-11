@@ -1,0 +1,472 @@
+{
+  "kind": "deeper-image-static-analysis-and-native-preparation",
+  "version": 1,
+  "guestPerformanceMeasuredByThisEvidence": false,
+  "guestExecuted": false,
+  "originalImageUnchanged": true,
+  "stock": {
+    "imageBytes": 213225472,
+    "imageSha256": "cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651",
+    "sourceTarSha256": "9b25afedfdf7f873cd61a3032135bc85e1117cfe566a252dfac5c5b64f23d890"
+  },
+  "candidate": {
+    "kind": "explicitly-capability-reduced-English-Latin-Chromium-image",
+    "sourceTarSha256": "9b25afedfdf7f873cd61a3032135bc85e1117cfe566a252dfac5c5b64f23d890",
+    "helperSha256": "fb22542dd6c9e36b34e3b9e3d51a693459c2fa6f2bc7fa8ad63602228d4085fb",
+    "reusedHelperSha256": "218639e28e71842a9c7b8c83e14b5caf8889902072c8f2b4232fdc9e902d3965",
+    "manifestSha256": "db251116923d01bbfdcd3e37fa823ae78241f872beae0e0d620b74deeb07f9b4",
+    "mkfsSha256": "95d7fe9f35ffb7184cb5878ab3389c37c7d0c5288b94deef06d3b16ff1e6cddd",
+    "fsckSha256": "3fcbe7ee8e30aa1fa5d429d6575fb8920cc57ded9542b76be12035d09ef05fb5",
+    "startedAtUnix": 1797025668.6323073,
+    "finishedAtUnix": 1797025757.1594443,
+    "imageBytes": 184123392,
+    "imageSha256": "e4357350a1ef2f104e30f495b35ad68826f082bd7e89d9e0a3ac40f66b93ac89",
+    "retainedEntries": 5219,
+    "removedEntries": 680,
+    "removedRegularBytes": 80845116,
+    "retainedRegularBytes": 478834259,
+    "retainedOriginalTarMetadataAndBytesEqual": true,
+    "nativeFilesystemAndExtractedBytesPassed": true,
+    "newlyUnresolvedSymlinks": [],
+    "scopeLoss": [
+      "All administrative/package-management capabilities already removed by base trim.",
+      "Chromium packaged UI translations outside en-US/en-GB (document Unicode/Intl data remains, but full browser-locale qualification is not claimed).",
+      "IPA Japanese Gothic font and its alternative; Japanese glyph coverage/rendering can change.",
+      "General MIDI TimGM soundfont and its two alternatives; MIDI synthesis can change."
+    ],
+    "inputTarSha256": "bd540c5b254fd677abd6c2309b7554f9abc09d28f0969521b2ca6415570b907c",
+    "inputTarBytes": 482631680
+  },
+  "candidateCommands": [
+    {
+      "operation": "mkfs-zstd9-128KiB",
+      "exit": 0,
+      "elapsedSeconds": 83.42847597499997
+    },
+    {
+      "operation": "full-native-extract",
+      "exit": 0,
+      "elapsedSeconds": 0.8162983040000427
+    }
+  ],
+  "candidateInodeReconciliation": {
+    "kind": "EROFS-vs-input-tar-inode-reconciliation",
+    "imageSha256": "e4357350a1ef2f104e30f495b35ad68826f082bd7e89d9e0a3ac40f66b93ac89",
+    "inputTarSha256": "bd540c5b254fd677abd6c2309b7554f9abc09d28f0969521b2ca6415570b907c",
+    "inspectorSourceSha256": "4066151c433592ff8e9f898d48ed44f311ec84be97e32703f69c989ccb023c46",
+    "entries": 5219,
+    "checked": [
+      "uid",
+      "gid",
+      "mode",
+      "type",
+      "regular-file size"
+    ],
+    "mismatches": [],
+    "success": true,
+    "guestExecuted": false
+  },
+  "rawReceipts": [
+    {
+      "basename": "minimal-english-latin-v1/receipt.json",
+      "sha256": "5427e4e555c92e98b867ab88ee920b7adff6ebece13a8418a4665f40d4339321"
+    },
+    {
+      "basename": "minimal-english-latin-v1/inode-reconciliation.json",
+      "sha256": "8f70c6dc08a90723ab05d82d8ca6f84dd56572fca01c0cba655073128da81d5f"
+    },
+    {
+      "basename": "minimal-english-latin-v1/removed.json",
+      "sha256": "c5d0c117e90dc9c231deb4bf22329f952ca53016b32f857c40ecc5066e6ee30f"
+    },
+    {
+      "basename": "offline-image-audit.json",
+      "sha256": "20ab7706387dfa3ff29e1f6165a439d850539f9b1188cb56d467791dadd35f50"
+    },
+    {
+      "basename": "chromium-font-cache-static.json",
+      "sha256": "5b15d1e0a035fe07a288c8e31c1c47ac73ca3bef3d18d32d163ab1a42f610f33"
+    },
+    {
+      "basename": "recompression.json",
+      "sha256": "96568cbc270e34e12b2a40c9af2968a930f985e3a69c475a50ac0daaef40b66e"
+    }
+  ],
+  "stockPhysicalRangeAnalysis": {
+    "receiptName": "image-cohort-sdk-latest-1",
+    "receiptSha256": "2fba47366b131c2cd8f9e1144b23dd0c0dddd8910c308dc586598ba03c7fe851",
+    "readyUniqueBodies": 8126464,
+    "firstUniqueBodies": 141819904,
+    "hotFiles": [
+      {
+        "path": "opt/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell",
+        "logical_bytes": 197791120,
+        "on_disk_bytes": 80224256,
+        "readyFetchedPhysicalBytes": 995328,
+        "firstFetchedPhysicalBytes": 77602816
+      },
+      {
+        "path": "usr/lib/aarch64-linux-gnu/libnode.so.115",
+        "logical_bytes": 50544192,
+        "on_disk_bytes": 15355904,
+        "readyFetchedPhysicalBytes": 0,
+        "firstFetchedPhysicalBytes": 11685888
+      },
+      {
+        "path": "usr/lib/aarch64-linux-gnu/libicudata.so.76.1",
+        "logical_bytes": 31917696,
+        "on_disk_bytes": 12238848,
+        "readyFetchedPhysicalBytes": 0,
+        "firstFetchedPhysicalBytes": 3325952
+      },
+      {
+        "path": "opt/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/libvk_swiftshader.so",
+        "logical_bytes": 16917464,
+        "on_disk_bytes": 6295552,
+        "readyFetchedPhysicalBytes": 0,
+        "firstFetchedPhysicalBytes": 6295552
+      },
+      {
+        "path": "opt/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/icudtl.dat",
+        "logical_bytes": 10822000,
+        "on_disk_bytes": 4632576,
+        "readyFetchedPhysicalBytes": 0,
+        "firstFetchedPhysicalBytes": 2273280
+      },
+      {
+        "path": "opt/node_modules/playwright-core/lib/coreBundle.js",
+        "logical_bytes": 3585406,
+        "on_disk_bytes": 630784,
+        "readyFetchedPhysicalBytes": 0,
+        "firstFetchedPhysicalBytes": 630784
+      },
+      {
+        "path": "opt/node_modules/playwright-core/lib/utilsBundle.js",
+        "logical_bytes": 3085095,
+        "on_disk_bytes": 557056,
+        "readyFetchedPhysicalBytes": 0,
+        "firstFetchedPhysicalBytes": 557056
+      },
+      {
+        "path": "usr/share/fonts/opentype/ipafont-gothic/ipag.ttf",
+        "logical_bytes": 6235344,
+        "on_disk_bytes": 4112384,
+        "readyFetchedPhysicalBytes": 0,
+        "firstFetchedPhysicalBytes": 4112384
+      },
+      {
+        "path": "usr/share/sounds/sf2/TimGM6mb.sf2",
+        "logical_bytes": 5969788,
+        "on_disk_bytes": 5603328,
+        "readyFetchedPhysicalBytes": 0,
+        "firstFetchedPhysicalBytes": 622592
+      },
+      {
+        "path": "usr/lib/aarch64-linux-gnu/lapack/liblapack.so.3.12.1",
+        "logical_bytes": 5773168,
+        "on_disk_bytes": 3219456,
+        "readyFetchedPhysicalBytes": 0,
+        "firstFetchedPhysicalBytes": 0
+      },
+      {
+        "path": "usr/lib/kw/xwayland-satellite",
+        "logical_bytes": 4586848,
+        "on_disk_bytes": 1908736,
+        "readyFetchedPhysicalBytes": 0,
+        "firstFetchedPhysicalBytes": 0
+      },
+      {
+        "path": "usr/bin/perl",
+        "logical_bytes": 3813416,
+        "on_disk_bytes": 1200128,
+        "readyFetchedPhysicalBytes": 0,
+        "firstFetchedPhysicalBytes": 0
+      }
+    ],
+    "nonEnglishSubstantiveLocaleFiles": {
+      "count": 53,
+      "logicalBytes": 49780422,
+      "onDiskBytes": 13082624,
+      "firstFetchedPhysicalBytes": 45056
+    },
+    "scope": "Physical extents intersect accepted HTTP range prefixes; these are not file-open witnesses and can include adjacent read-ahead."
+  },
+  "fontCacheStatic": {
+    "kind": "static-Chromium-font-cache-format-observation",
+    "fileSha256": "0f696dbaf73f8cfe8e387a5f41e2ff822b96526d57d8aac952f10899ff59d29e",
+    "hasFontconfigNeeded": false,
+    "cacheFilenameStrings": [
+      {
+        "needle": "-le64.cache-8",
+        "count": 0,
+        "firstOffset": -1
+      },
+      {
+        "needle": "-le64.cache-9",
+        "count": 0,
+        "firstOffset": -1
+      },
+      {
+        "needle": "-le64.cache-12",
+        "count": 1,
+        "firstOffset": 16891085
+      }
+    ],
+    "guestExecuted": false,
+    "runtimeFontOpenPathsCaptured": false
+  },
+  "installedFontCacheRows": [
+    {
+      "path": "var/cache/fontconfig/0bd3dc0958fa2205aaaa8ebb13e2872b-le64.cache-9",
+      "directory": "/usr/share/fonts/truetype/noto",
+      "directoryExists": false,
+      "directoryMtime": null,
+      "checksumSeconds": 1795905357,
+      "checksumNanoseconds": 787000000
+    },
+    {
+      "path": "var/cache/fontconfig/3047814df9a2f067bd2d96a2b9c36e5a-le64.cache-9",
+      "directory": "/usr/share/fonts/truetype/liberation",
+      "directoryExists": true,
+      "directoryMtime": 0,
+      "checksumSeconds": 1795905353,
+      "checksumNanoseconds": 447000000
+    },
+    {
+      "path": "var/cache/fontconfig/3830d5c3ddfd5cd38a049b759396e72e-le64.cache-9",
+      "directory": "/usr/share/fonts",
+      "directoryExists": true,
+      "directoryMtime": 0,
+      "checksumSeconds": 1795905494,
+      "checksumNanoseconds": 317000000
+    },
+    {
+      "path": "var/cache/fontconfig/4c599c202bc5c08e2d34565a40eac3b2-le64.cache-9",
+      "directory": "/usr/local/share/fonts",
+      "directoryExists": true,
+      "directoryMtime": 0,
+      "checksumSeconds": 1794787200,
+      "checksumNanoseconds": 0
+    },
+    {
+      "path": "var/cache/fontconfig/4d6aee6d44eccb37054d3216e945f618-le64.cache-9",
+      "directory": "/usr/share/fonts/opentype/ipafont-gothic",
+      "directoryExists": true,
+      "directoryMtime": 0,
+      "checksumSeconds": 1795905341,
+      "checksumNanoseconds": 367000000
+    },
+    {
+      "path": "var/cache/fontconfig/573ec803664ed168555e0e8b6d0f0c7f-le64.cache-9",
+      "directory": "/usr/share/fonts/opentype",
+      "directoryExists": true,
+      "directoryMtime": 0,
+      "checksumSeconds": 1795905358,
+      "checksumNanoseconds": 87000000
+    },
+    {
+      "path": "var/cache/fontconfig/6333f38776742d18e214673cd2c24e34-le64.cache-9",
+      "directory": "/usr/share/fonts/X11/encodings/large",
+      "directoryExists": false,
+      "directoryMtime": null,
+      "checksumSeconds": 1795905494,
+      "checksumNanoseconds": 637000000
+    },
+    {
+      "path": "var/cache/fontconfig/707971e003b4ae6c8121c3a920e507f5-le64.cache-9",
+      "directory": "/usr/share/fonts/X11/encodings",
+      "directoryExists": false,
+      "directoryMtime": null,
+      "checksumSeconds": 1795905494,
+      "checksumNanoseconds": 637000000
+    },
+    {
+      "path": "var/cache/fontconfig/7ef2298fde41cc6eeb7af42e48b7d293-le64.cache-9",
+      "directory": "/usr/share/fonts/truetype",
+      "directoryExists": true,
+      "directoryMtime": 0,
+      "checksumSeconds": 1795905501,
+      "checksumNanoseconds": 977000000
+    },
+    {
+      "path": "var/cache/fontconfig/99e8ed0e538f840c565b6ed5dad60d56-le64.cache-9",
+      "directory": "/usr/share/fonts/truetype/wqy",
+      "directoryExists": false,
+      "directoryMtime": null,
+      "checksumSeconds": 1795905363,
+      "checksumNanoseconds": 177000000
+    },
+    {
+      "path": "var/cache/fontconfig/bb9ef35e7661cc55c3d6e0d2d8cc2051-le64.cache-9",
+      "directory": "/usr/share/fonts/opentype/unifont",
+      "directoryExists": false,
+      "directoryMtime": null,
+      "checksumSeconds": 1795905359,
+      "checksumNanoseconds": 277000000
+    },
+    {
+      "path": "var/cache/fontconfig/c855463f699352c367813e37f3f70ea7-le64.cache-9",
+      "directory": "/usr/share/fonts/X11",
+      "directoryExists": false,
+      "directoryMtime": null,
+      "checksumSeconds": 1795905494,
+      "checksumNanoseconds": 917000000
+    },
+    {
+      "path": "var/cache/fontconfig/d52a8644073d54c13679302ca1180695-le64.cache-9",
+      "directory": "/usr/share/fonts/truetype/freefont",
+      "directoryExists": false,
+      "directoryMtime": null,
+      "checksumSeconds": 1795905352,
+      "checksumNanoseconds": 557000000
+    },
+    {
+      "path": "var/cache/fontconfig/d589a48862398ed80a3d6066f4f56f4c-le64.cache-9",
+      "directory": "/usr/share/fonts/truetype/dejavu",
+      "directoryExists": true,
+      "directoryMtime": 0,
+      "checksumSeconds": 1794787200,
+      "checksumNanoseconds": 0
+    },
+    {
+      "path": "var/cache/fontconfig/da82082e1ef13c4097208324d67c180c-le64.cache-9",
+      "directory": "/usr/share/fonts/opentype/tlwg",
+      "directoryExists": false,
+      "directoryMtime": null,
+      "checksumSeconds": 1795905357,
+      "checksumNanoseconds": 977000000
+    },
+    {
+      "path": "var/cache/fontconfig/e13b20fdb08344e0e664864cc2ede53d-le64.cache-9",
+      "directory": "/usr/share/fonts/X11/Type1",
+      "directoryExists": false,
+      "directoryMtime": null,
+      "checksumSeconds": 1795905495,
+      "checksumNanoseconds": 37000000
+    },
+    {
+      "path": "var/cache/fontconfig/fe547fea3a41b43a38975d292a2b19c7-le64.cache-9",
+      "directory": "/usr/share/fonts/X11/util",
+      "directoryExists": false,
+      "directoryMtime": null,
+      "checksumSeconds": 1795905494,
+      "checksumNanoseconds": 797000000
+    }
+  ],
+  "fontCacheSource": [
+    {
+      "source": "https://raw.githubusercontent.com/fontconfig/fontconfig/2.15.0/src/fccache.c",
+      "sha256": "03c0ca680c44d47c15325670432bf27f2d1566fcf5769629174dac9c5a659061",
+      "bytes": 43100
+    },
+    {
+      "source": "https://raw.githubusercontent.com/fontconfig/fontconfig/2.15.0/src/fcint.h",
+      "sha256": "9f0ef447df5ca472321387fdcbc524c027dbb36aa20d72d6a0ceb29643dcfe38",
+      "bytes": 35736
+    }
+  ],
+  "fontTimestampHypothesisRejected": {
+    "reason": "Fontconfig2.15.0 FcCacheTimeValid accepts directory st_mtime==0, so source timestamp mismatches alone do not prove invalidation.",
+    "sourceFile": "src/fccache.c",
+    "lines": [
+      813,
+      846
+    ]
+  },
+  "fontCacheOpenWitnessStillMissing": true,
+  "wholeImageRecompression": {
+    "kind": "whole-image-recompression-only-no-browser-or-guest",
+    "sourceSha256": "cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651",
+    "node": "v24.15.0",
+    "rows": [
+      {
+        "codec": "gzip-6",
+        "sourceBytes": 213225472,
+        "encodedBytes": 206232202,
+        "sha256": "af5f8ec5031f51a337183ec39b9a619f76ef5307ff6b2df0d1b7bef13880ffbd",
+        "elapsedMs": 4937.729773,
+        "cpu": {
+          "user": 4860344,
+          "system": 212565
+        }
+      },
+      {
+        "codec": "brotli-4",
+        "sourceBytes": 213225472,
+        "encodedBytes": 203992923,
+        "sha256": "15bf6d57c6625e7632e7269f08a83802938ff2221d984aaf40781c759ffd11e5",
+        "elapsedMs": 1446.6431930000008,
+        "cpu": {
+          "user": 1331203,
+          "system": 222345
+        }
+      }
+    ]
+  },
+  "officialHeadlessAlreadyPresent": {
+    "browserCacheDirectory": "chromium_headless_shell-1248",
+    "executable": "opt/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell",
+    "playwrightVersion": "1.64.1",
+    "revision": "1248",
+    "browserVersion": "156.0.8078.4",
+    "playwrightSourceRevision": "cfe490d941f992655948eee8fd4fd94e1c4234bf",
+    "imageBrowsersJsonMatchesOfficial": true,
+    "browsersJsonSha256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+    "headlessArchiveSha256RetainedFromAssembly": "81ab9d4d3c301dc5fdfb6c541b9e6632b16fc819a6a854460f40a76fe2b2c476",
+    "fullChromeCacheAbsent": true,
+    "archiveBodyDownloadedByThisCheck": false,
+    "noElfDebugOrSymtabSectionsObserved": true,
+    "sourceReads": [
+      {
+        "file": "packages/playwright-core/browsers.json",
+        "url": "https://raw.githubusercontent.com/microsoft/playwright/cfe490d941f992655948eee8fd4fd94e1c4234bf/packages/playwright-core/browsers.json",
+        "bytes": 1135,
+        "sha256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf"
+      },
+      {
+        "file": "packages/playwright-core/src/server/chromium/chromium.ts",
+        "url": "https://raw.githubusercontent.com/microsoft/playwright/cfe490d941f992655948eee8fd4fd94e1c4234bf/packages/playwright-core/src/server/chromium/chromium.ts",
+        "bytes": 24158,
+        "sha256": "9fe3ffe11e57d54564a9ea360efc6f39fa8c9395c338299844acb917f2b3dd47"
+      },
+      {
+        "file": "packages/playwright-core/src/server/registry/index.ts",
+        "url": "https://raw.githubusercontent.com/microsoft/playwright/cfe490d941f992655948eee8fd4fd94e1c4234bf/packages/playwright-core/src/server/registry/index.ts",
+        "bytes": 60465,
+        "sha256": "7bcd944fbbdd91bd6e793dc412213c5c4a0e2f888f5e57b1a595a93df1ca783b"
+      }
+    ],
+    "archiveHeads": [
+      {
+        "name": "headless-shell",
+        "url": "https://cdn.playwright.dev/builds/cft/156.0.8078.4/linux-arm64/chrome-headless-shell-linux-arm64.zip",
+        "method": "HEAD",
+        "status": 200,
+        "finalUrl": "https://storage.googleapis.com/chrome-for-testing-public/156.0.8078.4/linux-arm64/chrome-headless-shell-linux-arm64.zip",
+        "headers": {
+          "Content-Type": "application/zip",
+          "Last-Modified": "Wed, 30 Sep 2026 00:56:41 GMT",
+          "ETag": "\"63b26311b6302847696403687b354cd5\"",
+          "Accept-Ranges": "bytes",
+          "Content-Length": "125711061"
+        }
+      },
+      {
+        "name": "full-chrome",
+        "url": "https://cdn.playwright.dev/builds/cft/156.0.8078.4/linux-arm64/chrome-linux-arm64.zip",
+        "method": "HEAD",
+        "status": 200,
+        "finalUrl": "https://storage.googleapis.com/chrome-for-testing-public/156.0.8078.4/linux-arm64/chrome-linux-arm64.zip",
+        "headers": {
+          "Content-Type": "application/zip",
+          "Last-Modified": "Wed, 30 Sep 2026 00:56:10 GMT",
+          "ETag": "\"944bc435068c79b84970c5b3c27c6ec9\"",
+          "Accept-Ranges": "bytes",
+          "Content-Length": "199750508"
+        }
+      }
+    ],
+    "officialReadReceiptSha256": "1dc2ab8aadc5d810c581c7178365cd3c5d590e997719298f987b3ab3870a11de",
+    "scope": "No alternative browser build, feature compatibility or speed benchmark was performed by these source/HEAD reads."
+  }
+}

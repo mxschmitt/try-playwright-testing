@@ -11,3 +11,6 @@ tools/unkernel/node_modules/
 *.erofs
 *.tar
 *.tgz
+
+# Native image preparation helpers.
+__pycache__/
