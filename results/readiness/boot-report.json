@@ -1,0 +1,164 @@
+{
+  "version": 2,
+  "exportedAt": "2026-12-11T19:31:09.967Z",
+  "mode": "ready",
+  "label": "Ready to run",
+  "startedAt": 1797017461473,
+  "phaseAt": 1797017467096,
+  "runs": 0,
+  "kernel": {
+    "loaded": 11328192,
+    "stage": "start"
+  },
+  "image": {
+    "received": 9175040,
+    "covered": 9175040,
+    "requests": 27,
+    "active": 0,
+    "errors": 0,
+    "available": true,
+    "total": 213225472
+  },
+  "rows": [
+    {
+      "id": 1,
+      "phase": "session-config-loading",
+      "label": "Loading execution settings",
+      "elapsedMs": 1,
+      "at": 1797017461473,
+      "scope": "boot"
+    },
+    {
+      "id": 2,
+      "phase": "session-boot-start",
+      "label": "Preparing the browser runtime",
+      "elapsedMs": 102,
+      "at": 1797017461575,
+      "scope": "boot"
+    },
+    {
+      "id": 3,
+      "phase": "session-sdk-loading",
+      "label": "Loading browser runtime SDK",
+      "elapsedMs": 102,
+      "at": 1797017461575,
+      "scope": "boot"
+    },
+    {
+      "id": 4,
+      "phase": "session-sdk-loaded",
+      "label": "Checking browser capabilities",
+      "elapsedMs": 351,
+      "at": 1797017461824,
+      "scope": "boot"
+    },
+    {
+      "id": 5,
+      "phase": "image-observer",
+      "label": "Image stream observer connected",
+      "elapsedMs": 354,
+      "at": 1797017461827,
+      "scope": "boot"
+    },
+    {
+      "id": 6,
+      "phase": "kernel:compile",
+      "label": "Compiling the Linux kernel",
+      "elapsedMs": 360,
+      "at": 1797017461833,
+      "scope": "boot",
+      "data": {}
+    },
+    {
+      "id": 7,
+      "phase": "kernel:worker",
+      "label": "Starting the Linux worker",
+      "elapsedMs": 380,
+      "at": 1797017461853,
+      "scope": "boot",
+      "data": {}
+    },
+    {
+      "id": 8,
+      "phase": "kernel:download",
+      "label": "Downloading the Linux runtime",
+      "elapsedMs": 848,
+      "at": 1797017462321,
+      "scope": "boot",
+      "data": {
+        "what": "kernel",
+        "total": 0
+      }
+    },
+    {
+      "id": 9,
+      "phase": "kernel:compiled",
+      "label": "Linux kernel compiled",
+      "elapsedMs": 1119,
+      "at": 1797017462592,
+      "scope": "boot",
+      "data": {}
+    },
+    {
+      "id": 10,
+      "phase": "kernel:memory",
+      "label": "Preparing guest memory",
+      "elapsedMs": 4998,
+      "at": 1797017466471,
+      "scope": "boot",
+      "data": {}
+    },
+    {
+      "id": 11,
+      "phase": "kernel:instantiate",
+      "label": "Creating the Linux instance",
+      "elapsedMs": 4998,
+      "at": 1797017466471,
+      "scope": "boot",
+      "data": {}
+    },
+    {
+      "id": 12,
+      "phase": "kernel:start",
+      "label": "Booting Linux",
+      "elapsedMs": 5018,
+      "at": 1797017466491,
+      "scope": "boot",
+      "data": {}
+    },
+    {
+      "id": 13,
+      "phase": "session_kernel_created",
+      "label": "Waiting for Linux command readiness",
+      "elapsedMs": 5056,
+      "at": 1797017466529,
+      "scope": "boot"
+    },
+    {
+      "id": 14,
+      "phase": "session-ready",
+      "label": "Ready to run",
+      "elapsedMs": 5623,
+      "at": 1797017467096,
+      "scope": "boot"
+    }
+  ],
+  "logs": [],
+  "programTimings": [],
+  "droppedRows": 0,
+  "sessionId": "48a37339-42ad-4cfb-b045-040e699d8bc7",
+  "cpus": 4,
+  "memoryMiB": 2048,
+  "transport": "shared",
+  "bootMs": 5623,
+  "environment": {
+    "crossOriginIsolated": true,
+    "serviceWorker": true,
+    "hardwareConcurrency": 64,
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "clock": "Outer-page observation clock, milliseconds since preparation or Run start.",
+  "programStage": "Program stage and console.time durations are reported by the guest program, independently of the outer-page clock.",
+  "imageAccounting": "Per-session response bytes include repeated/cache-served reads; covered bytes count unique completed file ranges, not network traffic. Linux does not require the entire image before boot.",
+  "privacy": "Does not include source code, stdout, screenshots or credentials."
+}

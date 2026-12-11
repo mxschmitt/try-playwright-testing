@@ -1,0 +1,206 @@
+{
+  "kind": "derived-readiness-display-qualification",
+  "source": "f73114b71f6c782b4e2aad10dcc7bb766c1a0c00",
+  "workflowRunId": 48858119932,
+  "startedAt": "2026-12-11T19:31:00.020Z",
+  "finishedAt": "2026-12-11T19:31:37.715Z",
+  "outerBrowser": "159.0.8154.58",
+  "deployment": {
+    "controllerURL": "https://mxschmitt.github.io/try-playwright-testing/coi-serviceworker.js?v=f73114b71f6c782b4e2aad10dcc7bb766c1a0c00",
+    "footerCommit": "f73114b71f6c782b4e2aad10dcc7bb766c1a0c00",
+    "crossOriginIsolated": true,
+    "devicePixelRatio": 2,
+    "theme": "dark"
+  },
+  "success": true,
+  "harnessSha256": "1785ee3174a6a400a69707150f1c78cbf13224ad1d3f96f0fbb8f4cf2f56b487",
+  "localCompleteReceiptSha256": "a6568a99db27da73c386501aeac94c4a9acb4abe29b3e1345cbb50b689780c2c",
+  "baseline": {
+    "source": "8a5ec92336d7d56fbad970d1fd663e331bd570ad",
+    "idleImage": {
+      "received": 9175040,
+      "covered": 9175040,
+      "requests": 27,
+      "active": 0,
+      "errors": 0,
+      "available": true,
+      "total": 213225472
+    },
+    "runImage": {
+      "received": 142344192,
+      "covered": 142344192,
+      "requests": 287,
+      "active": 0,
+      "errors": 0,
+      "available": true,
+      "total": 213225472
+    },
+    "png": {
+      "bytes": 7427,
+      "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+    },
+    "localCompleteReceiptSha256": "c7c0a9d4dbb186ebc83539e877b294defea1151bcb837d0d45db63a80c1d6af7",
+    "browserClosed": true,
+    "outerPidAbsent": true
+  },
+  "ready": {
+    "at": "2026-12-11T19:31:07.111Z",
+    "mode": "ready",
+    "headline": "Ready to run",
+    "visibleText": "BROWSER RUNTIME\n\nReady to run\n\nBooted in 5.6 s\nReset Linux\n01 Load runtime\n02 Boot Linux\n03 Click Run\n\nStartup is complete. Click Run to execute the code in the editor.\n\nRun code\nNo programs run yet\nShow timing timeline",
+    "detailsOpen": false,
+    "visibleProgressbars": 0,
+    "imageCoverageVisible": false,
+    "runCodeEnabled": true,
+    "promptVisible": true
+  },
+  "idle": {
+    "durationMs": 2500,
+    "samples": 5,
+    "programSpawns": 0,
+    "programRunStarts": 0
+  },
+  "bootImage": {
+    "received": 9175040,
+    "covered": 9175040,
+    "requests": 27,
+    "active": 0,
+    "errors": 0,
+    "available": true,
+    "total": 213225472
+  },
+  "runImage": {
+    "received": 141819904,
+    "covered": 141819904,
+    "requests": 286,
+    "active": 0,
+    "errors": 0,
+    "available": true,
+    "total": 213225472
+  },
+  "run": {
+    "trigger": "inline Run code button",
+    "sessionId": "48a37339-42ad-4cfb-b045-040e699d8bc7",
+    "runId": "37d9165e-5edc-4f79-9b47-708a1566adf2",
+    "pid": 131,
+    "png": {
+      "width": 1280,
+      "height": 720,
+      "bytes": 7427,
+      "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+    },
+    "exitCode": 0,
+    "sameLinuxAsBoot": true
+  },
+  "programTimings": [
+    {
+      "label": "Load Playwright",
+      "durationMs": 11450
+    },
+    {
+      "label": "Launch Chromium",
+      "durationMs": 3425
+    },
+    {
+      "label": "Create page",
+      "durationMs": 1353
+    },
+    {
+      "label": "Page content and click",
+      "durationMs": 1881
+    },
+    {
+      "label": "Take screenshot",
+      "durationMs": 514.435
+    },
+    {
+      "label": "Close Chromium",
+      "durationMs": 431.995
+    }
+  ],
+  "layoutChecks": [
+    {
+      "label": "desktop-closed",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "expanded": false,
+      "samples": 41,
+      "minimumVisibleEditorPx": 236,
+      "maximumOscillationPx": {
+        "width": 0,
+        "height": 0,
+        "top": 0.0
+      },
+      "fontSizes": [
+        "12px"
+      ]
+    },
+    {
+      "label": "desktop-open",
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "expanded": true,
+      "samples": 41,
+      "minimumVisibleEditorPx": 220,
+      "maximumOscillationPx": {
+        "width": 0,
+        "height": 0,
+        "top": 0.0
+      },
+      "fontSizes": [
+        "12px"
+      ]
+    },
+    {
+      "label": "mobile-closed",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "expanded": false,
+      "samples": 41,
+      "minimumVisibleEditorPx": 220,
+      "maximumOscillationPx": {
+        "width": 0,
+        "height": 0,
+        "top": 0
+      },
+      "fontSizes": [
+        "12px"
+      ]
+    },
+    {
+      "label": "mobile-open",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "expanded": true,
+      "samples": 40,
+      "minimumVisibleEditorPx": 220,
+      "maximumOscillationPx": {
+        "width": 0,
+        "height": 0,
+        "top": 0
+      },
+      "fontSizes": [
+        "12px"
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "executionServiceRequests": 0,
+  "cleanup": {
+    "browserClosed": true,
+    "outerPidAbsent": true
+  },
+  "limitations": [
+    "Actual guest qualification is Linux Chrome with desktop/mobile viewports, not physical mobile or macOS testing.",
+    "These checks establish readiness presentation and execution integration, not a performance or memory-leak benchmark.",
+    "Complete raw receipts remain in ignored local storage; this file is a derived summary."
+  ]
+}

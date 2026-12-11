@@ -1,5 +1,9 @@
 # Theme and live progress follow-up
 
+The later [readiness follow-up](READINESS.md) replaces the main-view image
+coverage bar with an explicit ready prompt. Measurements below retain their
+original tested source.
+
 The implementation adds a persistent System/Light/Dark selector, matching Monaco
 and terminal colors, responsive panels and an editor minimum height while debug
 information is open. The theme preference is applied before the app bundle runs.
