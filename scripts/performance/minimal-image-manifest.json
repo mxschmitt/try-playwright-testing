@@ -1,0 +1,40 @@
+{
+  "kind": "explicitly-capability-reduced-English-Latin-Chromium-image",
+  "version": 1,
+  "sourceTar": {
+    "bytes": 564203520,
+    "sha256": "9b25afedfdf7f873cd61a3032135bc85e1117cfe566a252dfac5c5b64f23d890"
+  },
+  "baseTrimManifestSha256": "b43ffc84273040677bf02ccc1b6ca8fb0b2856bdd42760b58e91781b96ca4101",
+  "localeSelector": {
+    "browserPrefix": "opt/ms-playwright/",
+    "segment": "/locales/",
+    "keepBasenamePrefixes": [
+      "en-US",
+      "en-GB"
+    ]
+  },
+  "extraPaths": [
+    "usr/share/fonts/opentype/ipafont-gothic/ipag.ttf",
+    "etc/alternatives/fonts-japanese-gothic.ttf",
+    "usr/share/sounds/sf2/TimGM6mb.sf2",
+    "etc/alternatives/default-GM.sf2",
+    "etc/alternatives/default-GM.sf3"
+  ],
+  "extraRemovedEntries": 217,
+  "extraRemovedRegularBytes": 61988416,
+  "extraRemovedRowsCanonicalSha256": "9331e6ff3cb9e0f6d4034c89968622134ada0ba7399310c88ae5b9af5a1d768a",
+  "scopeLoss": [
+    "All administrative/package-management capabilities already removed by base trim.",
+    "Chromium packaged UI translations outside en-US/en-GB (document Unicode/Intl data remains, but full browser-locale qualification is not claimed).",
+    "IPA Japanese Gothic font and its alternative; Japanese glyph coverage/rendering can change.",
+    "General MIDI TimGM soundfont and its two alternatives; MIDI synthesis can change."
+  ],
+  "retained": [
+    "All ELF executables/shared libraries outside the already registered base administrative trim.",
+    "SwiftShader and browser graphics resources.",
+    "Node, both ICU data files, Chromium executable, Playwright JavaScript, all notices.",
+    "All DejaVu/Liberation fonts and all other fontconfig files."
+  ],
+  "runtimeQualified": false
+}
