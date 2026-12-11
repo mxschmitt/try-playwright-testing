@@ -56,6 +56,7 @@ metadata.json
 CACHE-ASSETS.md
 LICENSE-PLAYWRIGHT
 NOTICE-PLAYWRIGHT
+LICENSE-TRY-PLAYWRIGHT
 ```
 
 The download uses the workflow's read-only repository token. No token enters
@@ -103,7 +104,7 @@ local directory first:
 
 ```sh
 mkdir -p .local/performance-cache
-for asset in descriptor.json compile.cjs preload.cjs spec.cjs coreBundle.bin utilsBundle.bin metadata.json CACHE-ASSETS.md LICENSE-PLAYWRIGHT NOTICE-PLAYWRIGHT; do
+for asset in descriptor.json compile.cjs preload.cjs spec.cjs coreBundle.bin utilsBundle.bin metadata.json CACHE-ASSETS.md LICENSE-PLAYWRIGHT NOTICE-PLAYWRIGHT LICENSE-TRY-PLAYWRIGHT; do
   gh release download performance-cache-20261211-v1 \
     --repo mxschmitt/try-playwright-testing --pattern "$asset" \
     --dir .local/performance-cache

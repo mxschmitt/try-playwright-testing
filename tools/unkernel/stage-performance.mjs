@@ -182,7 +182,7 @@ async function readCache(cacheDir) {
   const adapter = await boundedFile(adapterUrl, 65536);
   must(sha(adapter) === cacheAdapterSha256, 'Cache adapter differs from the measured source.');
   const notices = new Map();
-  for (const name of ['CACHE-ASSETS.md', 'LICENSE-PLAYWRIGHT', 'NOTICE-PLAYWRIGHT'])
+  for (const name of ['CACHE-ASSETS.md', 'LICENSE-PLAYWRIGHT', 'NOTICE-PLAYWRIGHT', 'LICENSE-TRY-PLAYWRIGHT'])
     notices.set(name, await boundedFile(new URL(`./cache-notices/${name}`, import.meta.url), 65536));
   return {root, descriptor, descriptorBytes, files, adapter, notices};
 }

@@ -36,7 +36,7 @@ jobs:
           PERFORMANCE_CACHE_DIR: ${{ runner.temp }}/performance-cache
         run: |
           mkdir -p "$PERFORMANCE_CACHE_DIR"
-          for asset in descriptor.json compile.cjs preload.cjs spec.cjs coreBundle.bin utilsBundle.bin metadata.json CACHE-ASSETS.md LICENSE-PLAYWRIGHT NOTICE-PLAYWRIGHT; do
+          for asset in descriptor.json compile.cjs preload.cjs spec.cjs coreBundle.bin utilsBundle.bin metadata.json CACHE-ASSETS.md LICENSE-PLAYWRIGHT NOTICE-PLAYWRIGHT LICENSE-TRY-PLAYWRIGHT; do
             gh release download performance-cache-20261211-v1 \
               --repo "$GITHUB_REPOSITORY" --pattern "$asset" --dir "$PERFORMANCE_CACHE_DIR"
           done

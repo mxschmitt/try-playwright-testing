@@ -132,7 +132,7 @@ test('real combined profile copies exactly six pinned assets and public notices,
     assert.equal(await exists(path.join(out, 'private-raw-journal.json')), false);
     assert.equal(await exists(path.join(out, 'sdk/cache-assets/private-raw-journal.json')), false);
     assert(!JSON.stringify(result.manifest).includes('PRIVATE CANARY'));
-    for (const name of ['CACHE-ASSETS.md', 'LICENSE-PLAYWRIGHT', 'NOTICE-PLAYWRIGHT'])
+    for (const name of ['CACHE-ASSETS.md', 'LICENSE-PLAYWRIGHT', 'NOTICE-PLAYWRIGHT', 'LICENSE-TRY-PLAYWRIGHT'])
       assert((await fs.readFile(path.join(out, name))).length > 0);
     assert(!Object.keys(result.manifest.files).some(name => name.includes('stage-receipt') || name.includes('generation-receipt')));
   });
