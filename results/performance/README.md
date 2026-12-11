@@ -90,4 +90,7 @@ Detailed audits:
 - [Cache confirmation](../../docs/performance-cache-results.md)
 - [Resource settings](../../docs/performance-resource-results.md)
 - [Network confirmation](../../docs/performance-network-confirmation.md)
+- [SDK and transport screens](../../docs/performance-transport-results.md)
+- [Range-retry reduced trace and recipe](range-retry-example.json)
+- [Six-Run reuse observations](../../docs/performance-reuse-results.md)
 - [Wasm/JIT/SIMD/snapshot behavior](../../docs/performance-startup-notes.md)

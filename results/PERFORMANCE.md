@@ -285,8 +285,9 @@ Repeat Runs added no image response bodies. The package exchanges more
 bytes for fewer delayed requests and less guest compilation.
 
 The [transport source notes](../docs/performance-transport-notes.md) document
-the common cache policy, HTTP behavior and unsupported modes. Full screen
-and confirmation tables are linked in the evidence index below.
+the common cache policy, HTTP behavior and unsupported modes.
+[All SDK and transport screen tables](../docs/performance-transport-results.md)
+retain every setting and its actual body/request counts.
 
 ## CPU, memory and reuse
 
@@ -384,8 +385,12 @@ starts. This is a source/documentation finding, not a measured kernel failure.
 Some image responses were client-closed before their planned response ended,
 especially with larger chunks. Their actual accepted write prefixes remain
 in the byte totals; planned full lengths are not counted as transfers.
-Tasks and closure checks passed. A client-close record alone does not identify
-an upstream bug or explain the cancellation. The resource rise described
+Tasks and closure checks passed. The same exact range is subsequently retried
+successfully; these closes happen during execution, before final cleanup.
+The [reduced trace and bounded reproduction recipe](performance/range-retry-example.json)
+preserve a case without the V8 overlay. It is not a standalone minimal repro.
+The canceling layer remains unknown. A client-close record alone does not
+identify an upstream bug or explain the cancellation. The resource rise described
 above is likewise an open allocation observation, not a diagnosed leak.
 
 ## Recommendation and implementation boundary
@@ -407,6 +412,10 @@ above is likewise an open allocation observation, not a diagnosed leak.
 5. Investigate a reduced/lazy Playwright entry next as a separately validated
    upstream optimization. Earlier research is promising, but its results use
    different SDKs and entry graphs and must not be multiplied into this gain.
+6. Isolate the range retries. After narrowly supporting valid cache-key queries
+   in the observer, compare the latest SDK's default `cacheTurns:true` against
+   the controlled `false` policy. This is an untested next A/B, not a claimed
+   fix or additional speedup.
 
 This branch contains research instruments and the separately checked lazy
 Editor candidate. It does not silently upgrade the deployed SDK or image.

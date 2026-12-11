@@ -28,7 +28,7 @@
     "allClosureFlagsPassed": true
   },
   "localMarkdownLinks": {
-    "files": 16,
+    "files": 18,
     "missing": 0
   },
   "sources": {
@@ -49,5 +49,11 @@
     "scripts/performance/server.test.mjs": "4f78259d17ae757703e99e7c691514306703a5c8e856c47c60818da035bc22b3",
     "scripts/performance/summarize.mjs": "766e855e4c39f7c4701f86991bfc5d6493cc85bf27cde21f4ed896eca0f56ce5",
     "scripts/performance/summarize.test.mjs": "660a82c10ea5924311824675e40815b95fb8af8cff78481f055f64703241ae5f"
+  },
+  "reducedRangeRetryTrace": {
+    "matchesRetainedReceipt": true,
+    "receiptSha256": "7721e1f54bffda3ad4e703e721ca34c3861d546cceed4ff22cae66ea3e2e03e6",
+    "partialRequestId": 23,
+    "retryRequestId": 24
   }
 }
