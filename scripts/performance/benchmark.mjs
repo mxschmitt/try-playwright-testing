@@ -254,6 +254,17 @@ export async function benchmark(config, arm, out) {
         resources: performance.getEntriesByType('resource').map(entry => entry.toJSON()),
         navigation: performance.getEntriesByType('navigation').map(entry => entry.toJSON()),
       }));
+      if (arm.selectivePreload) {
+        result.preload = result.events.filter(event => event.detail.phase === 'runtime-log')
+          .map(event => event.detail.data?.message ?? '')
+          .filter(message => message.startsWith('[performance-preload] '))
+          .map(message => JSON.parse(message.slice('[performance-preload] '.length)));
+        const end = result.preload.find(event => event.phase === 'end');
+        const start = result.preload.find(event => event.phase === 'start');
+        must(start && end?.success === true && end.errors === 0 && end.completed === start.ranges
+          && !result.preload.some(event => ['failure', 'read-error'].includes(event.phase)),
+        'Selective preload completion/error witness failed.');
+      }
       must(result.pageErrors.length === 0 && !result.eventOverflow
         && !result.browserObservation.overflow && !result.transportConsoleOverflow, 'Observer overflow or page error.');
       must(!server.snapshot().overflow, 'Server observer overflow.');
