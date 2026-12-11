@@ -30,13 +30,14 @@ const sourceSequence = [
 const {values} = parseArgs({strict:true,options:{
   config:{type:'string'},out:{type:'string'},mode:{type:'string',default:'force-cache'},
   count:{type:'string',default:'5'},serial:{type:'boolean',default:false},
+  synthetic:{type:'boolean',default:false},chrome:{type:'string'},trace:{type:'boolean',default:false},
   'net-log':{type:'boolean',default:true},
 }});
-must(values.config && values.out,'Supply --config PRIVATE_JSON --out NEW_DIRECTORY [--mode force-cache|no-store|keyed] [--count 5|10] [--serial].');
+must(values.out && (values.config || values.synthetic),'Supply --out NEW_DIRECTORY and either --config PRIVATE_JSON or --synthetic [--chrome EXECUTABLE] [--mode force-cache|no-store|keyed] [--count 5|10] [--serial] [--trace].');
 must(['force-cache','no-store','keyed'].includes(values.mode),'Unknown fetch policy.');
 must(['5','10'].includes(values.count),'Use bounded count 5 or 10.');
-const config = JSON.parse(await fsp.readFile(values.config,'utf8'));
-const imageDescriptor = typeof config.images.stock === 'string' ? {path:config.images.stock} : config.images.stock;
+const config = values.config ? JSON.parse(await fsp.readFile(values.config,'utf8')) : {};
+let imageDescriptor = values.synthetic ? undefined : (typeof config.images.stock === 'string' ? {path:config.images.stock} : config.images.stock);
 const out = path.resolve(values.out);
 await fsp.mkdir(out);
 const started = performance.now();
@@ -46,16 +47,44 @@ const receipt = {kind:'pure-browser-range-cache-replay',version:1,startedAt:new 
   sourcePins:{controllerSha256:sha256(await fsp.readFile(new URL(import.meta.url))),
     serverSha256:sha256(await fsp.readFile(new URL('./server.mjs',import.meta.url)))},
   success:false,browserClosed:false,serverClosed:false,kernelLaunches:0,sdkImports:0,
+  synthetic:values.synthetic,
   instrumentation:'NetLog is local/private and diagnostic; do not use these elapsed values as performance qualification.'};
-let server,browser,deadline,timedOut=false,cdp;
+let server,browser,deadline,timedOut=false,cdp,tracing=false;
 const save=()=>fs.writeFileSync(path.join(out,'result.json'),JSON.stringify(receipt,null,2)+'\n');
 save();
 try {
   await Promise.race([(async()=>{
-    const imageHash=crypto.createHash('sha256');
-    for await(const chunk of fs.createReadStream(imageDescriptor.path))imageHash.update(chunk);
-    receipt.imageSha256=imageHash.digest('hex');
-    must(!imageDescriptor.sha256 || receipt.imageSha256===imageDescriptor.sha256,'Pinned source image mismatch.');
+    const fixture=path.join(out,'fixture');
+    await fsp.mkdir(fixture);
+    if(values.synthetic){
+      const imagePath=path.join(fixture,'synthetic.erofs');
+      const generated=await fsp.open(imagePath,'wx');
+      const written=[];
+      try {
+        await generated.truncate(213225472);
+        for(const item of receipt.sequence){
+          const bytes=Buffer.alloc(item.end-item.start+1);
+          for(let i=0;i<bytes.length;i++)bytes[i]=(item.start+i)%251;
+          must((await generated.write(bytes,0,bytes.length,item.start)).bytesWritten===bytes.length,
+            'Synthetic source range short write.');
+          written.push({start:item.start,end:item.end,bytes:bytes.length,sha256:sha256(bytes)});
+        }
+      } finally {await generated.close();}
+      imageDescriptor={path:imagePath};
+      receipt.imageSha256=null;
+      receipt.syntheticFixture={logicalBytes:213225472,written,
+        unrequestedBytes:'sparse zero holes',requestedPattern:'absolute byte offset modulo251',
+        etag:'strong opaque metadata fingerprint, stable within this attempt; no claim of whole-image SHA256'};
+      const stub=path.join(fixture,'unused-sdk');
+      await fsp.mkdir(stub);
+      await fsp.writeFile(path.join(stub,'web.mjs'),'export {};\n');
+      config.sdks={stub:{path:stub,version:'unused-stub-no-request'}};
+    } else {
+      const imageHash=crypto.createHash('sha256');
+      for await(const chunk of fs.createReadStream(imageDescriptor.path))imageHash.update(chunk);
+      receipt.imageSha256=imageHash.digest('hex');
+      must(!imageDescriptor.sha256 || receipt.imageSha256===imageDescriptor.sha256,'Pinned source image mismatch.');
+    }
     const expected=[];
     const handle=await fsp.open(imageDescriptor.path,'r');
     try {
@@ -67,8 +96,6 @@ try {
       }
     } finally {await handle.close();}
     receipt.expected=expected;
-    const fixture=path.join(out,'fixture');
-    await fsp.mkdir(fixture);
     await fsp.writeFile(path.join(fixture,'index.html'),'<!doctype html><meta charset="utf-8"><title>Pure range-fetch diagnostic</title><p>No SDK or guest is loaded.</p>');
     server=await startPerformanceServer({distRoot:fixture,sdks:config.sdks,images:{stock:imageDescriptor},nativeIsolation:true});
     const sdk=config.sdks.latest ? 'latest' : Object.keys(config.sdks)[0];
@@ -76,11 +103,15 @@ try {
       shaping:{latencyMs:40,bytesPerSecond:20*1024*1024,burstBytes:65536}},{browserClosed:true});
     receipt.serverURL=server.url;
     const netlog=path.join(out,'netlog.json');
-    browser=await chromium.launch({executablePath:config.chromeExecutable??'/opt/google/chrome/chrome',
+    browser=await chromium.launch({executablePath:values.chrome??config.chromeExecutable??'/opt/google/chrome/chrome',
       headless:true,chromiumSandbox:true,timeout:30000,
       args:['--disable-dev-shm-usage',...(values['net-log']?[`--log-net-log=${netlog}`,'--net-log-capture-mode=Default']:[])]});
     receipt.outerBrowser=browser.version();
     cdp=await browser.newBrowserCDPSession();
+    if(values.trace){
+      await cdp.send('Tracing.start',{categories:'disabled-by-default-net',transferMode:'ReturnAsStream',streamFormat:'json'});
+      tracing=true;
+    }
     receipt.outerProcess=(await cdp.send('SystemInfo.getProcessInfo')).processInfo.find(x=>x.type==='browser');
     must(receipt.outerProcess?.id>0,'Missing owned browser PID.');
     receipt.outerBirth=birth(receipt.outerProcess.id);
@@ -124,6 +155,30 @@ try {
 } catch(error){receipt.error=String(error);}
 finally {
   clearTimeout(deadline);
+  if(tracing && cdp){
+    let traceTimer;
+    try {
+      await Promise.race([(async()=>{
+        const complete=new Promise(resolve=>cdp.once('Tracing.tracingComplete',resolve));
+        await cdp.send('Tracing.end');
+        const event=await complete;
+        must(event.stream,'Tracing stream missing.');
+        const chunks=[];let length=0;
+        try {
+          for(;;){
+            const chunk=await cdp.send('IO.read',{handle:event.stream,size:1024*1024});
+            const bytes=Buffer.from(chunk.data,chunk.base64Encoded?'base64':'utf8');
+            length+=bytes.length;must(length<=32*1024*1024,'Trace exceeds32MiB.');chunks.push(bytes);
+            if(chunk.eof)break;
+          }
+        } finally {await cdp.send('IO.close',{handle:event.stream});}
+        const data=Buffer.concat(chunks);
+        await fsp.writeFile(path.join(out,'nettrace.json'),data);
+        receipt.nettraceSha256=sha256(data);
+      })(),new Promise((_,reject)=>{traceTimer=setTimeout(()=>reject(Error('Trace collection exceeded5s.')),5000);})]);
+    } catch(error){receipt.traceError=String(error);}
+    finally{clearTimeout(traceTimer);}
+  }
   if(browser){
     let timer;
     try {

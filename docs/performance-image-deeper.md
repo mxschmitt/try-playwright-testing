@@ -95,6 +95,55 @@ a more promising place to investigate than deleting unrelated programs.
 Repacking changes physical positions and HTTP read-ahead; old overlaps do
 not predict the exact new image's transfer count.
 
+## The image already uses official headless shell
+
+The 197,791,120-byte Chromium ELF is **already `chrome-headless-shell`**,
+not the complete Chrome application. The image has only
+`/opt/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/`.
+There is no full `chromium-1248` cache to remove. The original assembly
+[instructions](../distribution/image-build/IMAGE-BUILD.md) explicitly select
+headless shell and omit ffmpeg by default.
+
+Small official-source reads independently confirm Playwright Core 1.64.1,
+revision 1248 and Chromium 156.0.8078.4. The npm metadata identifies source
+commit `cfe490d941f992655948eee8fd4fd94e1c4234bf`; that revision's official
+`browsers.json` is byte-identical to the image's file, SHA-256
+`2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf`.
+
+HEAD requests to the exact official ARM64 archives returned HTTP 200:
+
+| Archive | Advertised bytes |
+| --- | ---: |
+| `chrome-headless-shell-linux-arm64.zip` | 125,711,061 |
+| Complete `chrome-linux-arm64.zip` | 199,750,508 |
+
+Both are under the pinned CDN's `builds/cft/156.0.8078.4/linux-arm64/` path
+and redirect to Google's public Chrome-for-Testing bucket. No archive body
+was downloaded in this check. The headless archive identity already retained
+by the assembly is SHA-256
+`81ab9d4d3c301dc5fdfb6c541b9e6632b16fc819a6a854460f40a76fe2b2c476`.
+HEAD does not reverify those downloaded bytes or provide decompressed ELF
+sizes for the complete Chrome sibling.
+
+The matching Playwright source chooses `chromium-headless-shell` for a
+default headless launch. Relevant arguments include `--headless`,
+`--remote-debugging-pipe`, a fresh `--user-data-dir`, `--no-startup-window`
+and its other standard Chromium switches; the offline fixture requests
+`chromium.launch()` with no custom channel or executable. Choosing headed
+mode or `channel: 'chromium'` selects the complete Chromium installation,
+which this image does not include. Adding it would increase the image and
+require separate display/new-headless compatibility qualification.
+
+Consequently, switching to official headless shell is **not a new size
+optimization** for this image. The executable also has no `.symtab` or
+`.debug*` sections in native `readelf -S` inspection, so ordinary debug-symbol
+stripping is not an evident further reduction. A smaller Chromium build
+would require different build/features or binary-layout work, with its own
+source build, compatibility and timing evidence. It was not built here.
+The official metadata/HEAD and source-read receipts are retained locally in
+`headless-official-reads.json` and `headless-source/sources.json`, and curated
+into the public static evidence.
+
 ## Font cache observations and a rejected hypothesis
 
 The image retains 17 Debian Fontconfig `-le64.cache-9` files. Ten refer to

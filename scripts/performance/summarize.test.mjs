@@ -221,3 +221,19 @@ test('idle endpoint deltas retain reported observations and signed RSS changes',
   const partial = summarizeResult({runs: [{idle: {start: idle.start}}]}).runs[0].idle;
   assert.deepEqual(partial.observedDeltas, {elapsedMs: null, sampledCpuSeconds: null, sumRssBytes: null, processes: null});
 });
+
+
+test('successful diagnostic tasks retain outcomes but never qualify as timing rows', () => {
+  const clean = {success: true, finishedAt: '2026-12-11T22:00:00Z',
+    browserClosed: true, serverClosed: true, outerPidAbsent: true,
+    runs: [{index: 0, success: true, runMs: 20000}]};
+  for (const field of ['transportDiagnostic', 'demandDiagnostic']) {
+    const summary = summarizeResult({...clean, arm: {[field]: true}});
+    assert.equal(summary.outcome, 'passed');
+    assert.equal(summary.runs[0].success, true);
+    assert.equal(summary.timingEligible, false);
+    assert.deepEqual(summary.timingExclusionReasons, ['instrumented diagnostic is excluded from timing']);
+    assert.equal(csvRows([summary])[0].timing_eligible, false);
+    assert.equal(summarizeResult({...clean, arm: {[field]: false}}).timingEligible, true);
+  }
+});

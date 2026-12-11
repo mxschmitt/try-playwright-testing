@@ -402,5 +402,71 @@
         }
       }
     ]
+  },
+  "officialHeadlessAlreadyPresent": {
+    "browserCacheDirectory": "chromium_headless_shell-1248",
+    "executable": "opt/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux-arm64/chrome-headless-shell",
+    "playwrightVersion": "1.64.1",
+    "revision": "1248",
+    "browserVersion": "156.0.8078.4",
+    "playwrightSourceRevision": "cfe490d941f992655948eee8fd4fd94e1c4234bf",
+    "imageBrowsersJsonMatchesOfficial": true,
+    "browsersJsonSha256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf",
+    "headlessArchiveSha256RetainedFromAssembly": "81ab9d4d3c301dc5fdfb6c541b9e6632b16fc819a6a854460f40a76fe2b2c476",
+    "fullChromeCacheAbsent": true,
+    "archiveBodyDownloadedByThisCheck": false,
+    "noElfDebugOrSymtabSectionsObserved": true,
+    "sourceReads": [
+      {
+        "file": "packages/playwright-core/browsers.json",
+        "url": "https://raw.githubusercontent.com/microsoft/playwright/cfe490d941f992655948eee8fd4fd94e1c4234bf/packages/playwright-core/browsers.json",
+        "bytes": 1135,
+        "sha256": "2cfd419f71ac6475d81e1301fa86c34cf2a2a6bae2a0da4b5a2b18310216b6bf"
+      },
+      {
+        "file": "packages/playwright-core/src/server/chromium/chromium.ts",
+        "url": "https://raw.githubusercontent.com/microsoft/playwright/cfe490d941f992655948eee8fd4fd94e1c4234bf/packages/playwright-core/src/server/chromium/chromium.ts",
+        "bytes": 24158,
+        "sha256": "9fe3ffe11e57d54564a9ea360efc6f39fa8c9395c338299844acb917f2b3dd47"
+      },
+      {
+        "file": "packages/playwright-core/src/server/registry/index.ts",
+        "url": "https://raw.githubusercontent.com/microsoft/playwright/cfe490d941f992655948eee8fd4fd94e1c4234bf/packages/playwright-core/src/server/registry/index.ts",
+        "bytes": 60465,
+        "sha256": "7bcd944fbbdd91bd6e793dc412213c5c4a0e2f888f5e57b1a595a93df1ca783b"
+      }
+    ],
+    "archiveHeads": [
+      {
+        "name": "headless-shell",
+        "url": "https://cdn.playwright.dev/builds/cft/156.0.8078.4/linux-arm64/chrome-headless-shell-linux-arm64.zip",
+        "method": "HEAD",
+        "status": 200,
+        "finalUrl": "https://storage.googleapis.com/chrome-for-testing-public/156.0.8078.4/linux-arm64/chrome-headless-shell-linux-arm64.zip",
+        "headers": {
+          "Content-Type": "application/zip",
+          "Last-Modified": "Wed, 30 Sep 2026 00:56:41 GMT",
+          "ETag": "\"63b26311b6302847696403687b354cd5\"",
+          "Accept-Ranges": "bytes",
+          "Content-Length": "125711061"
+        }
+      },
+      {
+        "name": "full-chrome",
+        "url": "https://cdn.playwright.dev/builds/cft/156.0.8078.4/linux-arm64/chrome-linux-arm64.zip",
+        "method": "HEAD",
+        "status": 200,
+        "finalUrl": "https://storage.googleapis.com/chrome-for-testing-public/156.0.8078.4/linux-arm64/chrome-linux-arm64.zip",
+        "headers": {
+          "Content-Type": "application/zip",
+          "Last-Modified": "Wed, 30 Sep 2026 00:56:10 GMT",
+          "ETag": "\"944bc435068c79b84970c5b3c27c6ec9\"",
+          "Accept-Ranges": "bytes",
+          "Content-Length": "199750508"
+        }
+      }
+    ],
+    "officialReadReceiptSha256": "1dc2ab8aadc5d810c581c7178365cd3c5d590e997719298f987b3ab3870a11de",
+    "scope": "No alternative browser build, feature compatibility or speed benchmark was performed by these source/HEAD reads."
   }
 }

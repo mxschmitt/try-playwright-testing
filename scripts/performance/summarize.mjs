@@ -252,6 +252,8 @@ export function summarizeResult(result, {inputPath = null, inputSha256 = null, h
   if (cleanup.allRecordedChecksPassed !== true) timingExclusionReasons.push('cleanup checks are not all true');
   if (result.arm?.generateCache || result.kind === 'guest-cache-preparation-not-timing')
     timingExclusionReasons.push('cache generation is preparation, not timing');
+  if (result.arm?.transportDiagnostic === true || result.arm?.demandDiagnostic === true)
+    timingExclusionReasons.push('instrumented diagnostic is excluded from timing');
   const first = result.runs?.[0];
   const metadata = result.server ?? result.http?.metadata;
   return {
