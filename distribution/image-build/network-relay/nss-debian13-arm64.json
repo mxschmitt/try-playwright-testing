@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "package": {
+    "name": "libnss3",
+    "version": "2:3.110-1+deb13u5",
+    "architecture": "arm64",
+    "distribution": "debian-13",
+    "scope": "All regular NSS runtime files listed by the matching installed package.",
+    "archive": {
+      "url": "https://deb.debian.org/debian/pool/main/n/nss/libnss3_3.110-1+deb13u5_arm64.deb",
+      "bytes": 1290684,
+      "sha256": "71ec50f97b4e5df10609e521559cfccf96f29d73681284e9a48edd4400d5a0a5",
+      "provenance": "Retained Debian package-index pin; this attempt uses matching installed files and does not download the archive."
+    }
+  },
+  "base_matches": {
+    "etc/ssl/certs/ca-certificates.crt": {
+      "bytes": 222073,
+      "sha256": "e9c7b63ee2623386e9b0a3ee32f499d01a8ea23dc83b8383ddff9f8e749543b7"
+    },
+    "usr/lib/aarch64-linux-gnu/libnss3.so": {
+      "bytes": 1447264,
+      "sha256": "edb9516fad67f66b5ce8514afb6fb2bc539a479bb1d352f19c887eb6cbb00cd6"
+    },
+    "usr/lib/aarch64-linux-gnu/libnssutil3.so": {
+      "bytes": 264496,
+      "sha256": "20f5206760342b8ce0fcb4d7ffdd0d503a205d5b9d327de2300f00df26ee2233"
+    },
+    "usr/lib/aarch64-linux-gnu/libsqlite3.so.0.8.6": {
+      "bytes": 1592144,
+      "sha256": "203e52aaa9cfa34eab0f4ea46b434e8a69031610a46d72c2f7886389990468a1"
+    },
+    "usr/lib/aarch64-linux-gnu/libnspr4.so": {
+      "bytes": 266696,
+      "sha256": "00396daf5ba60830460f12aa64c9e4edf52cb57dcb3546de772ac5b1f12c3807"
+    },
+    "usr/lib/aarch64-linux-gnu/libplc4.so": {
+      "bytes": 67680,
+      "sha256": "b60e885a26b70575b1219c8d0fae0a64c02991ebb736b2100757cadd558c933f"
+    },
+    "usr/lib/aarch64-linux-gnu/libplds4.so": {
+      "bytes": 67712,
+      "sha256": "903249eda3f6875f93df3ec68a84666c6d1b4d3ae78f9c9fab49d6f1ecef5500"
+    }
+  },
+  "directories": {
+    "usr/lib/ssl": {
+      "uid": 0,
+      "gid": 0,
+      "mode": 493
+    }
+  },
+  "symlinks": {
+    "usr/lib/ssl/cert.pem": {
+      "uid": 0,
+      "gid": 0,
+      "mode": 511,
+      "target": "/etc/ssl/certs/ca-certificates.crt",
+      "target_witness": "etc/ssl/certs/ca-certificates.crt"
+    },
+    "usr/lib/ssl/certs": {
+      "uid": 0,
+      "gid": 0,
+      "mode": 511,
+      "target": "/etc/ssl/certs",
+      "target_witness": "etc/ssl/certs/ca-certificates.crt"
+    }
+  },
+  "files": {
+    "usr/lib/aarch64-linux-gnu/libfreebl3.chk": {
+      "bytes": 84,
+      "sha256": "957af8819d291c9d561b4895fb712d2ddf37b734d8a7b48dfb412b9df684f871",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420
+    },
+    "usr/lib/aarch64-linux-gnu/libfreebl3.so": {
+      "bytes": 67672,
+      "sha256": "bb360cdb6061839f56a1b70c8747cf7b0cf110b4cfe01d81ea11f03d8fe16397",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420
+    },
+    "usr/lib/aarch64-linux-gnu/libfreeblpriv3.chk": {
+      "bytes": 84,
+      "sha256": "7179fdae28d640fdd44dba02d4202d4f92e83351b45fd7ae7719951ee3bcbf67",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420
+    },
+    "usr/lib/aarch64-linux-gnu/libfreeblpriv3.so": {
+      "bytes": 788656,
+      "sha256": "8cd7875e2603ba5954ce5a699ea8b8c1c0096ba4d4eab45169995b06c68e2d40",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420
+    },
+    "usr/lib/aarch64-linux-gnu/libnss3.so": {
+      "bytes": 1447264,
+      "sha256": "edb9516fad67f66b5ce8514afb6fb2bc539a479bb1d352f19c887eb6cbb00cd6",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420
+    },
+    "usr/lib/aarch64-linux-gnu/libnssckbi.so": {
+      "bytes": 634264,
+      "sha256": "c729eef088115bbb8c5daf19302c268d7420edab74bc5748ca90a75b9a71c6ef",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420
+    },
+    "usr/lib/aarch64-linux-gnu/libnssdbm3.chk": {
+      "bytes": 84,
+      "sha256": "9dec15b43dada272d003c8296d4f6694dc5d0ea46e1c25dee66a92760079ab80",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420
+    },
+    "usr/lib/aarch64-linux-gnu/libnssdbm3.so": {
+      "bytes": 264368,
+      "sha256": "a114e752cd510477f7e2abe6c8c015c9e356f9ff3cedf138a38be74370a784bb",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420
+    },
+    "usr/lib/aarch64-linux-gnu/libnssutil3.so": {
+      "bytes": 264496,
+      "sha256": "20f5206760342b8ce0fcb4d7ffdd0d503a205d5b9d327de2300f00df26ee2233",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420
+    },
+    "usr/lib/aarch64-linux-gnu/libsmime3.so": {
+      "bytes": 264456,
+      "sha256": "c52f2a9ab026a419a41e8cab897c60546ecb45481dd68c84191708a6370e6819",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420
+    },
+    "usr/lib/aarch64-linux-gnu/libsoftokn3.chk": {
+      "bytes": 84,
+      "sha256": "738bc78389795a5cf351060af6a7f46588494ade068600d7788930e6f38eede1",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420
+    },
+    "usr/lib/aarch64-linux-gnu/libsoftokn3.so": {
+      "bytes": 398760,
+      "sha256": "425b0c444d8d1ee05c8a0be80f29f6583eb6583f88f0ff731b954fc27bb0b739",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420
+    },
+    "usr/lib/aarch64-linux-gnu/libssl3.so": {
+      "bytes": 462184,
+      "sha256": "e9a6cb881edf118cbd7c21f866c41efed08d9e07ad1887965bc2da00c8b97a82",
+      "uid": 0,
+      "gid": 0,
+      "mode": 420
+    }
+  }
+}

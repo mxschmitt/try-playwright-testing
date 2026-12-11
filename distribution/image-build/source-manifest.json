@@ -1,0 +1,14 @@
+{
+  "sourceCommit": "7a2c08a33d46f9c52829c3de4bc61fe77680ea34",
+  "scope": "Image preparation helper source. Guest base packages and upstream projects retain their own source/licensing.",
+  "files": {
+    "IMAGE-BUILD.md": "c8a5133f54d4123332009193bbecc14a7b7932af0cd74f3a73b09a214618a087",
+    "assemble.py": "c8cbef2fe95553eab5f69db0325880e878ddad88aaf09a674a412bad0805bec6",
+    "minimize.py": "72c077c932af77d8acdbafe895c957c7f02d39288a02c87278444e4b49328ed1",
+    "pins.json": "d9371b786a1abdd4ded820279809660c808bfe80fd2f64223830d11219490497",
+    "build-erofs.py": "94ca7e4ec527c3932de47e3bba9163ed328dd1182ddcf5b387afb4c247b6e06a",
+    "native-pack.py": "eb21e7a7fed99f388f58d35ebc043d81aaffd504bae63d9ccc9de19f5e4df9d5",
+    "network-relay/restore-nss.py": "b51fa26d4939aa1d6da316135500d12eadcc13ed2650d3fd2a2fe6548e0552f8",
+    "network-relay/nss-debian13-arm64.json": "6b53038a3d2275a48051feb553c424530d321e70406636d9dd90bd8744bad8fb"
+  }
+}

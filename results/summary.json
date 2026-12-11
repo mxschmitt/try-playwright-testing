@@ -1,0 +1,77 @@
+{
+  "testedAt": "2026-12-11",
+  "pagesURL": "https://mxschmitt.github.io/try-playwright-testing/",
+  "deployedCommit": "400d2851dca624c594edea05369dc1d86a16481d",
+  "workflowRun": "https://github.com/mxschmitt/try-playwright-testing/actions/runs/48849074440",
+  "observerCommit": "59f1202",
+  "observerSHA256": "ff28d3f1db27d4e7c1a37aadda25434e5b8a0742dda7a7f6a65c08231b32c044",
+  "outerBrowser": "159.0.8154.58",
+  "guestQualificationPassed": true,
+  "image": {
+    "bytes": 213225472,
+    "sha256": "cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651"
+  },
+  "imageFullHashPassed": true,
+  "crossOriginIsolated": true,
+  "linuxPreparationMs": 1729,
+  "navigationToReadyMs": 2755,
+  "runs": [
+    {
+      "label": "default-first",
+      "runMs": 23396,
+      "sessionId": "63ccd3d5-453d-4eea-885f-28ba45f29ffc",
+      "runId": "3df07f32-c852-4057-bb87-b9188230801c",
+      "pid": 128,
+      "png": {
+        "bytes": 7427,
+        "width": 1280,
+        "height": 720,
+        "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+      }
+    },
+    {
+      "label": "default-repeat",
+      "runMs": 28414,
+      "sessionId": "63ccd3d5-453d-4eea-885f-28ba45f29ffc",
+      "runId": "312bea2c-3b8b-4f53-8109-d14931f64b37",
+      "pid": 215,
+      "png": {
+        "bytes": 7427,
+        "width": 1280,
+        "height": 720,
+        "sha256": "0157ab988888e7acb3ac02c282af68da0d98e9f2be16c07b7912d649d738fbb5"
+      }
+    },
+    {
+      "label": "syntax-failure",
+      "runMs": 3823,
+      "sessionId": "99c24f6f-be03-45be-b094-258641e76b96",
+      "runId": "fe73e445-658e-481a-ba52-77f39294202e",
+      "pid": 128,
+      "png": null
+    },
+    {
+      "label": "recovery-after-cancel",
+      "runMs": 3792,
+      "sessionId": "2d094c54-bb8e-4e07-8c92-2163b38cf257",
+      "runId": "88e8d719-f9d5-4a02-b670-9adb2377957e",
+      "pid": 127,
+      "png": null
+    }
+  ],
+  "directBrowserReleaseFetch": "blocked by CORS, including binary API redirect",
+  "buildTimeReleaseDownload": "passed full size/SHA-256 verification locally and in GitHub Actions",
+  "noExecutionServerCalls": true,
+  "browserClosed": true,
+  "cleanup": {
+    "browserClosed": true,
+    "outerPid": 1590735,
+    "outerPidAbsent": true
+  },
+  "limitations": [
+    "One Chrome qualification, not a provider performance comparison.",
+    "Fresh browser profile; CDN was warmed by preceding full HTTP validation.",
+    "Repeat Run was slower; no measured reuse speedup.",
+    "No memory/CPU leak qualification, Firefox/Safari qualification or guest Internet relay."
+  ]
+}

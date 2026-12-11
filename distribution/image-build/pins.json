@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "architecture": "aarch64",
+  "distribution": "debian-13",
+  "playwright_core": {
+    "version": "1.64.1",
+    "url": "https://registry.npmjs.org/playwright-core/-/playwright-core-1.64.1.tgz",
+    "integrity": "sha512-BC4s8y6SEVA6Q1rSxZTto8hI1KUI3xXlHGZgvGqP4IqPdI/a6FX9H29IDNz7vKo9l21b6LfYosScPL6M3xxyDQ==",
+    "filename": "playwright-core-1.64.1.tgz",
+    "git_commit": "cfe490d941f992655948eee8fd4fd94e1c4234bf"
+  },
+  "archives": {
+    "chromium": {
+      "filename": "chromium-headless-shell.zip",
+      "url": "https://cdn.playwright.dev/builds/cft/156.0.8078.4/linux-arm64/chrome-headless-shell-linux-arm64.zip",
+      "sha256": "81ab9d4d3c301dc5fdfb6c541b9e6632b16fc819a6a854460f40a76fe2b2c476",
+      "bytes": 125711061,
+      "cache_directory": "chromium_headless_shell-1248",
+      "revision": "1248",
+      "version": "156.0.8078.4"
+    },
+    "firefox": {
+      "filename": "firefox.zip",
+      "url": "https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1555/firefox-debian-13-arm64.zip",
+      "sha256": "02b51ed64f7233c8b913dda413406e3cd742cfa15ea37c14d6de4e2a59c3e945",
+      "bytes": 107580165,
+      "cache_directory": "firefox-1555",
+      "revision": "1555",
+      "version": "157.0"
+    },
+    "webkit": {
+      "filename": "webkit.zip",
+      "url": "https://cdn.playwright.dev/dbazure/download/playwright/builds/webkit/2370/webkit-debian-13-arm64.zip",
+      "sha256": "2a44b64d3d9ffabd9de5e02b36fef5f49696a469b056ccf133e79343c5fc4b39",
+      "bytes": 98700083,
+      "cache_directory": "webkit-2370",
+      "revision": "2370",
+      "version": "27.2"
+    },
+    "ffmpeg": {
+      "filename": "ffmpeg.zip",
+      "url": "https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux-arm64.zip",
+      "sha256": "457360e803a7d8d5f8f7f5ecf562b2d338f6b4f7f86339d0c31938a451e8878b",
+      "bytes": 2037513,
+      "cache_directory": "ffmpeg-1013",
+      "revision": "1013"
+    }
+  },
+  "provenance": {
+    "observation_date_utc": "2026-11-28",
+    "checksums": "Browser SHA-256 values bind the public archives actually downloaded in this development attempt; they are local reproducibility pins, not publisher signatures.",
+    "playwright_integrity": "The npm registry's version-specific integrity field was retained and is checked before extraction.",
+    "distribution_runtime": "The caller must supply the SHA-256 of its exported, installed guest root; the export and installed package status must be retained separately."
+  }
+}

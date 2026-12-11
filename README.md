@@ -1,30 +1,60 @@
 # Try Playwright: GitHub hosting experiment
 
+**Working demo:** <https://mxschmitt.github.io/try-playwright-testing/>.
+Use desktop Chrome and click **Run** on the supplied offline example.
+The first visit reloads once to activate the isolation service worker.
+
 An isolated public experiment using the browser-local Chromium frontend from
 [`mxschmitt/try-playwright`](https://github.com/mxschmitt/try-playwright), source
 commit `60cffda55e2ce91cbde09777752c3712794fdb00`.
 
-The proposed path is a versioned GitHub Release asset, downloaded and verified
+The verified path is a versioned GitHub Release asset, downloaded and verified
 by GitHub Actions, then published alongside the frontend on GitHub Pages.
 Linux, Node, Playwright and Chromium execute in the visitor's browser.
 There is no browser-execution server or guest Internet relay.
 
-This repository also tests anonymous, direct browser access to release assets.
-Successfully downloading an asset from a build machine does not establish that
-cross-origin browser fetches work.
+Direct browser downloads from Releases failed CORS checks, including the binary
+API redirect. Same-origin image reads from Pages worked. The full image was
+downloaded and checksum-verified both during deployment and from the deployed site.
 
-The deployment is experimental. A source/build check is not a measured guest
-boot. Results and the exact tested deployment will be recorded in `results/`.
+The deployed frontend passed real Chromium guest first/repeat Runs with identical
+screenshots, Linux reuse, Reset, syntax failure, Cancel and recovery.
+See [the measured report](results/REPORT.md), [raw guest result](results/guest-qualification.json)
+and [HTTP diagnostics](https://mxschmitt.github.io/try-playwright-testing/diagnostics.html?autorun).
+This is one Chrome qualification, not a performance or memory-leak benchmark.
 
 ## Deployment
 
-The Pages workflow initially permits a probe-only deployment. Its diagnostics
-page checks anonymous release fetches from the actual Pages origin.
-The complete deployment additionally downloads the pinned Chromium image,
-stages the pinned Unkernel SDK and builds with the repository's Pages base path.
+Run **GitHub Pages experiment** in the Actions tab, with `probe_only` unchecked.
+The workflow downloads the pinned Chromium image from the temporary release,
+verifies it, stages the pinned SDK and builds with the repository's Pages base
+path. Publishing results commits does not automatically redeploy the site.
 
 The release image and generated SDK assets are intentionally absent from Git.
 Their redistribution notices and source/build provenance must accompany the
 release. Never upload credentials or private research journals.
 
 Read [UNKERNEL.md](UNKERNEL.md) for guest preparation and runtime limits.
+
+Check the retained public evidence without launching a browser:
+
+```sh
+node scripts/check-results.mjs
+```
+
+To reproduce the actual-host checks:
+
+```sh
+npm ci --prefix frontend
+npx --prefix frontend playwright install chromium
+mkdir -p .local
+node scripts/http-probe.mjs \
+  --url https://mxschmitt.github.io/try-playwright-testing/ \
+  --out .local/http-result.json --full-image
+node scripts/qualify-pages.mjs \
+  --url https://mxschmitt.github.io/try-playwright-testing/ \
+  --out .local/new-guest-attempt
+```
+
+The qualification requires a new receipt directory. Set `CHROME_EXECUTABLE` if
+using an installed Chrome instead of Playwright's downloaded Chromium.

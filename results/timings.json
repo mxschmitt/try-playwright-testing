@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "sessionId": "63ccd3d5-453d-4eea-885f-28ba45f29ffc",
+  "runId": "312bea2c-3b8b-4f53-8109-d14931f64b37",
+  "clock": "Outer-page observation clock, milliseconds since preparation or Run start.",
+  "programStage": "Running includes Node initialization, Playwright loading, browser startup and the script.",
+  "rows": [
+    {
+      "label": "Preparing this Run",
+      "elapsedMs": 0
+    },
+    {
+      "label": "Preparing a fresh working folder",
+      "elapsedMs": 0
+    },
+    {
+      "label": "Starting program process",
+      "elapsedMs": 15
+    },
+    {
+      "label": "Running your program",
+      "elapsedMs": 20
+    },
+    {
+      "label": "Collecting screenshots and output",
+      "elapsedMs": 28181
+    },
+    {
+      "label": "Releasing working folder",
+      "elapsedMs": 28181
+    },
+    {
+      "label": "Run finished",
+      "elapsedMs": 28414
+    }
+  ]
+}

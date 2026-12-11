@@ -1,0 +1,246 @@
+{
+  "kind": "github-pages-hosted-fetch-diagnostics",
+  "url": "https://mxschmitt.github.io/try-playwright-testing/diagnostics.html?autorun",
+  "startedAt": "2026-12-11T18:38:16.322Z",
+  "success": true,
+  "browserClosed": true,
+  "console": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 ()"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 416 ()"
+    },
+    {
+      "type": "error",
+      "text": "Access to fetch at 'https://github.com/mxschmitt/try-playwright-testing/releases/download/hosting-probe-20261211/range-probe.bin' from origin 'https://mxschmitt.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "type": "error",
+      "text": "Access to fetch at 'https://github.com/mxschmitt/try-playwright-testing/releases/download/hosting-probe-20261211/range-probe.bin' from origin 'https://mxschmitt.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "type": "error",
+      "text": "Access to fetch at 'https://release-assets.githubusercontent.com/github-production-release-asset/1493045483/2a5e6910-5214-4c45-9744-8f81a0895f0f?[temporary query omitted]' (redirected from 'https://api.github.com/repos/mxschmitt/try-playwright-testing/releases/assets/866698051') from origin 'https://mxschmitt.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    },
+    {
+      "type": "error",
+      "text": "Access to fetch at 'https://github.com/mxschmitt/try-playwright-testing/releases/download/chromium-image-experiment-20261211/chromium.erofs' from origin 'https://mxschmitt.github.io' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource."
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: net::ERR_FAILED"
+    }
+  ],
+  "pageErrors": [],
+  "requestFailures": [
+    {
+      "url": "https://github.com/mxschmitt/try-playwright-testing/releases/download/hosting-probe-20261211/range-probe.bin",
+      "failure": {
+        "errorText": "net::ERR_FAILED"
+      }
+    },
+    {
+      "url": "https://github.com/mxschmitt/try-playwright-testing/releases/download/hosting-probe-20261211/range-probe.bin",
+      "failure": {
+        "errorText": "net::ERR_FAILED"
+      }
+    },
+    {
+      "url": "https://release-assets.githubusercontent.com/github-production-release-asset/1493045483/2a5e6910-5214-4c45-9744-8f81a0895f0f?[temporary query omitted]",
+      "failure": {
+        "errorText": "net::ERR_FAILED"
+      }
+    },
+    {
+      "url": "https://github.com/mxschmitt/try-playwright-testing/releases/download/chromium-image-experiment-20261211/chromium.erofs",
+      "failure": {
+        "errorText": "net::ERR_FAILED"
+      }
+    }
+  ],
+  "browserVersion": "159.0.8154.58",
+  "outerProcess": {
+    "type": "browser",
+    "id": 1598336,
+    "cpuTime": 0.17
+  },
+  "hostedProbe": {
+    "startedAt": "2026-12-11T18:38:16.846Z",
+    "origin": "https://mxschmitt.github.io",
+    "crossOriginIsolated": false,
+    "sharedArrayBuffer": false,
+    "serviceWorkerControlled": false,
+    "checks": [
+      {
+        "label": "same-origin tiny range",
+        "ok": true,
+        "status": 206,
+        "type": "basic",
+        "finalOrigin": "https://mxschmitt.github.io",
+        "bytes": 64,
+        "sha256": "05483fb1d64a81bbee3bb71ea3becf9ee94b11fed3753a3bc74c0022f1990ee9",
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "*",
+          "age": "0",
+          "cache-control": "max-age=600",
+          "content-length": "64",
+          "content-range": "bytes 16-79/65536",
+          "content-type": "application/octet-stream",
+          "date": "Fri, 11 Dec 2026 18:38:16 GMT",
+          "etag": "\"6b1c42c4-10000\"",
+          "expires": "Fri, 11 Dec 2026 18:48:16 GMT",
+          "last-modified": "Fri, 11 Dec 2026 18:36:52 GMT",
+          "server": "GitHub.com",
+          "vary": "Accept-Encoding",
+          "via": "1.1 varnish",
+          "x-cache": "MISS",
+          "x-cache-hits": "0",
+          "x-fastly-request-id": "36476808100aed34bcfd37ec529bf40941c5c1a8",
+          "x-github-edge-region": "westus2",
+          "x-github-request-id": "831C:3E964D:2AD3:4D56:6B1C4318",
+          "x-proxy-cache": "MISS",
+          "x-served-by": "cache-bfi-kbfi7400029-BFI",
+          "x-timer": "S1797014297.869415,VS0,VE127"
+        },
+        "elapsedMs": 154
+      },
+      {
+        "label": "same-origin invalid range",
+        "ok": false,
+        "status": 416,
+        "type": "basic",
+        "finalOrigin": "https://mxschmitt.github.io",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "*",
+          "age": "0",
+          "cache-control": "max-age=600",
+          "content-length": "0",
+          "content-range": "bytes */65536",
+          "content-type": "application/octet-stream",
+          "date": "Fri, 11 Dec 2026 18:38:17 GMT",
+          "etag": "\"6b1c42c4-10000\"",
+          "expires": "Fri, 11 Dec 2026 18:48:16 GMT",
+          "last-modified": "Fri, 11 Dec 2026 18:36:52 GMT",
+          "server": "GitHub.com",
+          "vary": "Accept-Encoding",
+          "via": "1.1 varnish",
+          "x-cache": "HIT",
+          "x-cache-hits": "0",
+          "x-fastly-request-id": "38fb73c6c242f23faadc453e4a813a0bbf4bb4dd",
+          "x-github-edge-region": "westus2",
+          "x-github-request-id": "831C:3E964D:2AD3:4D56:6B1C4318",
+          "x-proxy-cache": "MISS",
+          "x-served-by": "cache-bfi-kbfi7400029-BFI",
+          "x-timer": "S1797014297.006604,VS0,VE7"
+        },
+        "elapsedMs": 16
+      },
+      {
+        "label": "release tiny range",
+        "ok": false,
+        "error": "TypeError: Failed to fetch",
+        "elapsedMs": 184
+      },
+      {
+        "label": "release entire tiny file",
+        "ok": false,
+        "error": "TypeError: Failed to fetch",
+        "elapsedMs": 16
+      },
+      {
+        "label": "release API binary range",
+        "ok": false,
+        "error": "TypeError: Failed to fetch",
+        "elapsedMs": 189
+      },
+      {
+        "label": "release image tiny range",
+        "ok": false,
+        "error": "TypeError: Failed to fetch",
+        "elapsedMs": 115
+      },
+      {
+        "label": "same-origin image tiny range",
+        "ok": true,
+        "status": 206,
+        "type": "basic",
+        "finalOrigin": "https://mxschmitt.github.io",
+        "bytes": 64,
+        "sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+        "headers": {
+          "accept-ranges": "bytes",
+          "access-control-allow-origin": "*",
+          "age": "44",
+          "cache-control": "max-age=600",
+          "content-length": "64",
+          "content-range": "bytes 16-79/213225472",
+          "content-type": "application/octet-stream",
+          "date": "Fri, 11 Dec 2026 18:38:17 GMT",
+          "etag": "\"6b1c42c4-cb59000\"",
+          "expires": "Fri, 11 Dec 2026 18:47:33 GMT",
+          "last-modified": "Fri, 11 Dec 2026 18:36:52 GMT",
+          "server": "GitHub.com",
+          "vary": "Accept-Encoding",
+          "via": "1.1 varnish",
+          "x-cache": "HIT",
+          "x-cache-hits": "0",
+          "x-fastly-request-id": "7faa2117f438599756c50bbf19edfa0184289d68",
+          "x-github-edge-region": "westus2",
+          "x-github-request-id": "BD02:31078F:344E:5645:6B1C42ED",
+          "x-proxy-cache": "MISS",
+          "x-served-by": "cache-bfi-kbfi7400029-BFI",
+          "x-timer": "S1797014298.526246,VS0,VE2"
+        },
+        "elapsedMs": 11
+      },
+      {
+        "label": "release API metadata",
+        "ok": true,
+        "status": 200,
+        "type": "cors",
+        "finalOrigin": "https://api.github.com",
+        "bytes": 4213,
+        "sha256": "cef3f025f85ae2152676e404d7541d066ab188b6b5c8e46af1374e143bcfb52a",
+        "headers": {
+          "cache-control": "public, max-age=60, s-maxage=60",
+          "content-length": "1166",
+          "content-type": "application/json; charset=utf-8",
+          "etag": "W/\"bdfb47ccc0a954d08517ff81431d11eb04fd9da3e8ae491fb4d6f748d0f96c48\"",
+          "last-modified": "Fri, 11 Dec 2026 18:34:23 GMT",
+          "x-github-media-type": "github.v3; format=json",
+          "x-github-request-id": "106D:32EF83:50874:7CDAE:6B1C4319",
+          "x-ratelimit-limit": "60",
+          "x-ratelimit-remaining": "9",
+          "x-ratelimit-reset": "1797015299",
+          "x-ratelimit-resource": "core",
+          "x-ratelimit-used": "51"
+        },
+        "elapsedMs": 140
+      }
+    ],
+    "finishedAt": "2026-12-11T18:38:17.672Z",
+    "done": true
+  },
+  "outerPidAbsent": true,
+  "finishedAt": "2026-12-11T18:38:17.732Z",
+  "publicationNote": "Only temporary signed release-redirect queries were omitted from console evidence. Public canonical asset URLs and CORS errors remain."
+}

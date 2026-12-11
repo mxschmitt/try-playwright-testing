@@ -13,9 +13,11 @@ The ordinary build's server runner remains unchanged.
 ## Prepare the image
 
 Use Node 24 or newer. Follow [the image recipe and runtime limits](UNKERNEL.md)
-to prepare your own compatible image, or obtain the exact qualified artifact
-through its separately maintained distribution. A clone does not contain it,
-and this repository does not publish a download URL.
+to prepare your own compatible image, or use this experiment's
+[temporary image release](https://github.com/mxschmitt/try-playwright-testing/releases/tag/chromium-image-experiment-20261211).
+A clone does not contain the image. The Pages workflow downloads the exact
+qualified asset during its build; browser access to the release itself is
+blocked by CORS. See [the Pages results](results/REPORT.md).
 
 The default expected artifact is 213,225,472 bytes, SHA-256:
 
