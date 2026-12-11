@@ -1,0 +1,499 @@
+{
+  "kind": "performance-final-closure-reconciliation",
+  "attempts": 54,
+  "allRootPidAbsenceFlags": true,
+  "allBrowserAndServerClosedFlags": true,
+  "sampledIdentityChecks": 467,
+  "sampledIdentities": {
+    "absent": 467
+  },
+  "note": "Main-thread-child traversal is incomplete; absence of observed identities is not complete process-leak proof.",
+  "rows": [
+    {
+      "attempt": "confirm-cache-1",
+      "sha256": "1f38ed4640ac3ab603cea4f40e9c58e95a7bd84502fb7077a66dab13ca6f674a",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "confirm-cache-2",
+      "sha256": "15085fb286c936a6f001ff9d2fc5fb631e22eee4fb3f817bb6bbecf8abc595fb",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "confirm-cache-3",
+      "sha256": "c78252f4825729dc97a7c08ec6a4c0d1c2735cea7a01e73543842b69e54e3b50",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "confirm-latest-1",
+      "sha256": "c211806208f09842bba85a95d44ee0d20e068947c35425f4efdebc3dddd3f4da",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "confirm-latest-2",
+      "sha256": "9fbd0e33495ac7a3877e50aee2be270f466cdfb1b10110955b5af63e1a0c2f5d",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "confirm-latest-3",
+      "sha256": "25501644e87e667b8b29dbb0f6243cd9671233f50a564008221ee1ca1c6e261d",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "image-cohort-image-lz4-128k-1",
+      "sha256": "9b2f07dd4f68b730414f3d811403396496a07d58bfeb60e652df28ca516ad177",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "image-cohort-image-lz4-4k-1",
+      "sha256": "3679956944359b6d1b6caff4e7621af4383635de0dac39af99840fb30383f50e",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "image-cohort-image-trim-zstd9-128k-1",
+      "sha256": "0aad0e4a2ce8db1c594761f0f1c376a71c95deac6994b5b1670874ec3d01c6fe",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "image-cohort-image-uncompressed-1",
+      "sha256": "0507a50666e9012cd56a868dd3d828eb93b993a1f94c94590487c74fe22fd46d",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "image-cohort-image-zstd3-128k-1",
+      "sha256": "228af65824dd431a5376894ef5fb743888761b7e31724e3844f0ea0b33d3e357",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "image-cohort-image-zstd9-4k-1",
+      "sha256": "3b415febdb5fe589b56852bcacb5d8458831d7ebe0b2a8cc0b1d3f4bb4f7a6fd",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "image-cohort-sdk-latest-1",
+      "sha256": "2fba47366b131c2cd8f9e1144b23dd0c0dddd8910c308dc586598ba03c7fe851",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "network-confirm-baseline-1",
+      "sha256": "339dcb9b86e9458d00a088efadb6d21d559c38f2b20fe902de93a276c6fc71e0",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "network-confirm-baseline-2",
+      "sha256": "cb150adc22a5052aabcbcc20daee039ee0693a25a2e4960bccae43f2b76318e4",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "network-confirm-baseline-3",
+      "sha256": "9ddf9f36473988a56acb18ea1b8f563c6fdcbfa134d5d3ff82177578b0c4bf5b",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "network-confirm-best-1",
+      "sha256": "71d3272274cee334639951dc5846ecc3db2587b4d1d37759d1b6c5eac03448f0",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "network-confirm-best-2",
+      "sha256": "b5f89d5baa2deb994476731894bd21b8080af4c07c9a2ede3dc58299a53b71a8",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "network-confirm-best-3",
+      "sha256": "02d2bd466147696c46fa9154e4b3ced8829ad034e53d2a8f014698ea0505a3ed",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "network-extra-network-cache-chunk1m-1",
+      "sha256": "3d3ab004bc8654d55ed0f87b8d5b683ae6f68856552bf61f20ea646df616e13b",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "network-extra-network-cache-chunk1m-lazy-gzip-1",
+      "sha256": "d6239064901989b63c708dbfce33a75b4af57490916858bcdca22082d41405ab",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "network-extra-network-cache-chunk4m-1",
+      "sha256": "365d2c866007c44a9ddaae36f55293d0993c3150575c008f7195aa030a7ef888",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "network-extra-network-cache-prefetch-1",
+      "sha256": "6f8147f9b8ec7f41ba50c5d560ce99bbf495e6b31fbf6965f9a39bb40a7aec94",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "network-extra-network-chunk-4194304-1",
+      "sha256": "e2380d6564908a58326abc1e430441f547acda5ab8b09d3394101aaab212f0bf",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "network-screen-network-chunk-1048576-1",
+      "sha256": "7721e1f54bffda3ad4e703e721ca34c3861d546cceed4ff22cae66ea3e2e03e6",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "network-screen-network-current-cache-1",
+      "sha256": "be7eba4ee8589204982f11cfb76e19702ed81901eba79740d7d87ea02ee6fa0a",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "network-screen-network-gzip-1",
+      "sha256": "d183398e223b16a0dc2b89d9f99104496571bf3ff0a423830f4caea26615ea5e",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "network-screen-network-image-lz4-128k-1",
+      "sha256": "b0d51ab671602b0bdf5f62d262ea291df513cf261f76beb6d90f838c17cb0ebd",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "network-screen-network-image-zstd9-4k-1",
+      "sha256": "4b84c3ccd984c17e28eaddd3558110a5257f52543684fc976d7ad38942c6db64",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "network-screen-network-lazy-editor-1",
+      "sha256": "2a772ce490e63d6086427bcb98239a5e8d84717ca03d51b8d231ee44fbf4c87b",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "network-screen-network-lazy-gzip-1",
+      "sha256": "6b0fb15142e8cd398c2e0def7a2ad4e5f46ca1f2ceac7ccbb7dbff1c26faadcf",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "network-screen-network-prefetch-full-1",
+      "sha256": "369c08efb6003187fb9bcdc8d0a5ecb7c609601f6438fe6dc8656490ffdd52af",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "network-screen-network-sdk-latest-1",
+      "sha256": "15c8ade511bf3061a6d04fe5b37b1e3c2528fdd893747bba1bbf3426de700a41",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "prepare-cache-generation-1",
+      "sha256": "99749357f49703bce80a7f4b230ac22deb0e5428beea23280c4b5f8510e3c961",
+      "success": true,
+      "kind": "guest-cache-preparation-not-timing",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "prepare-cache-generation-stock-1",
+      "sha256": "052c9418a4daa19363dc45eb458e671dbf36077659752dc99277379b7955224a",
+      "success": true,
+      "kind": "guest-cache-preparation-not-timing",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "resource-baseline-1",
+      "sha256": "9d092416dce8fdf66d43759cf566748a23fb70d7a6127e04f8f83ddbe7174c05",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "resource-cache-1",
+      "sha256": "027cfc47c4e3ca77867ce50ac1b9a8aa251420ac01d61b36387fb430a689d435",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "screen-sdk-dec8-1",
+      "sha256": "1714db333a7db1a9d7b1af10f7699d1c5f51feadd1591217db69822e971fc6c6",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "screen-sdk-latest-1",
+      "sha256": "ba4a98dc0c68e0d79aaf325cb0dd2ee0c8d4cc910ef50060b2730f1c17f7f6de",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "screen-sdk-stock-1",
+      "sha256": "79256512d3a6d5885e5d3c661c93600b522a15d3c461d0a647a859f58b4fe061",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "smoke-current-cache-1",
+      "sha256": "1828336302f1b9897724f3a8a5348b1b0267a17450a0698a5733c4f20495e607",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "smoke-stock-cache-1",
+      "sha256": "eed5052015ac65512aad4849be42c2a7e0786cb2579dacdde905f4b362a0890a",
+      "success": false,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "transport-cohort-chunk-1048576-1",
+      "sha256": "b5012969dff520817ee44c88d100a32a76d8f18b397e6c722318d715b47dcd1c",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "transport-cohort-chunk-4194304-1",
+      "sha256": "ee06ade0118d5af7f9065d269e2fd379d0bb5d9355c7121eaf7f7215c5ec5d31",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "transport-cohort-chunk-65536-1",
+      "sha256": "f1883cf8ccfc4cd89a66c77d78460e902ebc5306472b13dcff69f246bb55de2f",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "transport-cohort-cpus-1-1",
+      "sha256": "2bc549853723609958c40d32de1c4324b581a25d2797e4ac2ecbd7805e51f23e",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "transport-cohort-cpus-2-1",
+      "sha256": "fc9e644bb9d817f2afa08fbde4175c9e3c70aef11cc2ba3d7746eff50288d055",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "transport-cohort-cpus-8-1",
+      "sha256": "ce160a5ccad1b8cc5d615b3e7751ca3ff9d2e68033457979e126e10a9d520170",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "transport-cohort-gzip-1",
+      "sha256": "00bded3f48ca451ef3009bd9f723c7a09ec272a2092b59e846b3957b1c7b616e",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "transport-cohort-lazy-editor-1",
+      "sha256": "077312fbc60b0cddc5d7099d1b836a856686bf24be94019d7115ca8d1b0093e7",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "transport-cohort-memory-1024-1",
+      "sha256": "751e94facfa7907a3369df2ae445a9d36259d2e577b18d0ccb68f1b2195e4611",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "transport-cohort-memory-512-1",
+      "sha256": "e845b4cf3fa2331b5935e920c338dac6af88220407ce80aa52d236a4e20d38f9",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "transport-cohort-pages-sw-1",
+      "sha256": "8e60bf10b6614aa8a07fa5a827be34a675746aacb138531a0a4e507e6c8931e0",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    },
+    {
+      "attempt": "transport-cohort-prefetch-full-1",
+      "sha256": "2d488bfb6fdb67c4d089b055322abfe26d6aa47ab27458d2b941d65e775f9168",
+      "success": true,
+      "kind": "browser-local-performance-row",
+      "browserClosed": true,
+      "outerPidAbsent": true,
+      "serverClosed": true
+    }
+  ]
+}

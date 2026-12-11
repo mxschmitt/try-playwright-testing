@@ -1,0 +1,53 @@
+{
+  "kind": "performance-final-validation",
+  "httpReceiptAccountingControls": {
+    "actualExitCode": 0,
+    "tests": 38,
+    "passed": 38,
+    "failed": 0,
+    "logSha256": "5895dd1a7d40adab829153a9d580c5732ea01ca744db33724c654a445e209865"
+  },
+  "retainedPagesEvidenceCheck": {
+    "actualExitCode": 0
+  },
+  "manualViewer": {
+    "kind": "finite-manual-viewer-http-controls",
+    "success": true,
+    "actualExitCode": 0,
+    "signal": null,
+    "portClosed": true,
+    "status": 200,
+    "browserLaunches": 0,
+    "sourceSha256": "ac03427e9a1676ba3549ada66b731bb702995b0da800ec9dea3af33247b370b6"
+  },
+  "summaryChecks": {
+    "attempts": 54,
+    "timingEligibleAttempts": 51,
+    "eligibleRuns": 110,
+    "allEligiblePngsMatch": true,
+    "allClosureFlagsPassed": true
+  },
+  "localMarkdownLinks": {
+    "files": 16,
+    "missing": 0
+  },
+  "sources": {
+    "scripts/performance/benchmark.mjs": "60064e18be9aa5bf2d76105ecaae82c1dbfaa8814d95a3f1e91c64a34170b1d3",
+    "scripts/performance/cache-extension.mjs": "e592e0a4c77e7ba1abc3ba11c4dfdd8b9fd6f02fc47f24d719c36cbbd0c65136",
+    "scripts/performance/cache-generate-extension.mjs": "7ce95b359595bea47d00439636f75fa5caba6867dd9286a4d954c1d0eea0c518",
+    "scripts/performance/cache-generate-preload.cjs": "b22370a700ed73757eaa0fd59d86e3367f78389beaa51c318c5068c6a818ca63",
+    "scripts/performance/cache-generate-stage.mjs": "3f333c5c6553853d05fec2359766118b7769f8130220994b12611c3c4e6f6fca",
+    "scripts/performance/cache-receipt.mjs": "470ab386a9d0bc92660521dd6eb5ee3d0674a7d72035ee7ddc9e850ed2887aaf",
+    "scripts/performance/cache-receipt.test.mjs": "66b5d3a21120f59b94f189e46346a090794f2c3973ba4e1c75666922ccdfc2da",
+    "scripts/performance/cache-runtime-probe.cjs": "2d779bf173425d342e3c2324e0d82ab6835428b10d1fc1dda8cbb3804848ea8c",
+    "scripts/performance/cache-stage-generated.mjs": "3ab729ecd791953e94707e4e5e9d8d2e3de5213de73610f4767a4afc6904b3c6",
+    "scripts/performance/cache-stage.mjs": "a41645a391cd45fdc93a39703c46fe246fcb834dd5a7dfc4dcfef6a3bd726cd8",
+    "scripts/performance/image-trim-manifest.json": "b43ffc84273040677bf02ccc1b6ca8fb0b2856bdd42760b58e91781b96ca4101",
+    "scripts/performance/prepare-images.py": "218639e28e71842a9c7b8c83e14b5caf8889902072c8f2b4232fdc9e902d3965",
+    "scripts/performance/serve.mjs": "ac03427e9a1676ba3549ada66b731bb702995b0da800ec9dea3af33247b370b6",
+    "scripts/performance/server.mjs": "6eddeb670a3eb854251810f7dc703074fe4b97b65dd64c699a3b4c04207a63cf",
+    "scripts/performance/server.test.mjs": "4f78259d17ae757703e99e7c691514306703a5c8e856c47c60818da035bc22b3",
+    "scripts/performance/summarize.mjs": "766e855e4c39f7c4701f86991bfc5d6493cc85bf27cde21f4ed896eca0f56ce5",
+    "scripts/performance/summarize.test.mjs": "660a82c10ea5924311824675e40815b95fb8af8cff78481f055f64703241ae5f"
+  }
+}
