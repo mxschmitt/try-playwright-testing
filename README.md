@@ -4,12 +4,15 @@
 Use desktop Chrome and click **Run** on the supplied offline example.
 The first visit reloads once to activate the isolation service worker.
 
-Use **Theme** to choose System, Light or Dark. The runtime card shows image
-blocks as they arrive and the current boot or program stage. Open **Show timing
-timeline** for diagnostics and **Download timings** for a debug report.
+Use **Theme** to choose System, Light or Dark. The runtime card shows the current
+boot or program stage, then **Ready to run** with a **Run code** button.
+Open **Show timing timeline** for image-access statistics and other diagnostics,
+and **Download timings** for a debug report.
 The editor stays visible while the status area scrolls independently.
 See the [theme, progress and editor follow-up](results/OBSERVABILITY.md) for
 implementation details and verification status.
+The [readiness follow-up](results/READINESS.md) explains why image coverage is
+not a startup percentage.
 
 An isolated public experiment using the browser-local Chromium frontend from
 [`mxschmitt/try-playwright`](https://github.com/mxschmitt/try-playwright), source

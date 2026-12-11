@@ -20,7 +20,7 @@ const phaseLabels: Record<string, string> = {
   'session-sdk-loaded': 'Checking browser capabilities',
   'session-boot-start': 'Preparing the browser runtime',
   'session_kernel_created': 'Waiting for Linux command readiness',
-  'session-ready': 'Linux is ready',
+  'session-ready': 'Ready to run',
   warm_run_start: 'Preparing this Run',
   'session-reuse': 'Reusing the Linux session',
   work_mount_start: 'Preparing a fresh working folder',
@@ -102,7 +102,7 @@ function observe(event: Event) {
     } else if (detail.state === 'retired' || detail.state === 'stopped') {
       state.mode = 'stopped'; headline(detail.state === 'retired' ? 'Linux discarded' : 'Linux stopped')
     } else if (detail.state === 'ready' && state.mode !== 'running') {
-      state.mode = 'ready'; headline('Linux is ready')
+      state.mode = 'ready'; headline('Ready to run')
     }
     publish(true); return
   }

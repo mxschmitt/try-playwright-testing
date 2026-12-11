@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
   }))
   await page.goto('/playwright/gallery/index.html?execution=unkernel')
   await page.evaluate(() => window.mount({ story: 'try-playwright-frontend/components/App/index/Desktop' }))
-  await expect(page.getByRole('status')).toHaveText('Linux is ready')
+  await expect(page.getByRole('status')).toHaveText('Ready to run')
 })
 
 test('image progress counts streamed bytes and unique ranges independently, including pre-header start', async ({ page }) => {
@@ -32,7 +32,10 @@ test('image progress counts streamed bytes and unique ranges independently, incl
     return api.diagnosticReport().image
   })
   expect(result).toMatchObject({ received: 148, covered: 96, total: 1024, requests: 3, active: 0, errors: 1 })
-  await expect(page.getByRole('progressbar', { name: 'Image blocks loaded' })).toHaveAttribute('value', '96')
+  await expect(page.getByRole('progressbar', { name: 'Image blocks loaded' })).toHaveCount(0)
+  await expect(page.getByTestId('image-progress-bytes')).not.toBeVisible()
+  await page.getByText('Show timing timeline', { exact: true }).click()
+  await expect(page.getByTestId('image-progress-bytes')).toContainText('9.4% of the image')
 })
 
 test('boot and Run events retain separate clocks and export structured guest timings without stdout', async ({ page }, testInfo) => {

@@ -67,7 +67,7 @@ test('an old disposer cannot retire the current activation after a delayed runti
     await selectMode(page, true)
     releaseImport()
 
-    await expect(page.getByRole('status')).toHaveText('Linux is ready')
+    await expect(page.getByRole('status')).toHaveText('Ready to run')
     await expect(page.getByRole('button', { name: 'Reset Linux', exact: true })).toBeEnabled()
     await expect(page.getByTestId('app-editor-column').locator('p[role="alert"]')).toHaveCount(0)
     const trace = await page.evaluate(() => (window as any).importRaceTrace)

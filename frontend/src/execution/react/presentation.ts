@@ -7,6 +7,7 @@ export interface SessionStatusProps {
   resetting: boolean
   error: string
   reset(): Promise<void>
+  run(): Promise<void>
 }
 
 interface ExecutionPresentation {

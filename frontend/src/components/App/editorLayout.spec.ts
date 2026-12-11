@@ -16,7 +16,7 @@ test('the editor remains visible and stops resizing beside runtime progress', as
   }))
   await page.emulateMedia({ colorScheme: 'dark' })
   await page.goto('/?execution=unkernel&no-analytics')
-  await expect(page.getByRole('status')).toHaveText('Linux is ready')
+  await expect(page.getByRole('status')).toHaveText('Ready to run')
   await expect(page.locator('.monaco-editor .view-line').first()).toBeVisible()
 
   const observations = []

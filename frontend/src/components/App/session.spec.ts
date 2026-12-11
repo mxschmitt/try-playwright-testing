@@ -126,7 +126,7 @@ test('Reset during initial preparation ignores the superseded preparation error'
   await expect.poll(() => page.evaluate(() => (window as any).appSessionTrace.readyKernels))
     .toEqual([2])
   await expect(page.getByRole('button', { name: 'Reset Linux', exact: true })).toBeEnabled()
-  await expect(page.getByRole('status')).toHaveText('Linux is ready')
+  await expect(page.getByRole('status')).toHaveText('Ready to run')
   await expect(page.getByTestId('app-editor-column').locator('p[role="alert"]')).toHaveCount(0)
   const trace = await page.evaluate(() => (window as any).appSessionTrace)
   expect(trace).toMatchObject({ kernels: 2, stops: 1, spawns: 0, readyKernels: [2] })
