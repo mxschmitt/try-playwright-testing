@@ -294,7 +294,8 @@ Removing unrelated files gives limited lazy-read savings.
 
 For this pinned Chromium workload, the completed confirmation supports an
 **opt-in performance build** with selective own-cache background preload and
-the matched compilation cache. That build is being prepared separately.
+the matched compilation cache. Both optional build profiles have now passed
+the separate [service-worker and lifecycle qualification](PERFORMANCE-SHIPPING.md).
 Keep the capability behind the execution-backend abstraction, bound to its
 source/image version, cancellable/resettable and opt-in until broader
 workloads qualify. Expose warming separately from Linux readiness;
@@ -307,9 +308,9 @@ Use the latest supported cache-turn policy in qualified native-header hosts.
 Before enabling it on the current Pages frontend, narrowly support valid
 cache-key queries in the owner-scoped image observer **and forward them to
 the backing image URL**. Merely accepting then stripping a key would keep
-the shared HTTP-cache key. This compatibility change still requires actual
-service-worker/Reset/Cancel/failure qualification. No deployed setting is
-silently changed by these experiments.
+the shared HTTP-cache key. The staged profiles passed those service-worker,
+Reset, Cancel and failure checks in the separate shipping qualification.
+Public CDN deployment remains a separate check.
 
 Keep matched V8 cache generation, source/runtime guards, delivery, actual
 acceptance diagnostics and cleanup explicit. Its loader uses private Node

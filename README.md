@@ -57,6 +57,10 @@ worker, or **task-preload-cache** to add guarded Playwright compiled-code caches
 All profiles retain the full image and reuse Linux between successful Runs.
 The choice is fixed at build time; it adds no per-visitor runtime switch.
 See [profile setup and tradeoffs](tools/unkernel/README-PERFORMANCE.md).
+Both optional profiles passed a production-build loopback qualification through
+the isolation service worker, including first/repeat Runs, Reset and Cancel.
+The [shipping report](results/PERFORMANCE-SHIPPING.md) records the checks,
+published cache assets and the corrected verification-script failure.
 
 In the controlled offline comparison, median navigation to the first screenshot
 was **33.425 s** for current-SDK lazy loading, **22.015 s** for task preloading,
