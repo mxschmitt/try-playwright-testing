@@ -33,7 +33,9 @@
         const url = new URL(request.url);
         if (url.origin !== scope.origin || !url.pathname.startsWith(prefix)) return null;
         const parts = url.pathname.slice(prefix.length).split("/");
-        if (url.search || url.hash || parts.length !== 3
+        const blockKey = /^\?kwb=(0|[1-9]\d*)$/.exec(url.search);
+        if ((url.href.includes("?") && (!blockKey || !Number.isSafeInteger(Number(blockKey[1]))))
+            || url.hash || parts.length !== 3
             || !token.test(parts[0]) || !token.test(parts[1]) || parts[2] !== "chromium.erofs")
             return Promise.resolve(new Response("Invalid image observer route.", { status: 400 }));
         if (!["GET", "HEAD"].includes(request.method))
@@ -66,9 +68,10 @@
             emit("start");
             let response;
             try {
-                // The actual fetch URL/cache key stays the original CDN asset.
+                // Keep the fixed CDN asset and SDK block key. Distinct keys avoid
+                // overlapping range requests competing for one HTTP cache entry.
                 // Request's method, headers, cache, credentials and signal survive.
-                response = await fetch(new Request(image.href, request));
+                response = await fetch(new Request(image.href + url.search, request));
             } catch (error) {
                 emit("error", { error: "Image request failed." });
                 throw error;

@@ -13,14 +13,20 @@ test('browser configuration accepts bounded same-origin assets and an optional r
       relative: validateConfig({
         sdk: 'sdk/custom.mjs', images: { chromium: 'custom.erofs' },
       }),
+      performance: ['task-preload', 'task-preload-cache'].map(profile => validateConfig({ performance: {
+        profile, imageSha256: 'cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651',
+        sdkVersion: '0.3.0-261211-8c60aa6',
+      } }).performance),
     }
   })
   expect(result.defaults.sdk).toBe('http://localhost:3100/unkernel/sdk/web.mjs')
   expect(result.defaults.images.chromium).toBe('http://localhost:3100/unkernel/chromium.erofs')
   expect(result.defaults.wisp).toBeUndefined()
+  expect(result.defaults.performance).toBeUndefined()
   expect(result.custom).toMatchObject({ memoryMiB: 512, cpus: 1, timeoutMs: 1000, wisp: 'ws://127.0.0.1:8080/wisp/' })
   expect(result.relative.sdk).toBe('http://localhost:3100/unkernel/sdk/custom.mjs')
   expect(result.relative.images.chromium).toBe('http://localhost:3100/unkernel/custom.erofs')
+  expect(result.performance.map(profile => profile.profile)).toEqual(['task-preload', 'task-preload-cache'])
 })
 
 test('browser configuration refuses remote code, unsupported options and unbounded resources', async ({ page }) => {
@@ -36,6 +42,11 @@ test('browser configuration refuses remote code, unsupported options and unbound
       { browsersPath: '/opt/\ninvalid' }, { wisp: 'ws://public.example/wisp/' },
       { wisp: 'wss://user:password@relay.example/wisp/' },
       { wisp: 'wss://relay.example/wisp/?token=secret' },
+      ...[null, [], {}, { profile: 'standard' }, { profile: 'task-preload' },
+        { profile: 'task-preload', imageSha256: 'a'.repeat(64), sdkVersion: '0.3.0-261211-8c60aa6' },
+        { profile: 'task-preload', imageSha256: 'cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651', sdkVersion: 'latest' },
+        { profile: 'task-preload-cache', imageSha256: 'cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651', sdkVersion: '0.3.0-261211-8c60aa6', cacheTurns: true },
+      ].map(performance => ({ performance })),
     ].map(value => {
       try { validateConfig(value); return true } catch { return false }
     })

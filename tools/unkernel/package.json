@@ -4,6 +4,7 @@
   "type": "module",
   "engines": { "node": ">=24" },
   "dependencies": {
-    "unkernel": "0.2.0-261127-3b71fa5"
+    "unkernel": "0.2.0-261127-3b71fa5",
+    "unkernel-performance": "npm:unkernel@0.3.0-261211-8c60aa6"
   }
 }

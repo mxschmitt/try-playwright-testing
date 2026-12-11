@@ -4,13 +4,14 @@ import { createRequire } from 'node:module';
 import { parseArgs } from 'node:util';
 const require = createRequire(new URL('../frontend/package.json', import.meta.url));
 const {chromium}=require('playwright-core');
-const {values}=parseArgs({strict:true,options:{url:{type:'string'},out:{type:'string'}}});
+const {values}=parseArgs({strict:true,options:{url:{type:'string'},out:{type:'string'},'allow-loopback':{type:'boolean'},'expected-profile':{type:'string'}}});
 if(!values.url||!values.out)throw Error('Supply --url HTTPS_PAGES_URL --out NEW_RECEIPT_DIRECTORY');
 const target=new URL(values.url);
-if(target.protocol!=='https:')throw Error('Use the actual HTTPS deployment');
+if(target.username||target.password||target.hash||target.search||!(target.protocol==='https:'||(values['allow-loopback']&&target.protocol==='http:'&&['127.0.0.1','localhost','[::1]'].includes(target.hostname))))throw Error('Use HTTPS, or explicitly allow a loopback HTTP preview without credentials or query');
+if(values['expected-profile']&&!['task-preload','task-preload-cache'].includes(values['expected-profile']))throw Error('Unknown performance profile');
 const out=values.out;
 fs.mkdirSync(out);
-const result={kind:'github-pages-real-guest-qualification',url:target.href,startedAt:new Date().toISOString(),success:false,runs:[],requests:[],pageErrors:[],browserClosed:false};
+const result={kind:'github-pages-real-guest-qualification',url:target.href,expectedProfile:values['expected-profile'],startedAt:new Date().toISOString(),success:false,runs:[],requests:[],pageErrors:[],browserClosed:false};
 const save=()=>fs.writeFileSync(out+'/result.json',JSON.stringify(result,null,2)+'\n');
 const must=(v,m)=>{if(!v)throw Error(m)};
 let browser, timeout;
@@ -23,7 +24,18 @@ try {
  await cdp.detach();
  const context=await browser.newContext({viewport:{width:1500,height:1100},serviceWorkers:'allow',acceptDownloads:true});
  const page=await context.newPage();
- page.on('request',r=>{if(result.requests.length<4096){const u=new URL(r.url());result.requests.push({url:u.origin+u.pathname,method:r.method(),range:r.headers().range});}else result.requestOverflow=true});
+ page.on('request', request => {
+  if (result.requests.length >= 4096) { result.requestOverflow = true; return; }
+  const url = new URL(request.url());
+  const http = ['http:', 'https:'].includes(url.protocol);
+  result.requests.push({
+   url: http ? url.origin + url.pathname : url.protocol,
+   protocol: url.protocol, path: http ? url.pathname : undefined,
+   cacheKey: http && url.pathname.endsWith('.erofs') && url.searchParams.has('kwb')
+    ? Number(url.searchParams.get('kwb')) : undefined,
+   method: request.method(), range: request.headers().range,
+  });
+ });
  result.mainNavigations=[];
  page.on('framenavigated',frame=>{if(frame===page.mainFrame())result.mainNavigations.push({url:frame.url(),at:new Date().toISOString()})});
  result.imageResponses=[];
@@ -43,6 +55,11 @@ try {
  result.isolation={crossOriginIsolated:await page.evaluate(()=>crossOriginIsolated),serviceWorkerControlled:await page.evaluate(()=>Boolean(navigator.serviceWorker.controller)),readyAt:new Date().toISOString()};
  await page.waitForFunction(()=>window.monacoEditorModel&&window.__qualification.events.some(e=>e.detail.phase==='session-ready'),null,{timeout:190000});
  result.initialEvents=await page.evaluate(()=>window.__qualification.events);
+ if(values['expected-profile']){
+  must(result.isolation.serviceWorkerControlled,'Performance preview must exercise the isolation service worker');
+  must(result.initialEvents.some(e=>e.detail.phase==='performance-profile'&&e.detail.data.profile===values['expected-profile']),'Configured performance profile absent');
+  must(result.initialEvents.some(e=>e.detail.phase==='image-observer'&&e.detail.data.available===true),'Actual image observer unavailable');
+ }
  result.defaultSource=await page.evaluate(()=>window.monacoEditorModel.getValue());
  fs.writeFileSync(out+'/default-as-run.cjs',result.defaultSource);
  const runButton=page.getByRole('button',{name:'Run',exact:true});
@@ -86,6 +103,7 @@ try {
  }
  const first=await run('default-first',undefined,true);await png(first,'default-first');
  const second=await run('default-repeat',undefined,true);await png(second,'default-repeat');
+ if(values['expected-profile']==='task-preload-cache')for(const row of [first,second])must(row.events.some(e=>e.detail.phase==='performance-cache'&&e.detail.data.accepted===2&&e.detail.data.fallback===0),'Both compilation caches must be accepted');
  must(first.sessionId===second.sessionId&&first.runId!==second.runId,'OS reuse / fresh Run identities');
  must(first.png.sha256===second.png.sha256,'Repeated screenshot bytes differ');
  for(const row of [first,second])for(const marker of ['Program entered; Node uptime:','Load Playwright:','Launch Chromium:','Create page:','Page content and click:','Take screenshot:','Close Chromium:','It works!'])must(row.output.includes(marker),row.label+' missing '+marker);
@@ -127,9 +145,14 @@ try {
  const recovery=await run('recovery-after-cancel',"console.log('recovery-passed');",true);
  must(recovery.output.includes('recovery-passed')&&recovery.sessionId!==cancelled.detail.sessionId,'Recovery did not use fresh Linux');
  result.finalEvents=await events();
+ if(values['expected-profile']){
+  must(result.finalEvents.some(e=>e.detail.phase==='performance-preload'&&e.detail.data.phase==='end'&&e.detail.data.success===true&&e.detail.data.completed===223&&e.detail.data.errors===0),'Selective preload did not complete');
+  must(result.imageResponses.some(r=>r.fromServiceWorker&&r.status===206),'No image range passed through service worker');
+  must(result.requests.some(r=>Number.isSafeInteger(r.cacheKey)&&r.cacheKey>=0),'No keyed image request observed');
+ }
  result.eventOverflow=await page.evaluate(()=>window.__qualification.overflow);
  must(!result.eventOverflow&&!result.requestOverflow,'Observer overflow');must(result.pageErrors.length===0,'Frontend page error');
- must(!result.requests.some(r=>['/api/','/service/','/file-uploads/'].some(prefix=>new URL(r.url).pathname.includes(prefix))),'Local mode made execution API request');
+ must(!result.requests.some(r=>['/api/','/service/','/file-uploads/'].some(prefix=>r.path?.includes(prefix))),'Local mode made execution API request');
  await Promise.all(responseObservers);
  result.success=true;
  })(),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('Fixed 900-second observer deadline exceeded')),900000)})]);

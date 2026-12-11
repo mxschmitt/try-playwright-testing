@@ -14,12 +14,6 @@ implementation details and verification status.
 The [readiness follow-up](results/READINESS.md) explains why image coverage is
 not a startup percentage.
 
-The [performance investigation](results/PERFORMANCE.md) traces delivery, boot,
-Playwright loading and execution, with image/compression/preload comparisons
-and confirmed cache/transport results. Its experimental branch includes a
-manual loopback viewer and reproducible measurement helpers. Those experiments
-have not automatically redeployed the public site.
-
 An isolated public experiment using the browser-local Chromium frontend from
 [`mxschmitt/try-playwright`](https://github.com/mxschmitt/try-playwright), source
 commit `60cffda55e2ce91cbde09777752c3712794fdb00`.
@@ -44,7 +38,14 @@ This is one Chrome qualification, not a performance or memory-leak benchmark.
 Run **GitHub Pages experiment** in the Actions tab, with `probe_only` unchecked.
 The workflow downloads the pinned Chromium image from the temporary release,
 verifies it, stages the pinned SDK and builds with the repository's Pages base
-path. Publishing results commits does not automatically redeploy the site.
+path. Publishing source commits does not automatically redeploy the site.
+
+The `performance_profile` input defaults to **standard**. Optional
+**task-preload** warms the default task's image regions; **task-preload-cache**
+also adds guarded Playwright compilation caches. All retain the full image
+and reuse Linux. See the [performance findings and tradeoffs](docs/browser-performance.md)
+and [local setup](UNKERNEL.md#optional-performance-profiles). These are build-time
+choices; pushing source does not redeploy the site.
 
 The release image and generated SDK assets are intentionally absent from Git.
 Their redistribution notices and source/build provenance must accompany the

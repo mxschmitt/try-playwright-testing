@@ -6,6 +6,14 @@ on:
         description: Deploy only the small HTTP diagnostics, without the guest image
         type: boolean
         default: false
+      performance_profile:
+        description: Browser runtime profile, fixed when this site is built
+        type: choice
+        default: standard
+        options:
+          - standard
+          - task-preload
+          - task-preload-cache
 permissions:
   contents: read
 concurrency:
@@ -19,8 +27,20 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
-          node-version: '24'
+          node-version: '24.20.0'
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+      - name: Download pinned optional Playwright cache assets
+        if: ${{ !inputs.probe_only && inputs.performance_profile == 'task-preload-cache' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PERFORMANCE_CACHE_DIR: ${{ runner.temp }}/performance-cache
+        run: |
+          mkdir -p "$PERFORMANCE_CACHE_DIR"
+          for asset in descriptor.json compile.cjs preload.cjs spec.cjs coreBundle.bin utilsBundle.bin metadata.json CACHE-ASSETS.md LICENSE-PLAYWRIGHT NOTICE-PLAYWRIGHT LICENSE-TRY-PLAYWRIGHT; do
+            gh release download performance-cache-20261211-v1 \
+              --repo "$GITHUB_REPOSITORY" --pattern "$asset" --dir "$PERFORMANCE_CACHE_DIR"
+          done
+          printf 'BROWSER_PERFORMANCE_CACHE_DIR=%s\n' "$PERFORMANCE_CACHE_DIR" >> "$GITHUB_ENV"
       - name: Build browser-local playground
         if: ${{ !inputs.probe_only }}
         env:
@@ -28,10 +48,11 @@ jobs:
           VITE_LOCAL_ONLY: '1'
           VITE_GITHUB_PAGES: '1'
           VITE_BASE_PATH: /try-playwright-testing/
+          BROWSER_PERFORMANCE_PROFILE: ${{ inputs.performance_profile }}
         run: |
           npm ci --prefix tools/unkernel
           npm ci --prefix frontend
-          node --test scripts/image-observer.test.mjs tools/unkernel/prepare-preview.test.mjs
+          node --test scripts/image-observer.test.mjs tools/unkernel/prepare-preview.test.mjs tools/unkernel/stage-performance.test.mjs tools/unkernel/profiles/*.test.mjs
           node tools/unkernel/prepare-preview.mjs
           npm run build --prefix frontend
       - name: Add hosting diagnostics

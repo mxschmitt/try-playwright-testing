@@ -66,6 +66,58 @@ function diagnostic(session: Session, phase: string, data?: unknown): void {
   } catch { /* Diagnostics do not change execution. */ }
 }
 
+function preloadDiagnostic(session: Session, message: string): boolean {
+  if (!session.config?.performance || message.length > 4096 || !message.startsWith('[performance-preload] ')) return false
+  try {
+    const data = JSON.parse(message.slice('[performance-preload] '.length))
+    if (!data || typeof data !== 'object') return false
+    // The worker's failure handler has no version envelope. Successful events
+    // must identify the frozen task/background plan before becoming telemetry.
+    if (data.phase === 'failure') {
+      diagnostic(session, 'performance-preload', { phase: 'failure' })
+      return true
+    }
+    if (data.version !== 1 || data.planPhase !== 'task' || data.mode !== 'background') return false
+    const result: Record<string, unknown> = { phase: data.phase }
+    const integer = (key: string) => Number.isSafeInteger(data[key]) && data[key] >= 0
+    if (data.phase === 'start') {
+      if (data.imageSha256 !== session.config.performance.imageSha256
+        || !['ranges', 'coveredBytes', 'parallel'].every(integer)) return false
+      for (const key of ['ranges', 'coveredBytes', 'parallel']) result[key] = data[key]
+    } else if (data.phase === 'end') {
+      if (typeof data.success !== 'boolean' || !['completed', 'errors', 'bytesDelta', 'requestsDelta'].every(integer)
+        || !Number.isFinite(data.elapsedMs) || data.elapsedMs < 0) return false
+      for (const key of ['success', 'completed', 'errors', 'elapsedMs', 'bytesDelta', 'requestsDelta']) result[key] = data[key]
+    } else if (data.phase !== 'read-error') return false
+    diagnostic(session, 'performance-preload', result)
+    return true
+  } catch { return false }
+}
+
+function cacheDiagnostic(session: Session, line: string): boolean {
+  if (session.config?.performance?.profile !== 'task-preload-cache' || line.length > 4096) return false
+  try {
+    const data = JSON.parse(line)
+    if (data?.kind !== 'pw-cached-data-stats' || typeof data.available !== 'boolean'
+      || !Array.isArray(data.loads) || data.loads.length > 3) return false
+    const counts = { accepted: 0, fallback: 0, disabled: 0 }
+    const seen = new Set<string>()
+    for (const load of data.loads) {
+      if (!load || !['accepted', 'fallback', 'disabled'].includes(load.status)) return false
+      if (load.status !== 'disabled'
+        && !['/opt/node_modules/playwright-core/lib/coreBundle.js', '/opt/node_modules/playwright-core/lib/utilsBundle.js'].includes(load.file)) return false
+      const key = load.status === 'disabled' ? 'disabled' : load.file
+      if (seen.has(key)) return false
+      seen.add(key)
+      counts[load.status as keyof typeof counts]++
+    }
+    // These are guest-loader reports, not a host assertion that the program
+    // used a cache. Rejection retains the loader's ordinary source compilation.
+    diagnostic(session, 'performance-cache', { available: data.available, ...counts, expected: 2, source: 'guest cache loader' })
+    return true
+  } catch { return false }
+}
+
 function withSignal<T>(promise: Promise<T>, signal: AbortSignal): Promise<T> {
   if (signal.aborted) return Promise.reject(signal.reason)
   return new Promise((resolve, reject) => {
@@ -161,6 +213,7 @@ async function boot(session: Session, previous?: Session): Promise<Session> {
     diagnostic(session, 'session-config-loading')
     const config = session.config = await readConfig(signal)
     diagnostic(session, 'session-boot-start', { cpus: config.cpus, memoryMiB: config.memoryMiB })
+    diagnostic(session, 'performance-profile', config.performance ?? { profile: 'standard' })
     diagnostic(session, 'session-sdk-loading')
     const sdk = session.sdk = await withSignal(import(/* @vite-ignore */ new URL(config.sdk, location.href).href), signal)
     diagnostic(session, 'session-sdk-loaded')
@@ -172,18 +225,22 @@ async function boot(session: Session, previous?: Session): Promise<Session> {
     diagnostic(session, 'image-observer', { available: image.available })
     const wisp = config.wisp
     let runtimeLogs = 0
+    let preloadLogs = 0
     // No host filesystem is mounted during preparation. Each Run mounts its
     // own bounded MemoryFs after the operating system has become ready.
     session.vm = await sdk.createKernel({
       worker: true,
       distro: {
         kind: 'http', url: image.url, readOnly: true,
+        ...(config.performance ? { cacheTurns: true } : {}),
       },
       cpus: config.cpus, memoryMiB: config.memoryMiB, signal,
       ...(wisp ? { net: { kind: 'net', backend: { kind: 'wisp', servers: [wisp] } } } : {}),
       onProgress: (progress: unknown) => diagnostic(session, 'session_kernel_progress', progress),
       log: (message: string) => {
-        if (runtimeLogs++ < 60) diagnostic(session, 'runtime-log', { message: String(message).slice(0, 600) })
+        const text = String(message)
+        if (preloadLogs < 8 && preloadDiagnostic(session, text)) preloadLogs++
+        if (runtimeLogs++ < 60) diagnostic(session, 'runtime-log', { message: text.slice(0, 600) })
       },
     })
     if (signal.aborted || current !== session) {
@@ -251,6 +308,7 @@ export async function runWarmLocalCode(
   let mount: any
   let output = ''
   let pendingLine = ''
+  let cacheReported = false
   let response: ExecutionResponse = { success: false }
   const runId = crypto.randomUUID()
   const append = (text: string) => {
@@ -264,6 +322,7 @@ export async function runWarmLocalCode(
     const lines = pendingLine.split('\n')
     pendingLine = lines.pop() ?? ''
     for (const line of lines) {
+      if (session && !cacheReported) cacheReported = cacheDiagnostic(session, line)
       const stages: Record<string, string> = {
         'Loading Playwright': 'Loading Playwright', 'Launching Chromium': 'Launching Chromium',
         'Creating page': 'Creating the browser page', 'Running page actions': 'Running page actions',
