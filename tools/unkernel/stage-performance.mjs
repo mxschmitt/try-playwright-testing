@@ -5,94 +5,40 @@ import * as fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
-import {stageSelectivePreload, validateHotPlan} from '../../scripts/performance/preload-extension.mjs';
-import {validateStockCacheDescriptor} from '../../scripts/performance/cache-extension.mjs';
+import {taskPreloadPlan} from './profiles/task-plan.mjs';
+import {stageSelectivePreload, validateHotPlan} from './profiles/preload.mjs';
+import {validateStockCacheDescriptor} from './profiles/cache.mjs';
 
 const sdkVersion = '0.3.0-261211-8c60aa6';
 const imageSha256 = 'cffe14c6af743d1937b2eaf134990145f5b561275f5b12bb34fda022a4aa4651';
 const imageBytes = 213225472;
-const taskPlanSha256 = '6fdfcc90e973b4aa96129880d27022f53ddc624dfad08b5f05d83344e3551b6d';
+const taskPlanSha256 = 'acd7821c77400f42cebd7233fe08d2077c7feed1bc7bfde52f9705daa6bfeee4';
 const derivedWebSha256 = '00bedb609d5fa205e45524287d4b33ddaa031acf81fa93353d2a4637980d7d4b';
 const cacheDescriptorSha256 = '9904931fffc1f34ef6c78aed16733977961faa84e273de9c85efae71ed8c9210';
-const cacheAdapterSha256 = 'e592e0a4c77e7ba1abc3ba11c4dfdd8b9fd6f02fc47f24d719c36cbbd0c65136';
-const sdkPins = Object.freeze({
-  "_chunks/cli-imports.mjs": {
-    "bytes": 1053,
-    "sha256": "36f7f2687a3ef7e3014afc0d5c010f1655a86c9b18e7292a5dc0cf26e34eb460"
-  },
-  "_chunks/client.mjs": {
-    "bytes": 179350,
-    "sha256": "c9cc231ed46a169b6a5dadf040dd5e19ecde25152bb0b09ad1ead1425c44075b"
-  },
-  "_chunks/core.mjs": {
-    "bytes": 1108248,
-    "sha256": "89964df580cfd84757be69612c7d9d0d8b7f78fd8bafb1aaad91722821071c92"
-  },
-  "_chunks/index.d.mts": {
-    "bytes": 454354,
-    "sha256": "deacadc6494423e46244d2530c1ea6f240c6d9cd10e6d0228f90e089e788228e"
-  },
-  "_chunks/node.mjs": {
-    "bytes": 442833,
-    "sha256": "c0772406cc13719aabd67fecdbd9eec5ae4a399648f44074208a7eee867deebe"
-  },
-  "_chunks/rolldown-runtime.mjs": {
-    "bytes": 382,
-    "sha256": "4b292861a6f77cc1c93684dd21d7538f51ab2bef9620069486d9869ca39f86d5"
-  },
-  "_chunks/vk-host.mjs": {
-    "bytes": 410,
-    "sha256": "31144191d1f426a40633952cde4cca66d71a5c77cc34a6741b12bc51e058561e"
-  },
-  "_chunks/vk-shader.mjs": {
-    "bytes": 43,
-    "sha256": "10fa58e384c1786282a938145f8f36b36bc9b2e70d73c48134b0c0c018afb4e7"
-  },
-  "cli.d.mts": {
-    "bytes": 9,
-    "sha256": "f4c5cf9bb78e85f15dc27180260637cf24b2a24bc39e0788783a3accc4dde614"
-  },
-  "cli.mjs": {
-    "bytes": 44742,
-    "sha256": "7962beb21c321d7a09d6124c319647a93d4a0ebd736143e9e7ad1be22b8f6c5e"
-  },
-  "kwvk-naga.wasm": {
-    "bytes": 1478369,
-    "sha256": "62e1aaeb43fcff7eb0696137816f6f3de628294565f44d89e73e672c51c0efae"
-  },
-  "node.d.mts": {
-    "bytes": 26543,
-    "sha256": "3b0e8ede5083c992bb2c84d8656c6b4d52f5b7c5e31a072b1200473b3e5e9394"
-  },
-  "node.mjs": {
-    "bytes": 8444,
-    "sha256": "d4e94f2e9900abb4d674d311e35bba963ff1beb0eb75d364b052ef12b09353f1"
-  },
-  "unkernel.wasm": {
-    "bytes": 13346400,
-    "sha256": "462be42ae29e3b0797dbb49fd55bf1a092d8b7f31c4dcd781c42038edd52d61b"
-  },
-  "virgl.mjs": {
-    "bytes": 112812,
-    "sha256": "ab244c6bbd34b22a36a3042b01acb92412d109ef7f6ca61c41abc1b2d8276115"
-  },
-  "virgl.wasm": {
-    "bytes": 490165,
-    "sha256": "8d0fa5ff9ac7c9360f82fd3d88b530e2d9510076d0d6fef0a7ff2cb344d35979"
-  },
-  "web.d.mts": {
-    "bytes": 61298,
-    "sha256": "d26833614a18e8abe03870d24e8a18ed7d2359bd2845ca10c4dba5d5dd9cbc3f"
-  },
-  "web.mjs": {
-    "bytes": 518984,
-    "sha256": "ccdec27a04d1ad6439ed2aafce2cef2943b85384b41242b6c2c3cb739185fc90"
-  }
-});
+const cacheAdapterSha256 = '4e41946581a58b8281d187700ba03d07b85f2fff1cf6bb5499531404c953d020';
+const sdkPins = Object.freeze(Object.fromEntries([
+  ["_chunks/cli-imports.mjs", 1053, "36f7f2687a3ef7e3014afc0d5c010f1655a86c9b18e7292a5dc0cf26e34eb460"],
+  ["_chunks/client.mjs", 179350, "c9cc231ed46a169b6a5dadf040dd5e19ecde25152bb0b09ad1ead1425c44075b"],
+  ["_chunks/core.mjs", 1108248, "89964df580cfd84757be69612c7d9d0d8b7f78fd8bafb1aaad91722821071c92"],
+  ["_chunks/index.d.mts", 454354, "deacadc6494423e46244d2530c1ea6f240c6d9cd10e6d0228f90e089e788228e"],
+  ["_chunks/node.mjs", 442833, "c0772406cc13719aabd67fecdbd9eec5ae4a399648f44074208a7eee867deebe"],
+  ["_chunks/rolldown-runtime.mjs", 382, "4b292861a6f77cc1c93684dd21d7538f51ab2bef9620069486d9869ca39f86d5"],
+  ["_chunks/vk-host.mjs", 410, "31144191d1f426a40633952cde4cca66d71a5c77cc34a6741b12bc51e058561e"],
+  ["_chunks/vk-shader.mjs", 43, "10fa58e384c1786282a938145f8f36b36bc9b2e70d73c48134b0c0c018afb4e7"],
+  ["cli.d.mts", 9, "f4c5cf9bb78e85f15dc27180260637cf24b2a24bc39e0788783a3accc4dde614"],
+  ["cli.mjs", 44742, "7962beb21c321d7a09d6124c319647a93d4a0ebd736143e9e7ad1be22b8f6c5e"],
+  ["kwvk-naga.wasm", 1478369, "62e1aaeb43fcff7eb0696137816f6f3de628294565f44d89e73e672c51c0efae"],
+  ["node.d.mts", 26543, "3b0e8ede5083c992bb2c84d8656c6b4d52f5b7c5e31a072b1200473b3e5e9394"],
+  ["node.mjs", 8444, "d4e94f2e9900abb4d674d311e35bba963ff1beb0eb75d364b052ef12b09353f1"],
+  ["unkernel.wasm", 13346400, "462be42ae29e3b0797dbb49fd55bf1a092d8b7f31c4dcd781c42038edd52d61b"],
+  ["virgl.mjs", 112812, "ab244c6bbd34b22a36a3042b01acb92412d109ef7f6ca61c41abc1b2d8276115"],
+  ["virgl.wasm", 490165, "8d0fa5ff9ac7c9360f82fd3d88b530e2d9510076d0d6fef0a7ff2cb344d35979"],
+  ["web.d.mts", 61298, "d26833614a18e8abe03870d24e8a18ed7d2359bd2845ca10c4dba5d5dd9cbc3f"],
+  ["web.mjs", 518984, "ccdec27a04d1ad6439ed2aafce2cef2943b85384b41242b6c2c3cb739185fc90"],
+].map(([name, bytes, sha256]) => [name, {bytes, sha256}])));
 const must = (value, message) => { if (!value) throw Error(message); };
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const planUrl = new URL('../../results/performance/preload-task-plan.json', import.meta.url);
-const adapterUrl = new URL('../../scripts/performance/cache-extension.mjs', import.meta.url);
+const adapterUrl = new URL('./profiles/cache.mjs', import.meta.url);
 const inside = (parent, child) => child === parent || child.startsWith(parent + path.sep);
 
 async function present(file) {
@@ -150,9 +96,9 @@ export function verifyPerformanceSdkInventory(files, prefix = 'sdk/') {
 
 /** Read and validate the public immutable plan; no private receipt is required. */
 export async function readPerformancePlan() {
-  const bytes = await boundedFile(planUrl, 131072);
-  must(sha(bytes) === taskPlanSha256, 'Public preload plan differs from the qualified pin.');
-  const plan = validateHotPlan(JSON.parse(bytes));
+  const plan = structuredClone(taskPreloadPlan);
+  must(sha(JSON.stringify(plan)) === taskPlanSha256, 'Preload plan differs from the qualified pin.');
+  validateHotPlan(plan);
   must(plan.imageSha256 === imageSha256 && plan.imageBytes === imageBytes
     && plan.chunkSize === 262144 && plan.phase === 'task'
     && plan.ranges.length === 223 && plan.coveredBytes === 141819904,
@@ -201,9 +147,9 @@ function cacheEntry(descriptor) {
  * This verifies but does not copy the image: the caller owns image/notices/config.
  * No browser, guest, server, package script or SDK Node entry is executed.
  */
-export async function stagePerformanceProfile({profile = 'stock', sdkDist, image, out, cacheDir} = {}) {
-  must(['stock', 'task-preload', 'task-preload-cache'].includes(profile), 'Unknown performance profile.');
-  if (profile === 'stock') return {sdkEntry: 'sdk/web.mjs', config: {}, manifest: {profile: 'stock', staged: false}};
+export async function stagePerformanceProfile({profile = 'standard', sdkDist, image, out, cacheDir} = {}) {
+  must(['standard', 'task-preload', 'task-preload-cache'].includes(profile), 'Unknown performance profile.');
+  if (profile === 'standard') return {sdkEntry: 'sdk/web.mjs', config: {}, manifest: {profile: 'standard', staged: false}};
   must(typeof sdkDist === 'string' && typeof image === 'string' && typeof out === 'string'
     && sdkDist && image && out, 'Opt-in profiles require explicit sdkDist, image and NEW out paths.');
   must(profile === 'task-preload-cache' || cacheDir === undefined, 'Cache input requires the combined profile.');

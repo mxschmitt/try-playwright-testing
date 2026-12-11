@@ -14,3 +14,6 @@ tools/unkernel/node_modules/
 
 # Native image preparation helpers.
 __pycache__/
+
+# Generated benchmark evidence stays outside the source tree.
+results/performance/

@@ -18,5 +18,5 @@ identity; incompatible cached data falls back to source compilation.
 
 This is an experimental fixed-workload optimization, with fresh Node and
 Chromium processes on every Run. Full measurement and limitations are in
-results/PERFORMANCE-DEEPER.md in the source repository. It does not establish
+docs/browser-performance.md in the source repository. It does not establish
 all upstream tests, broad language support or a memory-leak guarantee.

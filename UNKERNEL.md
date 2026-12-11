@@ -42,7 +42,7 @@ and preparation errors cannot reactivate or update a later selection.
 ## Prepare assets
 
 A clone contains source, not a guest image or precompiled SDK assets.
-Use Node 24 or newer for the SDK tools:
+Use Node 24.20 or newer for the SDK tools:
 
 ```sh
 npm ci --prefix tools/unkernel
@@ -60,15 +60,60 @@ image hash before and after copying, and keeps the SDK's `LICENSE`,
 Use a new `--out` directory when restaging; `--sdk` can select an already
 installed copy of this exact package.
 
-For the optional `task-preload` and `task-preload-cache` profiles, use **Node
-24.20 or newer** and the [performance staging instructions](tools/unkernel/README-PERFORMANCE.md).
-These profiles use separately pinned SDK `0.3.0-261211-8c60aa6` and the exact
-full Chromium image. Standard staging continues to use the original SDK above.
-
 Open `http://127.0.0.1:5173/?execution=unkernel` in desktop Chrome. Vite binds
 loopback and sets the required isolation headers. The prepared integration
 has been exercised in outer Chrome 158 on Linux; other host browsers and
 operating systems need qualification.
+
+### Optional performance profiles
+
+Choose a profile before staging assets. `standard` keeps the original SDK;
+`task-preload` and `task-preload-cache` use pinned SDK
+`0.3.0-261211-8c60aa6` and the same full Chromium image. Use **Node 24.20 or
+newer** and install dependencies with `npm ci --prefix tools/unkernel` and
+`npm ci --prefix frontend`. The [performance note](docs/browser-performance.md)
+describes measured gains, transfer costs and workload limits.
+
+From a clean checkout without generated `frontend/public/unkernel/` assets,
+stage selective warming with:
+
+```sh
+UNKERNEL_IMAGE_PATH=/absolute/path/to/chromium.erofs \
+BROWSER_PERFORMANCE_PROFILE=task-preload \
+node tools/unkernel/prepare-preview.mjs
+```
+
+The helper verifies the pinned image and writes same-origin SDK/config assets.
+To download instead, set `UNKERNEL_IMAGE_URL` to the pinned release asset.
+It does not execute Linux during staging. For restaging into a separate output, use
+`stage.mjs --profile task-preload --out NEW_DIRECTORY` with the ordinary image
+and SHA256 arguments above.
+
+For the combined profile, first download the exact public cache assets:
+
+```sh
+mkdir -p .local/performance-cache
+for asset in descriptor.json compile.cjs preload.cjs spec.cjs coreBundle.bin utilsBundle.bin metadata.json CACHE-ASSETS.md LICENSE-PLAYWRIGHT NOTICE-PLAYWRIGHT LICENSE-TRY-PLAYWRIGHT; do
+  gh release download performance-cache-20261211-v1 \
+    --repo mxschmitt/try-playwright-testing --pattern "$asset" \
+    --dir .local/performance-cache
+done
+
+UNKERNEL_IMAGE_PATH=/absolute/path/to/chromium.erofs \
+BROWSER_PERFORMANCE_PROFILE=task-preload-cache \
+BROWSER_PERFORMANCE_CACHE_DIR="$PWD/.local/performance-cache" \
+node tools/unkernel/prepare-preview.mjs
+```
+
+This also requires the generated output to be absent. Staging checks the
+descriptor, cache/helper files, SDK and image pins, and retains their notices.
+The cache files are published with the frontend and fetched from the site's
+origin on the first Run. Source/runtime rejection falls back to ordinary
+compilation; missing or corrupt cache delivery fails preparation visibly.
+
+Build and serve normally after staging. On GitHub Pages, select the same
+`performance_profile` in the **GitHub Pages experiment** workflow; the workflow
+downloads and verifies the required assets. The default remains `standard`.
 
 ### Guest contents
 

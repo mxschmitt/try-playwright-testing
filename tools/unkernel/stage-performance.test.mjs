@@ -15,9 +15,9 @@ const exists = async file => { try { await fs.lstat(file); return true; }
   catch (error) { if (error.code === 'ENOENT') return false; throw error; } };
 const digest = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 
-test('stock is the default and does not resolve or write optional inputs', async () => {
+test('standard is the default and does not resolve or write optional inputs', async () => {
   const result = await stagePerformanceProfile();
-  assert.deepEqual(result, {sdkEntry: 'sdk/web.mjs', config: {}, manifest: {profile: 'stock', staged: false}});
+  assert.deepEqual(result, {sdkEntry: 'sdk/web.mjs', config: {}, manifest: {profile: 'standard', staged: false}});
 });
 
 test('the public task plan retains the qualified image, source and bounds', async () => {

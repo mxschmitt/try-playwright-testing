@@ -1,10 +1,8 @@
-// Experiment-only SDK derivative. Selective reads use the real worker HttpBase.
+// Build-only SDK profile. Selective reads use the actual worker image cache.
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import vm from 'node:vm';
-import {parseArgs} from 'node:util';
-import {fileURLToPath} from 'node:url';
 
 const sha = value => crypto.createHash('sha256').update(value).digest('hex');
 const must = (condition, message) => { if (!condition) throw Error(message); };
@@ -37,64 +35,6 @@ export function validateHotPlan(plan) {
   }
   must(total === plan.coveredBytes && seen.size === plan.chunks, 'Plan byte/chunk accounting differs.');
   return plan;
-}
-
-export function createHotPlan(receipt, rawReceipt, {phase = 'boot', chunkSize = 262144} = {}) {
-  must(['boot', 'task'].includes(phase), 'Plan phase must be boot or task.');
-  must([65536, 262144, 1048576].includes(chunkSize), 'Unsupported bounded chunk size.');
-  must(receipt.success === true && receipt.browserClosed === true && receipt.serverClosed === true,
-    'Derive only from a completed successful receipt with closure witnesses.');
-  must(receipt.http?.overflow === false && receipt.http.active === 0 && receipt.http.inflight === 0
-    && !receipt.eventOverflow, 'Source ledgers must be complete and closed.');
-  const image = receipt.http?.metadata?.imageMetadata;
-  must(/^[0-9a-f]{64}$/.test(image?.sha256 ?? '') && Number.isSafeInteger(image.bytes)
-    && image.bytes > 0, 'Receipt must pin the image SHA and byte size.');
-  const ready = receipt.events.find(event => event.type === 'try-playwright:warm-kernel'
-    && event.detail.state === 'ready' && event.detail.completedRuns === 0);
-  const end = phase === 'boot' ? ready : receipt.runs?.[0]?.events.find(event =>
-    event.detail.phase === 'warm_run_end' && event.detail.data.success === true);
-  const cutoff = Date.parse(end?.detail?.at);
-  must(Number.isFinite(cutoff), 'Missing exact recorded phase boundary.');
-  const chunks = new Set();
-  let completedResponses = 0, responseBytes = 0;
-  for (const row of receipt.http.rows) {
-    if (row.urlClass !== 'image' || row.method !== 'GET' || row.status !== 206 || !row.complete
-      || Date.parse(row.startedAt) + row.endMs > cutoff) continue;
-    const match = /^bytes=(\d+)-(\d+)$/.exec(row.range ?? '');
-    must(match && !row.error && row.ambiguousBodyBytes === 0, 'Unexpected completed image range.');
-    const start = Number(match[1]), end = Number(match[2]);
-    must(Number.isSafeInteger(start) && start >= 0 && Number.isSafeInteger(end)
-      && end < image.bytes && row.bodyBytes === end - start + 1, 'Inconsistent image range.');
-    completedResponses++; responseBytes += row.bodyBytes;
-    // First observed request order is retained; adjacent newly seen chunks coalesce below.
-    for (let chunk = Math.floor(start / chunkSize); chunk <= Math.floor(end / chunkSize); chunk++)
-      chunks.add(chunk);
-  }
-  must(chunks.size > 0 && chunks.size <= 8192, 'Empty or unbounded hot set.');
-  const ranges = [];
-  for (const chunk of chunks) {
-    const start = chunk * chunkSize, end = Math.min(image.bytes - 1, start + chunkSize - 1);
-    const previous = ranges.at(-1);
-    if (previous && previous.end + 1 === start && end - previous.start + 1 <= 4194304)
-      previous.end = end;
-    else ranges.push({start, end});
-  }
-  return validateHotPlan({
-    kind: 'source-bound-selective-worker-read-plan-v1', phase, chunkSize,
-    imageSha256: image.sha256, imageBytes: image.bytes,
-    receiptSha256: sha(rawReceipt), sourceArm: receipt.arm.id, cutoffAt: end.detail.at,
-    boundary: phase === 'boot' ? 'first-Linux-ready-event' : 'first-successful-Run-end-event',
-    completedResponses, responseBytes, chunks: chunks.size,
-    coveredBytes: ranges.reduce((sum, range) => sum + range.end - range.start + 1, 0),
-    ranges,
-    limitations: [
-      'Derived from one fixed offline workload; task plan is workload-specific and not generic browser demand.',
-      'Completed response ranges include read-ahead, not exact useful guest/file bytes.',
-      'Only valid for this exact immutable image and chunk size; controller must verify image SHA.',
-      'Warming uses HttpBase.read and can trigger unchanged adaptive read-ahead; actual transfer can exceed plan.',
-      'Preparation and all warm reads belong inside navigation timing; no HTTP-cache-hit assumption.',
-    ],
-  });
 }
 
 // This function is serialized into the actual embedded kernel worker. Keep it self-contained.
@@ -191,30 +131,4 @@ export async function stageSelectivePreload({sdkRoot, out, plan, mode = 'backgro
   };
   await fs.writeFile(path.join(output, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
   return manifest;
-}
-
-if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
-  const {values} = parseArgs({strict: true, options: {
-    receipt: {type: 'string'}, phase: {type: 'string', default: 'boot'},
-    'chunk-size': {type: 'string', default: '262144'}, 'plan-out': {type: 'string'},
-    sdk: {type: 'string'}, out: {type: 'string'}, plan: {type: 'string'},
-    mode: {type: 'string', default: 'background'}, parallel: {type: 'string', default: '4'},
-  }});
-  if (values.receipt) {
-    must(values['plan-out'] && !values.plan && !values.out && !values.sdk,
-      'Plan mode requires --receipt and a new --plan-out.');
-    const raw = await fs.readFile(values.receipt);
-    must(raw.length <= 24 * 1024 * 1024, 'Receipt exceeds bound.');
-    const plan = createHotPlan(JSON.parse(raw), raw,
-      {phase: values.phase, chunkSize: Number(values['chunk-size'])});
-    await fs.writeFile(values['plan-out'], JSON.stringify(plan, null, 2) + '\n', {flag: 'wx'});
-    console.log(JSON.stringify({phase: plan.phase, ranges: plan.ranges.length,
-      coveredBytes: plan.coveredBytes, receiptSha256: plan.receiptSha256}));
-  } else {
-    must(values.sdk && values.out && values.plan, 'Stage mode requires --sdk --out --plan.');
-    const manifest = await stageSelectivePreload({sdkRoot: values.sdk, out: values.out,
-      plan: JSON.parse(await fs.readFile(values.plan)), mode: values.mode, parallel: Number(values.parallel)});
-    console.log(JSON.stringify({out: path.resolve(values.out), derivedWebSha256: manifest.derivedWebSha256,
-      options: manifest.options, coveredBytes: manifest.plan.coveredBytes}));
-  }
 }

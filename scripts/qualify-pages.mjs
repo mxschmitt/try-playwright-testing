@@ -24,7 +24,18 @@ try {
  await cdp.detach();
  const context=await browser.newContext({viewport:{width:1500,height:1100},serviceWorkers:'allow',acceptDownloads:true});
  const page=await context.newPage();
- page.on('request',r=>{if(result.requests.length<4096){const u=new URL(r.url()),http=['http:','https:'].includes(u.protocol);result.requests.push({url:http?u.origin+u.pathname:u.protocol,protocol:u.protocol,path:http?u.pathname:undefined,cacheKey:http&&u.pathname.endsWith('.erofs')&&u.searchParams.has('kwb')?Number(u.searchParams.get('kwb')):undefined,method:r.method(),range:r.headers().range});}else result.requestOverflow=true});
+ page.on('request', request => {
+  if (result.requests.length >= 4096) { result.requestOverflow = true; return; }
+  const url = new URL(request.url());
+  const http = ['http:', 'https:'].includes(url.protocol);
+  result.requests.push({
+   url: http ? url.origin + url.pathname : url.protocol,
+   protocol: url.protocol, path: http ? url.pathname : undefined,
+   cacheKey: http && url.pathname.endsWith('.erofs') && url.searchParams.has('kwb')
+    ? Number(url.searchParams.get('kwb')) : undefined,
+   method: request.method(), range: request.headers().range,
+  });
+ });
  result.mainNavigations=[];
  page.on('framenavigated',frame=>{if(frame===page.mainFrame())result.mainNavigations.push({url:frame.url(),at:new Date().toISOString()})});
  result.imageResponses=[];
